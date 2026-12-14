@@ -1,0 +1,9 @@
+﻿record_id,codepoint,unicode_name,value,osl_identities
+sym-12003,U+12003,CUNEIFORM SIGN A TIMES GAN2 TENU,𒀃,"[{""osl_id"":""o0000847"",""osl_sign_name"":""|A×GAN₂@t|"",""editorial_notes"":[""LAK refers to CT 7, 32b which has zah₃ (line 3; collated from photograph)""]}]"
+sym-1207F,U+1207F,CUNEIFORM SIGN DUB TIMES ESH2,𒁿,"[{""osl_id"":""o0000999"",""osl_sign_name"":""|DUB×EŠ₂|"",""editorial_notes"":[""sign does not exist, based on typo for DUB×ŠE""]}]"
+sym-12153,U+12153,CUNEIFORM SIGN IMIN,𒅓,"[{""osl_id"":""o0000255"",""osl_sign_name"":""IMIN"",""editorial_notes"":[]}]"
+sym-121B1,U+121B1,CUNEIFORM SIGN KUL GUNU,𒆱,"[{""osl_id"":""o0000292"",""osl_sign_name"":""KUL@g"",""editorial_notes"":[""Does this sign exist? Not found in LAK, Krebernik OBO 160/1, ELLES, ARES 4. Does not seem to represent LAK20 (related to BALA, not to KUL).""]}]"
+sym-121F9,U+121F9,CUNEIFORM SIGN LIMMU2,𒇹,"[{""osl_id"":""o0000430"",""osl_sign_name"":""LIMMU₂"",""editorial_notes"":[]}]"
+sym-122AA,U+122AA,CUNEIFORM SIGN SAL LAGAB TIMES ASH2,𒊪,"[{""osl_id"":""o0002309"",""osl_sign_name"":""|SAL.LAGAB×AŠ₂|"",""editorial_notes"":[""unicode revision needed"",""deleted; sign is |ZUM×TUG₂| = LAK524""]}]"
+sym-12358,U+12358,CUNEIFORM SIGN USHUMX,𒍘,"[{""osl_id"":""o0000596"",""osl_sign_name"":""UŠUMX"",""editorial_notes"":[""KWU089 is a by-form of MUŠ (not related to BUR₂).\t𒍘""]}]"
+sym-12376,U+12376,CUNEIFORM SIGN DUB TIMES SHE,𒍶,"[{""osl_id"":""o0025700"",""osl_sign_name"":""|DUB×ŠE|"",""editorial_notes"":[""Reading gaz₃ in Borger MZL243, referring to Civil in RA 60: 92. In fact, all references listed by Civil have regular GUM×ŠE =gaz. DUB×ŠE does not exist.""]}]"

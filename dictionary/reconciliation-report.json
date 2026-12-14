@@ -1,0 +1,1581 @@
+{
+  "version": "1.7.10",
+  "method": "exact codepoint mapped OSL block audit",
+  "reading_changes": [
+    {
+      "record_id": "sym-12038",
+      "codepoint": "U+12038",
+      "sign_name": "CUNEIFORM SIGN ASH",
+      "previous_current_readings": [
+        "ana₃",
+        "as₃",
+        "aš",
+        "aša",
+        "ašša",
+        "aṣ₃",
+        "az₃",
+        "dal₃",
+        "del",
+        "dele",
+        "deli",
+        "deš₂",
+        "dil",
+        "dili",
+        "diš₂",
+        "duliₓ",
+        "eš₂₀",
+        "ge₁₅",
+        "in₆",
+        "ina",
+        "liri₂",
+        "liru₂",
+        "lirum₂",
+        "makaš₂",
+        "makkaš₂",
+        "ram₂",
+        "rim₅",
+        "ru₃",
+        "rum",
+        "sagtag",
+        "sagtak",
+        "saŋtak",
+        "salugub",
+        "santa",
+        "santag",
+        "santak",
+        "simed",
+        "šup₂",
+        "tal₃",
+        "teš",
+        "til₄",
+        "ṭil",
+        "zuₓ",
+        "1(aš)",
+        "1(iku)",
+        "aš@c",
+        "1(aš@c)",
+        "1(iku@c)"
+      ],
+      "reconciled_current_readings": [
+        "ana₃",
+        "as₃",
+        "aš",
+        "aša",
+        "ašša",
+        "aṣ₃",
+        "az₃",
+        "dal₃",
+        "del",
+        "dele",
+        "deli",
+        "deš₂",
+        "dil",
+        "dili",
+        "diš₂",
+        "duliₓ",
+        "eš₂₀",
+        "ge₁₅",
+        "in₆",
+        "ina",
+        "liri₂",
+        "liru₂",
+        "lirum₂",
+        "makaš₂",
+        "makkaš₂",
+        "ram₂",
+        "rim₅",
+        "ru₃",
+        "rum",
+        "sagtag",
+        "sagtak",
+        "saŋtak",
+        "salugub",
+        "santa",
+        "santag",
+        "santak",
+        "simed",
+        "šup₂",
+        "tal₃",
+        "teš",
+        "til₄",
+        "ṭil",
+        "zuₓ",
+        "1(aš)",
+        "1(iku)"
+      ],
+      "moved_to_form_associations": [
+        "aš@c",
+        "1(aš@c)",
+        "1(iku@c)"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [
+        "aš@c",
+        "1(aš@c)",
+        "1(iku@c)"
+      ],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-12039",
+      "codepoint": "U+12039",
+      "sign_name": "CUNEIFORM SIGN ASH ZIDA TENU",
+      "previous_current_readings": [
+        "1(aš@t)",
+        "aš₁₁",
+        "aš@t",
+        "del₄",
+        "dele₄",
+        "deš₅",
+        "dil₄",
+        "dili₄",
+        "diš@t",
+        "1(diš@t)",
+        "eš₁₈",
+        "ge₂₃",
+        "iš₈",
+        "sagtag₃",
+        "sagtak₃",
+        "saŋtaₓ",
+        "saŋtak₃",
+        "santa₃",
+        "santag₃",
+        "santak₃",
+        "ubu",
+        "uburaₓ",
+        "upaₓ",
+        "upuₓ",
+        "uzaglal",
+        "uzaraₓ",
+        "1/2(iku)",
+        "1(iku@t)",
+        "1(aš@t@c)"
+      ],
+      "reconciled_current_readings": [
+        "1(aš@t)",
+        "aš₁₁",
+        "aš@t",
+        "del₄",
+        "dele₄",
+        "deš₅",
+        "dil₄",
+        "dili₄",
+        "diš@t",
+        "1(diš@t)",
+        "eš₁₈",
+        "ge₂₃",
+        "iš₈",
+        "sagtag₃",
+        "sagtak₃",
+        "saŋtaₓ",
+        "saŋtak₃",
+        "santa₃",
+        "santag₃",
+        "santak₃",
+        "ubu",
+        "uburaₓ",
+        "upaₓ",
+        "upuₓ",
+        "uzaglal",
+        "uzaraₓ",
+        "1/2(iku)",
+        "1(iku@t)"
+      ],
+      "moved_to_form_associations": [],
+      "moved_to_deprecated_form_readings": [
+        "1(aš@t@c)"
+      ],
+      "moved_to_related_OSL_associations": [
+        "1(aš@t@c)"
+      ],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-120F7",
+      "codepoint": "U+120F7",
+      "sign_name": "CUNEIFORM SIGN GAN2",
+      "previous_current_readings": [
+        "al₃?",
+        "alalₓ",
+        "aša₅",
+        "ašag",
+        "buruₓ",
+        "%akk eqlu",
+        "eqqil",
+        "ga₃?",
+        "gan₂",
+        "gana₂",
+        "girriₓ",
+        "ŋa₃?",
+        "iku",
+        "išhuru₃",
+        "išhurum₃",
+        "kalaₓ",
+        "kan₂",
+        "kana₂",
+        "mulu₄",
+        "ul₈?",
+        "ululₓ",
+        "iku@c",
+        "1(iku@c)"
+      ],
+      "reconciled_current_readings": [
+        "al₃?",
+        "alalₓ",
+        "aša₅",
+        "ašag",
+        "buruₓ",
+        "%akk eqlu",
+        "eqqil",
+        "ga₃?",
+        "gan₂",
+        "gana₂",
+        "girriₓ",
+        "ŋa₃?",
+        "iku",
+        "išhuru₃",
+        "išhurum₃",
+        "kalaₓ",
+        "kan₂",
+        "kana₂",
+        "mulu₄",
+        "ul₈?",
+        "ululₓ"
+      ],
+      "moved_to_form_associations": [],
+      "moved_to_deprecated_form_readings": [
+        "iku@c",
+        "1(iku@c)"
+      ],
+      "moved_to_related_OSL_associations": [
+        "iku@c",
+        "1(iku@c)"
+      ],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-1213D",
+      "codepoint": "U+1213D",
+      "sign_name": "CUNEIFORM SIGN HUB2 TIMES UD",
+      "previous_current_readings": [
+        "tu₁₁⁺",
+        "hub",
+        "hup",
+        "qup₂?",
+        "tahta",
+        "tahtu",
+        "tu₁₀",
+        "tumₓ",
+        "tun"
+      ],
+      "reconciled_current_readings": [
+        "hub",
+        "hup",
+        "qup₂?",
+        "tahta",
+        "tahtu",
+        "tu₁₀",
+        "tumₓ",
+        "tun"
+      ],
+      "moved_to_form_associations": [
+        "tu₁₁⁺"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-1216B",
+      "codepoint": "U+1216B",
+      "sign_name": "CUNEIFORM SIGN KA TIMES GU",
+      "previous_current_readings": [
+        "guₓ",
+        "gur₅",
+        "guru₅",
+        "šakir"
+      ],
+      "reconciled_current_readings": [
+        "guₓ"
+      ],
+      "moved_to_form_associations": [
+        "gur₅",
+        "guru₅",
+        "šakir"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-12189",
+      "codepoint": "U+12189",
+      "sign_name": "CUNEIFORM SIGN KA TIMES UD",
+      "previous_current_readings": [
+        "sumₓ",
+        "zu₉",
+        "emma",
+        "emmen",
+        "emmin",
+        "enmen",
+        "imma",
+        "immen",
+        "immin",
+        "si₁₉",
+        "subₓ",
+        "tuₓ",
+        "za₆",
+        "zuliₓ"
+      ],
+      "reconciled_current_readings": [
+        "emma",
+        "emmen",
+        "emmin",
+        "enmen",
+        "imma",
+        "immen",
+        "immin",
+        "si₁₉",
+        "subₓ",
+        "tuₓ",
+        "za₆",
+        "zu₉",
+        "zuliₓ"
+      ],
+      "moved_to_form_associations": [
+        "sumₓ"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-121AE",
+      "codepoint": "U+121AE",
+      "sign_name": "CUNEIFORM SIGN KU4 VARIANT FORM",
+      "previous_current_readings": [],
+      "reconciled_current_readings": [
+        "ku₄",
+        "kur₉"
+      ],
+      "moved_to_form_associations": [],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": [
+        "ku₄",
+        "kur₉"
+      ]
+    },
+    {
+      "record_id": "sym-121C5",
+      "codepoint": "U+121C5",
+      "sign_name": "CUNEIFORM SIGN LAGAB TIMES GAR",
+      "previous_current_readings": [
+        "bugin₂",
+        "buniŋ₂",
+        "bunin₂",
+        "abbarₓ",
+        "ambarₓ",
+        "asₓ",
+        "aslumₓ",
+        "ašteₓ",
+        "ayaₓ",
+        "delen₃",
+        "delena₃",
+        "dilim₅",
+        "dilin₃",
+        "dilina₃",
+        "duruna₄",
+        "ellamkušₓ",
+        "guninₓ",
+        "immindu₂",
+        "inda₄",
+        "kuninₓ",
+        "ninda₄?",
+        "nindu",
+        "ninindu",
+        "sugₓ",
+        "tinur₃",
+        "umunₓ",
+        "zugₓ"
+      ],
+      "reconciled_current_readings": [
+        "abbarₓ",
+        "ambarₓ",
+        "asₓ",
+        "aslumₓ",
+        "ašteₓ",
+        "ayaₓ",
+        "delen₃",
+        "delena₃",
+        "dilim₅",
+        "dilin₃",
+        "dilina₃",
+        "duruna₄",
+        "ellamkušₓ",
+        "guninₓ",
+        "immindu₂",
+        "inda₄",
+        "kuninₓ",
+        "ninda₄?",
+        "nindu",
+        "ninindu",
+        "sugₓ",
+        "tinur₃",
+        "umunₓ",
+        "zugₓ"
+      ],
+      "moved_to_form_associations": [
+        "bugin₂",
+        "buniŋ₂",
+        "bunin₂"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-121C9",
+      "codepoint": "U+121C9",
+      "sign_name": "CUNEIFORM SIGN LAGAB TIMES HAL",
+      "previous_current_readings": [
+        "agarinₓ",
+        "aŋarinₓ",
+        "bunig₃?",
+        "buniŋ₃?",
+        "amaₓ",
+        "angur",
+        "eₓ",
+        "engur",
+        "gilugu?",
+        "gur₂₂",
+        "i₈",
+        "id₃",
+        "lammu₆?",
+        "namma",
+        "nammu",
+        "zigum",
+        "zikum",
+        "zikumuₓ"
+      ],
+      "reconciled_current_readings": [
+        "amaₓ",
+        "angur",
+        "bunig₃?",
+        "buniŋ₃?",
+        "eₓ",
+        "engur",
+        "gilugu?",
+        "gur₂₂",
+        "i₈",
+        "id₃",
+        "lammu₆?",
+        "namma",
+        "nammu",
+        "zigum",
+        "zikum",
+        "zikumuₓ"
+      ],
+      "moved_to_form_associations": [
+        "agarinₓ",
+        "aŋarinₓ"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-121D2",
+      "codepoint": "U+121D2",
+      "sign_name": "CUNEIFORM SIGN LAGAB TIMES KUL",
+      "previous_current_readings": [
+        "buniŋ₃",
+        "ešerₓ",
+        "isirₓ",
+        "kunin",
+        "esir₂",
+        "šukumₓ"
+      ],
+      "reconciled_current_readings": [
+        "esir₂",
+        "kunin",
+        "šukumₓ"
+      ],
+      "moved_to_form_associations": [
+        "buniŋ₃",
+        "ešerₓ",
+        "isirₓ"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-121E6",
+      "codepoint": "U+121E6",
+      "sign_name": "CUNEIFORM SIGN LAGAB TIMES U PLUS A",
+      "previous_current_readings": [
+        "bugin₄",
+        "buniŋₓ",
+        "bunin₄",
+        "ablal₃",
+        "amah",
+        "humuh",
+        "umah",
+        "umuh",
+        "umun₅"
+      ],
+      "reconciled_current_readings": [
+        "ablal₃",
+        "amah",
+        "bugin₄",
+        "bunin₄",
+        "humuh",
+        "umah",
+        "umuh",
+        "umun₅"
+      ],
+      "moved_to_form_associations": [
+        "buniŋₓ"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-1228C",
+      "codepoint": "U+1228C",
+      "sign_name": "CUNEIFORM SIGN PIRIG TIMES UD",
+      "previous_current_readings": [
+        "dešₓ",
+        "piriŋ⁺",
+        "pirig₃",
+        "piriŋ₃",
+        "u₂₁",
+        "udₓ",
+        "ug",
+        "uk",
+        "uku₄",
+        "uq"
+      ],
+      "reconciled_current_readings": [
+        "pirig₃",
+        "piriŋ₃",
+        "u₂₁",
+        "udₓ",
+        "ug",
+        "uk",
+        "uku₄",
+        "uq"
+      ],
+      "moved_to_form_associations": [
+        "dešₓ",
+        "piriŋ⁺"
+      ],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-122D7",
+      "codepoint": "U+122D7",
+      "sign_name": "CUNEIFORM SIGN SHU",
+      "previous_current_readings": [
+        "giriₓ",
+        "kat₇",
+        "qad",
+        "qat",
+        "qata",
+        "sagiₓ",
+        "šu",
+        "takaₓ",
+        "1(šu)",
+        "šu@c",
+        "1(šu@c)"
+      ],
+      "reconciled_current_readings": [
+        "giriₓ",
+        "kat₇",
+        "qad",
+        "qat",
+        "qata",
+        "sagiₓ",
+        "šu",
+        "takaₓ",
+        "1(šu)"
+      ],
+      "moved_to_form_associations": [],
+      "moved_to_deprecated_form_readings": [
+        "šu@c",
+        "1(šu@c)"
+      ],
+      "moved_to_related_OSL_associations": [
+        "šu@c",
+        "1(šu@c)"
+      ],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-12364",
+      "codepoint": "U+12364",
+      "sign_name": "CUNEIFORM SIGN ZI OVER ZI",
+      "previous_current_readings": [],
+      "reconciled_current_readings": [
+        "numunₓ",
+        "sukumₓ",
+        "šuₓ"
+      ],
+      "moved_to_form_associations": [],
+      "moved_to_deprecated_form_readings": [],
+      "moved_to_related_OSL_associations": [],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": [
+        "numunₓ",
+        "sukumₓ",
+        "šuₓ"
+      ]
+    }
+  ],
+  "original_15_flag_review": [
+    {
+      "record_id": "sym-12039",
+      "codepoint": "",
+      "sign_or_name": "AŠ@t",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['1(aš@t@c)']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-12039",
+        "codepoint": "U+12039",
+        "sign_name": "CUNEIFORM SIGN ASH ZIDA TENU",
+        "previous_current_readings": [
+          "1(aš@t)",
+          "aš₁₁",
+          "aš@t",
+          "del₄",
+          "dele₄",
+          "deš₅",
+          "dil₄",
+          "dili₄",
+          "diš@t",
+          "1(diš@t)",
+          "eš₁₈",
+          "ge₂₃",
+          "iš₈",
+          "sagtag₃",
+          "sagtak₃",
+          "saŋtaₓ",
+          "saŋtak₃",
+          "santa₃",
+          "santag₃",
+          "santak₃",
+          "ubu",
+          "uburaₓ",
+          "upaₓ",
+          "upuₓ",
+          "uzaglal",
+          "uzaraₓ",
+          "1/2(iku)",
+          "1(iku@t)",
+          "1(aš@t@c)"
+        ],
+        "reconciled_current_readings": [
+          "1(aš@t)",
+          "aš₁₁",
+          "aš@t",
+          "del₄",
+          "dele₄",
+          "deš₅",
+          "dil₄",
+          "dili₄",
+          "diš@t",
+          "1(diš@t)",
+          "eš₁₈",
+          "ge₂₃",
+          "iš₈",
+          "sagtag₃",
+          "sagtak₃",
+          "saŋtaₓ",
+          "saŋtak₃",
+          "santa₃",
+          "santag₃",
+          "santak₃",
+          "ubu",
+          "uburaₓ",
+          "upaₓ",
+          "upuₓ",
+          "uzaglal",
+          "uzaraₓ",
+          "1/2(iku)",
+          "1(iku@t)"
+        ],
+        "moved_to_form_associations": [],
+        "moved_to_deprecated_form_readings": [
+          "1(aš@t@c)"
+        ],
+        "moved_to_related_OSL_associations": [
+          "1(aš@t@c)"
+        ],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-120F7",
+      "codepoint": "",
+      "sign_or_name": "GAN₂",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['1(iku@c)', 'iku@c']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-120F7",
+        "codepoint": "U+120F7",
+        "sign_name": "CUNEIFORM SIGN GAN2",
+        "previous_current_readings": [
+          "al₃?",
+          "alalₓ",
+          "aša₅",
+          "ašag",
+          "buruₓ",
+          "%akk eqlu",
+          "eqqil",
+          "ga₃?",
+          "gan₂",
+          "gana₂",
+          "girriₓ",
+          "ŋa₃?",
+          "iku",
+          "išhuru₃",
+          "išhurum₃",
+          "kalaₓ",
+          "kan₂",
+          "kana₂",
+          "mulu₄",
+          "ul₈?",
+          "ululₓ",
+          "iku@c",
+          "1(iku@c)"
+        ],
+        "reconciled_current_readings": [
+          "al₃?",
+          "alalₓ",
+          "aša₅",
+          "ašag",
+          "buruₓ",
+          "%akk eqlu",
+          "eqqil",
+          "ga₃?",
+          "gan₂",
+          "gana₂",
+          "girriₓ",
+          "ŋa₃?",
+          "iku",
+          "išhuru₃",
+          "išhurum₃",
+          "kalaₓ",
+          "kan₂",
+          "kana₂",
+          "mulu₄",
+          "ul₈?",
+          "ululₓ"
+        ],
+        "moved_to_form_associations": [],
+        "moved_to_deprecated_form_readings": [
+          "iku@c",
+          "1(iku@c)"
+        ],
+        "moved_to_related_OSL_associations": [
+          "iku@c",
+          "1(iku@c)"
+        ],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-1213D",
+      "codepoint": "",
+      "sign_or_name": "|HUB₂×UD|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['hub', 'hup', 'qup₂?', 'tahta', 'tahtu', 'tumₓ', 'tun', 'tu₁₀']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-1213D",
+        "codepoint": "U+1213D",
+        "sign_name": "CUNEIFORM SIGN HUB2 TIMES UD",
+        "previous_current_readings": [
+          "tu₁₁⁺",
+          "hub",
+          "hup",
+          "qup₂?",
+          "tahta",
+          "tahtu",
+          "tu₁₀",
+          "tumₓ",
+          "tun"
+        ],
+        "reconciled_current_readings": [
+          "hub",
+          "hup",
+          "qup₂?",
+          "tahta",
+          "tahtu",
+          "tu₁₀",
+          "tumₓ",
+          "tun"
+        ],
+        "moved_to_form_associations": [
+          "tu₁₁⁺"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-1216B",
+      "codepoint": "",
+      "sign_or_name": "|KA×GU|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['guru₅', 'gur₅', 'šakir']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-1216B",
+        "codepoint": "U+1216B",
+        "sign_name": "CUNEIFORM SIGN KA TIMES GU",
+        "previous_current_readings": [
+          "guₓ",
+          "gur₅",
+          "guru₅",
+          "šakir"
+        ],
+        "reconciled_current_readings": [
+          "guₓ"
+        ],
+        "moved_to_form_associations": [
+          "gur₅",
+          "guru₅",
+          "šakir"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-12189",
+      "codepoint": "",
+      "sign_or_name": "|KA×UD|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['emma', 'emmen', 'emmin', 'enmen', 'imma', 'immen', 'immin', 'si₁₉']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-12189",
+        "codepoint": "U+12189",
+        "sign_name": "CUNEIFORM SIGN KA TIMES UD",
+        "previous_current_readings": [
+          "sumₓ",
+          "zu₉",
+          "emma",
+          "emmen",
+          "emmin",
+          "enmen",
+          "imma",
+          "immen",
+          "immin",
+          "si₁₉",
+          "subₓ",
+          "tuₓ",
+          "za₆",
+          "zuliₓ"
+        ],
+        "reconciled_current_readings": [
+          "emma",
+          "emmen",
+          "emmin",
+          "enmen",
+          "imma",
+          "immen",
+          "immin",
+          "si₁₉",
+          "subₓ",
+          "tuₓ",
+          "za₆",
+          "zu₉",
+          "zuliₓ"
+        ],
+        "moved_to_form_associations": [
+          "sumₓ"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-121AE",
+      "codepoint": "",
+      "sign_or_name": "REC145",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: []; OSL-only: ['kur₉', 'ku₄']).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-121AE",
+        "codepoint": "U+121AE",
+        "sign_name": "CUNEIFORM SIGN KU4 VARIANT FORM",
+        "previous_current_readings": [],
+        "reconciled_current_readings": [
+          "ku₄",
+          "kur₉"
+        ],
+        "moved_to_form_associations": [],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": [
+          "ku₄",
+          "kur₉"
+        ]
+      }
+    },
+    {
+      "record_id": "sym-121C5",
+      "codepoint": "",
+      "sign_or_name": "|LAGAB×GAR|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['abbarₓ', 'ambarₓ', 'aslumₓ', 'asₓ', 'ayaₓ', 'ašteₓ', 'delena₃', 'delen₃']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-121C5",
+        "codepoint": "U+121C5",
+        "sign_name": "CUNEIFORM SIGN LAGAB TIMES GAR",
+        "previous_current_readings": [
+          "bugin₂",
+          "buniŋ₂",
+          "bunin₂",
+          "abbarₓ",
+          "ambarₓ",
+          "asₓ",
+          "aslumₓ",
+          "ašteₓ",
+          "ayaₓ",
+          "delen₃",
+          "delena₃",
+          "dilim₅",
+          "dilin₃",
+          "dilina₃",
+          "duruna₄",
+          "ellamkušₓ",
+          "guninₓ",
+          "immindu₂",
+          "inda₄",
+          "kuninₓ",
+          "ninda₄?",
+          "nindu",
+          "ninindu",
+          "sugₓ",
+          "tinur₃",
+          "umunₓ",
+          "zugₓ"
+        ],
+        "reconciled_current_readings": [
+          "abbarₓ",
+          "ambarₓ",
+          "asₓ",
+          "aslumₓ",
+          "ašteₓ",
+          "ayaₓ",
+          "delen₃",
+          "delena₃",
+          "dilim₅",
+          "dilin₃",
+          "dilina₃",
+          "duruna₄",
+          "ellamkušₓ",
+          "guninₓ",
+          "immindu₂",
+          "inda₄",
+          "kuninₓ",
+          "ninda₄?",
+          "nindu",
+          "ninindu",
+          "sugₓ",
+          "tinur₃",
+          "umunₓ",
+          "zugₓ"
+        ],
+        "moved_to_form_associations": [
+          "bugin₂",
+          "buniŋ₂",
+          "bunin₂"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-121C9",
+      "codepoint": "",
+      "sign_or_name": "|LAGAB×HAL|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['amaₓ', 'angur', 'engur', 'eₓ', 'gilugu?', 'gur₂₂', 'id₃', 'i₈']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-121C9",
+        "codepoint": "U+121C9",
+        "sign_name": "CUNEIFORM SIGN LAGAB TIMES HAL",
+        "previous_current_readings": [
+          "agarinₓ",
+          "aŋarinₓ",
+          "bunig₃?",
+          "buniŋ₃?",
+          "amaₓ",
+          "angur",
+          "eₓ",
+          "engur",
+          "gilugu?",
+          "gur₂₂",
+          "i₈",
+          "id₃",
+          "lammu₆?",
+          "namma",
+          "nammu",
+          "zigum",
+          "zikum",
+          "zikumuₓ"
+        ],
+        "reconciled_current_readings": [
+          "amaₓ",
+          "angur",
+          "bunig₃?",
+          "buniŋ₃?",
+          "eₓ",
+          "engur",
+          "gilugu?",
+          "gur₂₂",
+          "i₈",
+          "id₃",
+          "lammu₆?",
+          "namma",
+          "nammu",
+          "zigum",
+          "zikum",
+          "zikumuₓ"
+        ],
+        "moved_to_form_associations": [
+          "agarinₓ",
+          "aŋarinₓ"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-121D2",
+      "codepoint": "",
+      "sign_or_name": "|LAGAB×KUL|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['esir₂', 'šukumₓ']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-121D2",
+        "codepoint": "U+121D2",
+        "sign_name": "CUNEIFORM SIGN LAGAB TIMES KUL",
+        "previous_current_readings": [
+          "buniŋ₃",
+          "ešerₓ",
+          "isirₓ",
+          "kunin",
+          "esir₂",
+          "šukumₓ"
+        ],
+        "reconciled_current_readings": [
+          "esir₂",
+          "kunin",
+          "šukumₓ"
+        ],
+        "moved_to_form_associations": [
+          "buniŋ₃",
+          "ešerₓ",
+          "isirₓ"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-121E6",
+      "codepoint": "",
+      "sign_or_name": "|LAGAB×(U.A)|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['ablal₃', 'amah', 'humuh', 'umah', 'umuh', 'umun₅']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-121E6",
+        "codepoint": "U+121E6",
+        "sign_name": "CUNEIFORM SIGN LAGAB TIMES U PLUS A",
+        "previous_current_readings": [
+          "bugin₄",
+          "buniŋₓ",
+          "bunin₄",
+          "ablal₃",
+          "amah",
+          "humuh",
+          "umah",
+          "umuh",
+          "umun₅"
+        ],
+        "reconciled_current_readings": [
+          "ablal₃",
+          "amah",
+          "bugin₄",
+          "bunin₄",
+          "humuh",
+          "umah",
+          "umuh",
+          "umun₅"
+        ],
+        "moved_to_form_associations": [
+          "buniŋₓ"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-121F8",
+      "codepoint": "",
+      "sign_or_name": "LIL",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['il₉?', 'lil', 'sukuₓ', 'šaₓ']; OSL-only: []).",
+      "disposition": "false_positive_or_already_reconciled_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-12227",
+      "codepoint": "",
+      "sign_or_name": "MAŠ₂",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['maš₂']; OSL-only: []).",
+      "disposition": "false_positive_or_already_reconciled_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-1228C",
+      "codepoint": "",
+      "sign_or_name": "|PIRIG×UD|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['pirig₃', 'piriŋ₃', 'udₓ', 'ug', 'uk', 'uku₄', 'uq', 'u₂₁']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-1228C",
+        "codepoint": "U+1228C",
+        "sign_name": "CUNEIFORM SIGN PIRIG TIMES UD",
+        "previous_current_readings": [
+          "dešₓ",
+          "piriŋ⁺",
+          "pirig₃",
+          "piriŋ₃",
+          "u₂₁",
+          "udₓ",
+          "ug",
+          "uk",
+          "uku₄",
+          "uq"
+        ],
+        "reconciled_current_readings": [
+          "pirig₃",
+          "piriŋ₃",
+          "u₂₁",
+          "udₓ",
+          "ug",
+          "uk",
+          "uku₄",
+          "uq"
+        ],
+        "moved_to_form_associations": [
+          "dešₓ",
+          "piriŋ⁺"
+        ],
+        "moved_to_deprecated_form_readings": [],
+        "moved_to_related_OSL_associations": [],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    },
+    {
+      "record_id": "sym-122B6",
+      "codepoint": "",
+      "sign_or_name": "|ŠA₃×(U.A)|",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['ber₆', 'bir₆']; OSL-only: []).",
+      "disposition": "false_positive_or_already_reconciled_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-122D7",
+      "codepoint": "",
+      "sign_or_name": "ŠU",
+      "original_audit_finding": "Master CSV reading inventory differs from the corresponding OSL block (dictionary-only: ['1(šu@c)', 'šu@c']; OSL-only: []).",
+      "disposition": "corrected_against_exact_codepoint_OSL_block",
+      "reconciliation": {
+        "record_id": "sym-122D7",
+        "codepoint": "U+122D7",
+        "sign_name": "CUNEIFORM SIGN SHU",
+        "previous_current_readings": [
+          "giriₓ",
+          "kat₇",
+          "qad",
+          "qat",
+          "qata",
+          "sagiₓ",
+          "šu",
+          "takaₓ",
+          "1(šu)",
+          "šu@c",
+          "1(šu@c)"
+        ],
+        "reconciled_current_readings": [
+          "giriₓ",
+          "kat₇",
+          "qad",
+          "qat",
+          "qata",
+          "sagiₓ",
+          "šu",
+          "takaₓ",
+          "1(šu)"
+        ],
+        "moved_to_form_associations": [],
+        "moved_to_deprecated_form_readings": [
+          "šu@c",
+          "1(šu@c)"
+        ],
+        "moved_to_related_OSL_associations": [
+          "šu@c",
+          "1(šu@c)"
+        ],
+        "preserved_as_legacy_unverified": [],
+        "added_from_OSL": []
+      }
+    }
+  ],
+  "concordance_changes": [
+    {
+      "record_id": "sym-12038",
+      "codepoint": "U+12038",
+      "sign_name": "CUNEIFORM SIGN ASH",
+      "previous_current_concordances": [
+        "LAK001",
+        "LAK820^b",
+        "LAK839^b",
+        "LAK855^b",
+        "ASY001",
+        "ABZL001",
+        "BAU001",
+        "ELLES001",
+        "GCSL001",
+        "HZL001",
+        "MZL001",
+        "PTACE001",
+        "RSP001",
+        "SLLHA001",
+        "SYA001",
+        "RSP024"
+      ],
+      "reconciled_current_concordances": [
+        "LAK001",
+        "LAK820^b",
+        "LAK839^b",
+        "LAK855^b",
+        "ASY001",
+        "ABZL001",
+        "BAU001",
+        "ELLES001",
+        "GCSL001",
+        "HZL001",
+        "MZL001",
+        "PTACE001",
+        "RSP001",
+        "SLLHA001",
+        "SYA001"
+      ],
+      "moved_to_form_associations": [],
+      "preserved_as_legacy_unverified": [
+        "RSP024"
+      ],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-12227",
+      "codepoint": "U+12227",
+      "sign_name": "CUNEIFORM SIGN MASH2",
+      "previous_current_concordances": [
+        "LAK043",
+        "ASY050",
+        "ABZL031",
+        "BAU046",
+        "ELLES028",
+        "GCSL030",
+        "HZL038",
+        "MZL130",
+        "PTACE037",
+        "SLLHA076",
+        "SYA043"
+      ],
+      "reconciled_current_concordances": [
+        "LAK043",
+        "ASY050",
+        "ABZL031",
+        "BAU046",
+        "ELLES028",
+        "GCSL030",
+        "HZL038",
+        "MZL130",
+        "PTACE037",
+        "SLLHA076"
+      ],
+      "moved_to_form_associations": [
+        "SYA043"
+      ],
+      "preserved_as_legacy_unverified": [],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-1227E",
+      "codepoint": "U+1227E",
+      "sign_name": "CUNEIFORM SIGN PESH2",
+      "previous_current_concordances": [
+        "LAK245",
+        "ABZL418",
+        "ELLES146",
+        "HZL003",
+        "MZL882",
+        "SLLHA596",
+        "ELLES138",
+        "RSP468ter"
+      ],
+      "reconciled_current_concordances": [
+        "LAK245",
+        "ABZL418",
+        "ELLES146",
+        "HZL003",
+        "MZL882",
+        "SLLHA596"
+      ],
+      "moved_to_form_associations": [],
+      "preserved_as_legacy_unverified": [
+        "ELLES138",
+        "RSP468ter"
+      ],
+      "added_from_OSL": []
+    },
+    {
+      "record_id": "sym-12324",
+      "codepoint": "U+12324",
+      "sign_name": "CUNEIFORM SIGN UMUM TIMES KASKAL",
+      "previous_current_concordances": [
+        "LAK156^a",
+        "ASY190",
+        "ABZL215",
+        "KWU309b",
+        "PTACE099",
+        "RSP361bis",
+        "SYA165",
+        "ELLES179",
+        "GCSL071",
+        "KWU309",
+        "SLLHA338n1"
+      ],
+      "reconciled_current_concordances": [
+        "LAK156^a",
+        "ASY190",
+        "ABZL215",
+        "KWU309b",
+        "PTACE099",
+        "RSP361bis",
+        "SYA165"
+      ],
+      "moved_to_form_associations": [
+        "GCSL071"
+      ],
+      "preserved_as_legacy_unverified": [
+        "ELLES179",
+        "KWU309",
+        "SLLHA338n1"
+      ],
+      "added_from_OSL": []
+    }
+  ],
+  "original_5_flag_review": [
+    {
+      "record_id": "sym-1213D",
+      "codepoint": "",
+      "sign_or_name": "|HUB₂×UD|",
+      "original_audit_finding": "Master CSV concordances differ from corresponding OSL block (dictionary-only: ['ABZL446', 'HZL050', 'MZL150', 'SLLHA089', 'SYA057']; OSL-only: []).",
+      "disposition": "false_positive_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-121C9",
+      "codepoint": "",
+      "sign_or_name": "|LAGAB×HAL|",
+      "original_audit_finding": "Master CSV concordances differ from corresponding OSL block (dictionary-only: ['PTACE313']; OSL-only: []).",
+      "disposition": "false_positive_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-121F8",
+      "codepoint": "",
+      "sign_or_name": "LIL",
+      "original_audit_finding": "Master CSV concordances differ from corresponding OSL block (dictionary-only: ['ABZL091', 'HZL127', 'MZL544', 'RSP127', 'SLLHA336', 'SYA163']; OSL-only: []).",
+      "disposition": "false_positive_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-1228C",
+      "codepoint": "",
+      "sign_or_name": "|PIRIG×UD|",
+      "original_audit_finding": "Master CSV concordances differ from corresponding OSL block (dictionary-only: ['ABZL179', 'HZL093', 'KWU437', 'MZL296', 'SLLHA130', 'SYA084']; OSL-only: []).",
+      "disposition": "false_positive_after_exact_block_review",
+      "reconciliation": null
+    },
+    {
+      "record_id": "sym-122B6",
+      "codepoint": "",
+      "sign_or_name": "|ŠA₃×(U.A)|",
+      "original_audit_finding": "Master CSV concordances differ from corresponding OSL block (dictionary-only: ['MZL606', 'SLLHA388']; OSL-only: []).",
+      "disposition": "false_positive_after_exact_block_review",
+      "reconciliation": null
+    }
+  ],
+  "deprecated_osl_identities": [
+    {
+      "record_id": "sym-12003",
+      "codepoint": "U+12003",
+      "unicode_name": "CUNEIFORM SIGN A TIMES GAN2 TENU",
+      "value": "𒀃",
+      "osl_identities": [
+        {
+          "osl_id": "o0000847",
+          "osl_sign_name": "|A×GAN₂@t|",
+          "editorial_notes": [
+            "LAK refers to CT 7, 32b which has zah₃ (line 3; collated from photograph)"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "sym-1207F",
+      "codepoint": "U+1207F",
+      "unicode_name": "CUNEIFORM SIGN DUB TIMES ESH2",
+      "value": "𒁿",
+      "osl_identities": [
+        {
+          "osl_id": "o0000999",
+          "osl_sign_name": "|DUB×EŠ₂|",
+          "editorial_notes": [
+            "sign does not exist, based on typo for DUB×ŠE"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "sym-12153",
+      "codepoint": "U+12153",
+      "unicode_name": "CUNEIFORM SIGN IMIN",
+      "value": "𒅓",
+      "osl_identities": [
+        {
+          "osl_id": "o0000255",
+          "osl_sign_name": "IMIN",
+          "editorial_notes": []
+        }
+      ]
+    },
+    {
+      "record_id": "sym-121B1",
+      "codepoint": "U+121B1",
+      "unicode_name": "CUNEIFORM SIGN KUL GUNU",
+      "value": "𒆱",
+      "osl_identities": [
+        {
+          "osl_id": "o0000292",
+          "osl_sign_name": "KUL@g",
+          "editorial_notes": [
+            "Does this sign exist? Not found in LAK, Krebernik OBO 160/1, ELLES, ARES 4. Does not seem to represent LAK20 (related to BALA, not to KUL)."
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "sym-121F9",
+      "codepoint": "U+121F9",
+      "unicode_name": "CUNEIFORM SIGN LIMMU2",
+      "value": "𒇹",
+      "osl_identities": [
+        {
+          "osl_id": "o0000430",
+          "osl_sign_name": "LIMMU₂",
+          "editorial_notes": []
+        }
+      ]
+    },
+    {
+      "record_id": "sym-122AA",
+      "codepoint": "U+122AA",
+      "unicode_name": "CUNEIFORM SIGN SAL LAGAB TIMES ASH2",
+      "value": "𒊪",
+      "osl_identities": [
+        {
+          "osl_id": "o0002309",
+          "osl_sign_name": "|SAL.LAGAB×AŠ₂|",
+          "editorial_notes": [
+            "unicode revision needed",
+            "deleted; sign is |ZUM×TUG₂| = LAK524"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "sym-12358",
+      "codepoint": "U+12358",
+      "unicode_name": "CUNEIFORM SIGN USHUMX",
+      "value": "𒍘",
+      "osl_identities": [
+        {
+          "osl_id": "o0000596",
+          "osl_sign_name": "UŠUMX",
+          "editorial_notes": [
+            "KWU089 is a by-form of MUŠ (not related to BUR₂).\t𒍘"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "sym-12376",
+      "codepoint": "U+12376",
+      "unicode_name": "CUNEIFORM SIGN DUB TIMES SHE",
+      "value": "𒍶",
+      "osl_identities": [
+        {
+          "osl_id": "o0025700",
+          "osl_sign_name": "|DUB×ŠE|",
+          "editorial_notes": [
+            "Reading gaz₃ in Borger MZL243, referring to Civil in RA 60: 92. In fact, all references listed by Civil have regular GUM×ŠE =gaz. DUB×ŠE does not exist."
+          ]
+        }
+      ]
+    }
+  ]
+}

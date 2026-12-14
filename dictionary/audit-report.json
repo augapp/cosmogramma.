@@ -1,33 +1,17 @@
 {
-  "project": "Cosmogramma",
-  "version": "1.6.9",
-  "date": "2026-12-14",
-  "base_package": "Cosmogramma_Dictionary_v1.6.8_Alchemical_Symbols.zip",
-  "total_records": 1834,
-  "cuneiform_collection_records": 922,
-  "cuneiform_assigned_unicode_characters": 922,
-  "cuneiform_osl_sign_form_associations": 942,
-  "cuneiform_codepoints_with_multiple_osl_associations": 17,
-  "cuneiform_records_with_readings": 855,
-  "cuneiform_records_with_sign_list_concordances": 809,
-  "cuneiform_records_with_ebl_url": 886,
-  "cuneiform_deprecated_entry_associations": 8,
-  "research_method": "Direct parsing of OSL @sign and @form entries in the user-supplied osl.asl source; readings from @v, deprecated/removed readings from @v-, concordances from @list; Unicode code points and names checked against Unicode 18.0 chart.",
-  "validation": {
-    "unique_record_ids": true,
-    "unique_record_values": true,
-    "cuneiform_codepoint_coverage": true,
-    "all_cuneiform_records_have_osl_mapping": true,
-    "csv_json_record_parity": true,
-    "csv_json_cuneiform_mapping_parity": true,
-    "previous_collections_preserved": true,
-    "result": "PASS"
-  },
-  "limitations": [
-    "OSL readings are transcribed catalogue values, not context-independent translations.",
-    "Not all readings were independently re-collated against primary tablets or each printed sign-list publication.",
-    "Some Unicode characters have no OSL reading; none has been invented.",
-    "Some characters have multiple OSL sign/form associations; all are retained.",
-    "The eBL link count reflects links supplied in OSL, not a claim that all eBL pages were opened and individually reviewed."
-  ]
+  "version": "1.7.10",
+  "total_dictionary_records": 1843,
+  "cuneiform_records": 922,
+  "level1_schema_integrated": 922,
+  "specialist_dossiers": 55,
+  "specialist_historical_analysis_fields_restored": 52,
+  "deprecated_osl_identities_marked": 8,
+  "individual_osl_sign_page_references": 922,
+  "individual_ebl_sign_page_references": 886,
+  "individual_osl_lexical_page_references": 75,
+  "reading_inventory_records_reconciled": 14,
+  "concordance_inventory_records_reconciled": 4,
+  "original_15_reading_flags_reviewed": 15,
+  "original_5_concordance_flags_reviewed": 5,
+  "json_csv_record_count_match": true
 }
