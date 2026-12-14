@@ -1,17 +1,24 @@
-Cosmogramma v29 — keyboard editor and bottom-edge correction
+# Cosmogramma Integrated Keyboard + Dictionary — v31
 
-Replace these two files in the repository root:
-- index.html
-- service-worker.js
+This update includes the integrated keyboard and existing symbol dictionary, plus the requested favorite-star state styling.
 
-This update is based on the v28 keyboard package. It retains the existing keyboard layers, symbol collections, insertion logic and visual design.
+## Files to upload to the repository root
+- `index.html` — keyboard with the closed-book Lambda dictionary launcher and in-app dictionary view.
+- `service-worker.js` — cache version v31; pre-caches the dictionary page for offline use.
+- `dictionary/index.html` — existing dictionary interface with All Symbols, Collections, Favorites, and Recent; symbol detail pages include the favorite star at top-right and small Copy and Insert actions at bottom-right.
 
-Corrections:
-- Removes the additional 5px mobile bottom gutter while retaining the iOS safe-area inset.
-- Tightens and regularizes the editor line-height and vertical padding to align the insertion caret with the text line.
-- Tracks iOS selection changes and editor focus to keep the saved insertion range current when tapping custom keys.
-- Bumps the service-worker cache name to v29 so the new shell is not hidden by the v28 cache.
+Keep the existing `manifest.json`, icons, and other project files. Preserve the `dictionary/` folder path.
 
-Do not replace dictionary/index.html.
+## Favorite star behaviour
+- The star is at the top-right of each symbol detail page.
+- It is outlined and muted when the symbol is not a favorite.
+- It becomes filled yellow-gold when selected.
+- Tapping it again removes the favorite and restores the outlined state.
+- Favorite selections persist in local browser storage and populate the Favorites section.
 
-After deployment, open the site in Safari once, then fully close and reopen the Home Screen app. If an old shell persists, remove the Home Screen shortcut and add it again from the updated Safari page.
+## Existing Copy and Insert behaviour
+- Copy copies the current symbol and keeps its detail page open.
+- Insert sends the symbol to the keyboard, inserts it at the saved cursor position, and returns to typing.
+
+## Deployment
+Replace the root `index.html` and `service-worker.js`, and replace `dictionary/index.html` in the `dictionary/` folder. Commit the changes to the `main` branch. After deployment, reload the site in Safari and allow the v31 service worker to activate.

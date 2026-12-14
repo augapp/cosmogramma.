@@ -54,7 +54,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .choices{display:grid;flex:1 1 0;grid-template-columns:repeat(auto-fill,38px);grid-auto-rows:38px;align-content:start;justify-content:start;justify-items:stretch;gap:3px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overscroll-behavior-x:none;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal;overflow-anchor:none}.choices{width:100%;max-width:100%;box-sizing:border-box;justify-content:start;contain:inline-size;scrollbar-gutter:stable;max-width:100%;}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
 .choices>*{max-width:100%;}
 .choice{width:38px;height:38px;min-width:38px;border:1px solid #4a4d55;border-radius:7px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;white-space:nowrap;touch-action:manipulation}
-.actions{display:flex;gap:6px;justify-content:flex-end}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
+.actions{display:flex;align-items:center;gap:6px;justify-content:flex-end}.dictionary-launcher{margin-right:auto;width:38px;height:32px;display:grid;place-items:center;padding:1px;border:1px solid #5b503d;border-radius:8px;background:linear-gradient(145deg,#303139,#22242a);color:#e1c48c}.dictionary-launcher svg{width:34px;height:29px;display:block}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
 /* Stable viewport sizing on mobile Safari and installed PWAs */
 html,body{min-height:100%;min-height:100dvh}
 body{-webkit-text-size-adjust:100%;overscroll-behavior:none}
@@ -371,7 +371,7 @@ body { position:fixed; inset:0; }
  <section class="editor-wrap">
   <div class="editor-label">Πεδίο γραφής</div>
   <div id="editor" class="editor" contenteditable="true" inputmode="none" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-placeholder="Γράψε εδώ με το πολυτονικό πληκτρολόγιο…"></div>
-  <div class="actions"><button class="action" id="copy">Αντιγραφή</button><button class="action" id="clear">Καθαρισμός</button></div>
+  <div class="actions"><button class="dictionary-launcher" id="openDictionary" type="button" aria-label="Open symbol dictionary" title="Symbol dictionary"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 5.5h27.5a4.5 4.5 0 0 1 4.5 4.5v24H12a4 4 0 0 1-4-4z" fill="#292a2e" stroke="#c5a66b" stroke-width="1.6"/><path d="M12 5.5v28.2M15 9h20" fill="none" stroke="#8e7449" stroke-width="1.2"/><text x="27" y="27" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="23" font-style="italic" font-weight="600" fill="#e1c48c">λ</text></svg></button><button class="action" id="copy">Αντιγραφή</button><button class="action" id="clear">Καθαρισμός</button></div>
  </section>
  <section class="keyboard-area">
   <div class="layer-label"><span id="layerName">1. Greek alphabet layer</span><small id="layerDesc">Base layer</small></div>
@@ -386,6 +386,14 @@ body { position:fixed; inset:0; }
   </div>
  </section>
 </main>
+<section class="dictionary-overlay" id="dictionaryOverlay" aria-hidden="true" aria-label="Cosmogramma symbol dictionary">
+ <iframe id="dictionaryFrame" title="Cosmogramma symbol dictionary" src="./dictionary/index.html" loading="eager"></iframe>
+</section>
+<style>
+.dictionary-overlay{display:none;position:fixed;inset:0;z-index:100;background:#111317;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+.dictionary-overlay.open{display:block}
+.dictionary-overlay iframe{display:block;width:100%;height:100%;height:100dvh;border:0;background:#111317}
+</style>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),editor=$('editor');
@@ -839,6 +847,19 @@ function render(){
 }
 $('copy').onclick=async()=>{const text=editor.innerText;try{await navigator.clipboard.writeText(text);$('copy').textContent='Αντιγράφηκε';setTimeout(()=>$('copy').textContent='Αντιγραφή',1200)}catch(e){}};
 $('clear').onclick=()=>{editor.innerHTML='';editor._range=null;editor.focus({preventScroll:true})};
+const dictionaryOverlay=$('dictionaryOverlay'),dictionaryFrame=$('dictionaryFrame');
+function openDictionary(){saveCaret();dictionaryOverlay.classList.add('open');dictionaryOverlay.setAttribute('aria-hidden','false')}
+function closeDictionary(){dictionaryOverlay.classList.remove('open');dictionaryOverlay.setAttribute('aria-hidden','true')}
+$('openDictionary').addEventListener('pointerdown',e=>{e.preventDefault();saveCaret()});
+$('openDictionary').addEventListener('click',openDictionary);
+window.addEventListener('message',event=>{
+ if(event.source!==dictionaryFrame.contentWindow||!event.data||typeof event.data!=='object')return;
+ if(event.data.type==='cosmogramma:close-dictionary'){closeDictionary();return}
+ if(event.data.type==='cosmogramma:insert-symbol'&&typeof event.data.value==='string'){
+  closeDictionary();restoreCaret();insertRaw(event.data.value);saveCaret();
+  editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:event.data.value}));
+ }
+});
 document.addEventListener('pointerdown',e=>{
  // An outside tap only dismisses an open popup; it must not activate the key below it.
  if($('popup').classList.contains('show')&&!e.target.closest('.popup')){
