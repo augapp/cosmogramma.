@@ -1,24 +1,18 @@
-# Cosmogramma Integrated Keyboard + Dictionary — v31
+Cosmogramma Integrated Keyboard + Symbol Dictionary — v33
 
-This update includes the integrated keyboard and existing symbol dictionary, plus the requested favorite-star state styling.
+This update builds on v32 and preserves the full dictionary data.
 
-## Files to upload to the repository root
-- `index.html` — keyboard with the closed-book Lambda dictionary launcher and in-app dictionary view.
-- `service-worker.js` — cache version v31; pre-caches the dictionary page for offline use.
-- `dictionary/index.html` — existing dictionary interface with All Symbols, Collections, Favorites, and Recent; symbol detail pages include the favorite star at top-right and small Copy and Insert actions at bottom-right.
+Dictionary navigation and layout:
+- Added a top-left back control matching the dictionary's dark/gold interface. It returns to the keyboard.
+- Added a right-swipe gesture on the dictionary browsing screen to return to the keyboard.
+- Kept the symbol-detail right-swipe behavior for returning to the symbol results.
+- Moved All Symbols, Collections, Favorites, and Recent below the search bar. They share one compact row with the grid/list view controls.
+- Constrained the dictionary and detail page to the phone viewport to prevent horizontal side-scrolling.
+- Preserved the five-column symbol grid and the existing favorite, recent, collection, search, copy, and insert behavior.
 
-Keep the existing `manifest.json`, icons, and other project files. Preserve the `dictionary/` folder path.
+Files to replace in the repository:
+- /index.html
+- /service-worker.js
+- /dictionary/index.html
 
-## Favorite star behaviour
-- The star is at the top-right of each symbol detail page.
-- It is outlined and muted when the symbol is not a favorite.
-- It becomes filled yellow-gold when selected.
-- Tapping it again removes the favorite and restores the outlined state.
-- Favorite selections persist in local browser storage and populate the Favorites section.
-
-## Existing Copy and Insert behaviour
-- Copy copies the current symbol and keeps its detail page open.
-- Insert sends the symbol to the keyboard, inserts it at the saved cursor position, and returns to typing.
-
-## Deployment
-Replace the root `index.html` and `service-worker.js`, and replace `dictionary/index.html` in the `dictionary/` folder. Commit the changes to the `main` branch. After deployment, reload the site in Safari and allow the v31 service worker to activate.
+Keep the dictionary folder at the repository root. Do not create a nested dictionary/dictionary folder.
