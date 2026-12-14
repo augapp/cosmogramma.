@@ -1,28 +1,33 @@
 {
-  "project": "Cosmogramma Dictionary",
-  "version": "1.7.0",
+  "project": "Cosmogramma",
+  "version": "1.6.9",
   "date": "2026-12-14",
-  "base_package": "v1.6.9 Four Elements",
-  "total_records": 922,
-  "mathematical_collection_records": 55,
-  "mathematical_status_counts": {
-    "documented_historical_meaning": 52,
-    "uncertain": 3
-  },
-  "research_method": "Curated mathematical symbol assessment using Unicode Technical Report #25 for repertoire and mathematical character function, MacTutor histories of mathematical notation for documented historical uses, Stallings for algebraic notation development, Kvasz for the evolution of algebraic language, and the 2025 Unicode proposal documenting Leibniz’s historic operator variants.",
+  "base_package": "Cosmogramma_Dictionary_v1.6.8_Alchemical_Symbols.zip",
+  "total_records": 1834,
+  "cuneiform_collection_records": 922,
+  "cuneiform_assigned_unicode_characters": 922,
+  "cuneiform_osl_sign_form_associations": 942,
+  "cuneiform_codepoints_with_multiple_osl_associations": 17,
+  "cuneiform_records_with_readings": 855,
+  "cuneiform_records_with_sign_list_concordances": 809,
+  "cuneiform_records_with_ebl_url": 886,
+  "cuneiform_deprecated_entry_associations": 8,
+  "research_method": "Direct parsing of OSL @sign and @form entries in the user-supplied osl.asl source; readings from @v, deprecated/removed readings from @v-, concordances from @list; Unicode code points and names checked against Unicode 18.0 chart.",
   "validation": {
-    "unique_ids": true,
-    "unique_values": true,
-    "csv_record_count_matches": true,
-    "csv_json_id_parity": true,
-    "all_mathematical_records_have_research_and_references": true,
-    "no_duplicate_references_within_record": true
+    "unique_record_ids": true,
+    "unique_record_values": true,
+    "cuneiform_codepoint_coverage": true,
+    "all_cuneiform_records_have_osl_mapping": true,
+    "csv_json_record_parity": true,
+    "csv_json_cuneiform_mapping_parity": true,
+    "previous_collections_preserved": true,
+    "result": "PASS"
   },
   "limitations": [
-    "The collection is a curated core set, not an exhaustive inventory of mathematical Unicode.",
-    "A Unicode character name or block assignment is not evidence for historical origin or universal meaning.",
-    "First surviving manuscript appearance, first printed appearance, and later standardisation are distinct historical events.",
-    "Several symbols have multiple meanings across mathematical disciplines; the record describes context-dependent uses rather than a single universal semantics.",
-    "Ancient mathematical practice often used rhetorical or geometric methods without modern symbolic notation; modern symbols must not be projected backward."
+    "OSL readings are transcribed catalogue values, not context-independent translations.",
+    "Not all readings were independently re-collated against primary tablets or each printed sign-list publication.",
+    "Some Unicode characters have no OSL reading; none has been invented.",
+    "Some characters have multiple OSL sign/form associations; all are retained.",
+    "The eBL link count reflects links supplied in OSL, not a claim that all eBL pages were opened and individually reviewed."
   ]
 }
