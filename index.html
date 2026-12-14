@@ -48,11 +48,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .key .hint{position:absolute;right:4px;bottom:2px;font:11px "GFS Didot",serif;color:#c4c5c8}
 .key.mark{font-size:20px}
 .popup{position:absolute;z-index:8;left:7px;right:7px;top:7px;bottom:7px;width:auto;max-height:none;padding:9px;background:#2b2c30;border:1px solid #55565a;border-radius:13px;box-shadow:0 8px 24px #000d;display:none}
-.popup.show{display:flex;flex-direction:column;overflow:hidden}
+.popup.show{display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;transform:none}
 .popup-title{flex:0 0 auto;font-size:12px;color:#d4d5d7;margin:0 0 9px}
-.choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
-.choice{height:42px;border:1px solid #4a4d55;border-radius:8px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif}
+.choices{display:grid;flex:1 1 auto;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;justify-items:stretch;gap:2px;min-width:0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;overscroll-behavior-x:none;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
+.choice{width:100%;height:38px;min-width:0;border:1px solid #4a4d55;border-radius:7px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;white-space:nowrap}
 .actions{display:flex;gap:6px;justify-content:flex-end}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
 /* Stable viewport sizing on mobile Safari and installed PWAs */
 html,body{min-height:100%;min-height:100dvh}
@@ -84,8 +84,8 @@ button{touch-action:manipulation}
  .key.space{font-size:clamp(11px,3.3vw,14px)}
  .popup{padding:7px}
  .popup.symbol-popup{left:clamp(44px,10vw,58px);right:clamp(44px,10vw,58px)}
- .choices{gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}
- .choice{height:38px;font-size:20px}
+ .choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;min-height:0;max-height:none}
+ .choice{width:100%;min-width:0;height:36px;font-size:20px}
 }
 
 /* Very short visible areas and landscape phones */
@@ -124,7 +124,7 @@ button{touch-action:manipulation}
  .popup{left:11px;right:11px;top:11px;bottom:11px;padding:13px}
  .popup.symbol-popup{left:clamp(54px,8vw,78px);right:clamp(54px,8vw,78px)}
  .popup-title{font-size:15px}
- .choices{gap:8px}
+ .choices{gap:3px}
  .choice{height:54px;font-size:27px}
 }
 
@@ -321,7 +321,7 @@ const rows=[
   ['#+=','—','!','?','♓︎','☉','☊','⚷','𒀭','🜃','⌫']
  ],
  [
-  ['[]','{}','#','%','^','*','+','='],
+  ['[]','{}','∓','∼','∴','∵','∠','∡','⊂','⊃'],
   ['−','\\','≈','≠','<','>','∧','∨','¬','•'],
   ['±','×','÷','≤','≥','√','∞','Σ','∫','∀'],
   ['123','∂','∇','∅','∈','∉','≡','∴','∝','↔','⌫']
@@ -560,10 +560,9 @@ const menus={
   '𓍿','𓎛','𓎡','𓏏','𓏤','𓏥','𓏦','𓏪','𓏭','𓏮','𓇳','𓉐','𓊹','𓃀','𓃭','𓅓','𓆑','𓈙','𓊖','𓋴'
  ]],
 
- // Hindu traditions: Om in four scripts, auspicious signs, ritual and mantra syllables.
- 'ॐ':['Ινδουιστικά σύμβολα και bija-mantra · Hindu',[
-  'ॐ','🕉','ૐ','ௐ','ༀ','卐','卍','࿕','࿗','࿖','࿘',
-  'श्री','श्रीं','ह्रीं','क्लीं','ऐं','गं','ॐ नमः शिवाय','नमः'
+ // Hindu collection: standalone Unicode sacred and auspicious signs only; mantra text removed.
+ 'ॐ':['Ινδουιστικά σύμβολα · Hindu',[
+  '卐','卍','࿕','࿗','࿖','࿘'
  ]],
 
  // Buddhism: Dharma and Tibetan Vajrayana symbols; Tibetan Unicode religious-symbol repertoire.

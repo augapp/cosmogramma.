@@ -1,14 +1,13 @@
-# Cosmogramma v15
+# Cosmogramma v18
 
-Changes:
-- Symbol long-press windows use a dark background and white Unicode glyphs for contrast.
-- Removed the invisible left/right side-return overlays that intercepted taps on the leftmost keys of Layer 2 and Layer 3. Layer switching remains available through the bottom layer key.
-- Paired bracket keys: `()` on Layer 2 and `[]`, `{}` on Layer 3. A normal tap inserts the opening bracket; the next tap of the same pair inserts its closing bracket.
-- Long-press a paired-bracket key to open a persistent menu with the single opening and closing bracket. Tap either option repeatedly to insert it as many times as needed.
-- Removed emoji pictographs from the Hindu symbol menu; the keyboard uses Unicode text/symbol glyphs rather than emoji-style illustrations.
-- Service-worker cache version bumped to v15.
+Changes from v17:
+- Restored the paired bracket keys `[]` and `{}` in the first row of Layer 3.
+- Replaced the remaining punctuation in that row with additional mathematical operators and relations: `∓`, `∼`, `∴`, `∵`, `∠`, `∡`, `⊂`, and `⊃`.
+- Long-press windows now use a compact five-column grid with minimal gaps. Menus scroll vertically only; horizontal overflow and horizontal touch scrolling are disabled.
+- Kept long-press windows dark with white Unicode symbols.
+- Hindu collection remains symbol-only: non-verbal standalone signs are retained; mantra syllables and phrases are not included. The `ॐ` key remains the collection trigger on Layer 2.
+- Updated the service-worker cache to v18.
 
-Layer 3 long-press is otherwise disabled; paired-bracket long-press is the only exception.
-
-- Fixed outside-menu pointer handling: dismissing a persistent menu no longer cancels the first tap on another key. This applies across the full keyboard width, including the left and right edges.
-- Service-worker cache version bumped to v15.
+Validation:
+- JavaScript syntax validation is separate from physical-device testing.
+- Verify glyph coverage and touch/scroll behavior on the target iPhone.
