@@ -1,4 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171a20"><title>Cosmogramma Dictionary</title><style>
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-x:hidden}
+.detail-page,.detail-content,.detail-content *{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.references{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#202530}
+.references summary{cursor:pointer;padding:13px 14px;color:var(--gold);font-weight:600}
+.reference-list{padding:0 14px 12px}
+.reference-item{padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.reference-item a{color:var(--gold);overflow-wrap:anywhere;word-break:break-word}
+.phonetic-heading{font-size:30px;line-height:1.25;margin:18px 0 4px;color:var(--text)}
+.ipa{font-size:21px;color:var(--gold);margin:0 0 18px}
+.non-phonetic{font-size:16px;color:var(--muted);margin:18px 0}
 :root{color-scheme:dark;--bg:#111318;--panel:#1b1f28;--line:#45424a;--text:#eee9df;--gold:#c6aa70;--muted:#a9a394}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#29303d,#111318 76%);color:var(--text);font:16px/1.45 system-ui,sans-serif}.app{max-width:980px;margin:auto;padding:18px}.brand{font:26px Georgia,serif;letter-spacing:.06em;color:#e6ddc9}.sub{color:var(--muted);margin:3px 0 18px}.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab,button,select,input{background:#292f3a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit}.tab[aria-selected=true]{border-color:var(--gold);color:var(--gold)}input{width:100%;background:#171b23}.panel{background:linear-gradient(145deg,#1d222c,#191d25);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.results-panel{margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;margin-top:14px}.entry{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;border-radius:13px;background:#252b36;border:1px solid #383d48;transition:background .15s,border-color .15s}.entry:active{background:#303846;border-color:var(--gold)}.glyph{font-size:34px;line-height:1.25}.name{font-size:13px;color:var(--text);overflow-wrap:anywhere;text-align:left}.grid.list{display:flex;flex-direction:column;gap:6px}.grid.list .entry{width:100%;min-height:58px;flex-direction:row;justify-content:flex-start;gap:18px;text-align:left;padding:8px 14px}.grid.list .glyph{width:48px;flex:0 0 48px;text-align:center;font-size:30px}.grid.list .name{font-size:15px;color:var(--text);text-align:left}
 .detail-page{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% -18%,#29303d,#111318 76%);overflow-y:auto;overscroll-behavior:contain}
@@ -48,9 +59,26 @@ function render(){
   }).join("");
   host.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>showDetail(db.records.find(r=>r.id===b.dataset.id)));
 }
+function readableReference(ref){
+  const parts=[];
+  if(ref.author) parts.push(esc(ref.author)+".");
+  if(ref.title) parts.push("<i>"+esc(ref.title)+"</i>.");
+  if(ref.publication) parts.push(esc(ref.publication)+(ref.year?", ":""));
+  if(ref.year) parts.push(esc(ref.year)+".");
+  return `<div class="reference-item">${parts.join(" ")}${ref.url?` <a href="${esc(ref.url)}" target="_blank" rel="noopener">Open source</a>`:""}</div>`;
+}
 function showDetail(r){
   selected=r;
-  $("detailContent").innerHTML=`<div class="hero">${esc(r.value)}</div><h2>${esc(sentenceCase(r.unicode_names.join(" + ")))}</h2><div class="meta">${esc(r.codepoints.join(" · "))} · ${esc(r.general_category.join(" · "))}</div><p><b>Short meaning</b><br>${r.short_meaning===null?"Not researched yet.":esc(r.short_meaning)}</p><p><b>Historical analysis</b><br>${r.historical_analysis===null?"No historical interpretation has been added. This is intentional until evidence is attached.":esc(r.historical_analysis)}</p><div class="notice">Evidence status: ${esc(r.interpretation_status)}. Unicode naming is not historical evidence.</div><p class="small">Keyboard origins: ${esc(r.keyboard_origins.join(", ")||"—")}<br>Collections: ${esc(r.collection_ids.join(", ")||"—")}<br>Stable ID: ${esc(r.id)}</p><p class="small">References: ${r.references.length?esc(JSON.stringify(r.references)):"None attached yet."}</p>`;
+  const p=r.phonetic_value;
+  const head=p&&p.kind==="phoneme"?esc(p.display):esc(r.short_meaning||"Symbol");
+  const phonetic=p&&p.kind==="phoneme"
+    ? `<h2 class="phonetic-heading">${head}</h2><p class="ipa">${esc(p.ipa||"")}</p>`
+    : `<p class="non-phonetic">${p?esc(p.display):"Phonetic value not yet established."}${p&&p.context?` — ${esc(p.context)}`:""}</p>`;
+  const refs=r.references||[];
+  const refBlock=refs.length
+    ? `<details class="references"><summary>References (${refs.length})</summary><div class="reference-list">${refs.map(readableReference).join("")}</div></details>`
+    : `<details class="references"><summary>References (0)</summary><div class="reference-list">No references attached yet.</div></details>`;
+  $("detailContent").innerHTML=`<div class="hero">${esc(r.value)}</div>${phonetic}<div class="meta">${esc(r.codepoints.join(" · "))} · ${esc(r.general_category.join(" · "))}</div><p><b>Short meaning</b><br>${esc(r.unicode_names.map(sentenceCase).join(" · "))}${r.short_meaning?` — ${esc(r.short_meaning)}`:""}</p><p><b>Historical analysis</b><br>${r.historical_analysis===null?"No historical interpretation has been added.":esc(r.historical_analysis)}</p><div class="notice">Evidence status: ${esc(r.interpretation_status)}. Unicode naming is not historical evidence.</div>${refBlock}<p class="small">Keyboard origins: ${esc(r.keyboard_origins.join(", ")||"—")}<br>Collections: ${esc(r.collection_ids.join(", ")||"—")}<br>Stable ID: ${esc(r.id)}</p>`;
   $("detailPage").classList.remove("hidden");
   $("detailPage").scrollTop=0;
   document.body.style.overflow="hidden";

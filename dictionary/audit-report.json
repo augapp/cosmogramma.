@@ -1,5 +1,5 @@
 {
-  "build_id": "cosmogramma-dictionary-foundation-v1.0.2",
+  "build_id": "cosmogramma-dictionary-v1.3.0",
   "source_blob_sha": "01dd0461f701dce87543fd131a5e39a2dc2b1c13",
   "keyboard_layer_entry_count": 108,
   "diacritic_control_count": 7,
@@ -66,5 +66,15 @@
     "records_with_individual_research": 125,
     "batch_id": "greek-research-001",
     "uncertain_or_not_attributed_as_greek": 50
+  },
+  "phonetic_value_field": "Added for Ancient Greek collection; phonetic values only where linguistically supported.",
+  "references_ui": "Expandable readable citations; source URLs remain clickable.",
+  "horizontal_overflow": "Prevented globally; long references wrap within viewport.",
+  "ancient_greek_reassessment": {
+    "records_reviewed": 125,
+    "records_with_phonetic_value_or_non_phonetic_classification": 125,
+    "phonetic_records": 8,
+    "non_phonetic_records": 117,
+    "reference_policy": "Multiple references where relevant and available; no artificial padding."
   }
 }

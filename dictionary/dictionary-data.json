@@ -1397,7 +1397,13 @@
           "supports": "Regional variation in Archaic Greek alphabets, local letter forms and values, and the historical transmission and use of alphabetic writing."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Heta — /h/",
+        "ipa": "/h/",
+        "kind": "phoneme",
+        "context": "Archaic Greek local alphabets retaining the aspirate sign; not the later Ionic vowel letter Η."
+      }
     },
     {
       "id": "sym-0371",
@@ -1439,7 +1445,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Heta — /h/",
+        "ipa": "/h/",
+        "kind": "phoneme",
+        "context": "Modern lowercase typographic form for an archaic letter; ancient inscriptions did not use this modern case distinction."
+      }
     },
     {
       "id": "sym-0372",
@@ -1481,7 +1493,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-0373",
@@ -1531,7 +1549,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-0374",
@@ -1573,7 +1597,13 @@
           "supports": "Greek alphabetic numeration, isopsephy, and the continued use of obsolete letters as numerical signs."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-0375",
@@ -1607,7 +1637,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-037A",
@@ -1641,7 +1677,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-037B",
@@ -1683,7 +1725,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-037C",
@@ -1725,7 +1773,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-037D",
@@ -1767,7 +1821,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-0384",
@@ -2539,7 +2599,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03D7",
@@ -2573,7 +2639,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03D8",
@@ -2615,7 +2687,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Archaic koppa — /k/",
+        "ipa": "/k/",
+        "kind": "phoneme",
+        "context": "Archaic Greek letter used for a back /k/-type sound in some local alphabets; later retained as a numeral sign."
+      }
     },
     {
       "id": "sym-03D9",
@@ -2665,7 +2743,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Archaic koppa — /k/",
+        "ipa": "/k/",
+        "kind": "phoneme",
+        "context": "Modern lowercase form of archaic koppa; its phonetic distribution was regional and it later survived chiefly as a numeral sign."
+      }
     },
     {
       "id": "sym-03DA",
@@ -2707,7 +2791,13 @@
           "supports": "Greek alphabetic numeration, isopsephy, and the continued use of obsolete letters as numerical signs."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03DB",
@@ -2749,7 +2839,13 @@
           "supports": "Greek alphabetic numeration, isopsephy, and the continued use of obsolete letters as numerical signs."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03DC",
@@ -2791,7 +2887,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Digamma — /w/",
+        "ipa": "/w/",
+        "kind": "phoneme",
+        "context": "Archaic Greek letter representing /w/ in dialects that retained it; lost in many later Greek dialects."
+      }
     },
     {
       "id": "sym-03DD",
@@ -2841,7 +2943,13 @@
           "supports": "Greek alphabetic numeration, isopsephy, and the continued use of obsolete letters as numerical signs."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Digamma — /w/",
+        "ipa": "/w/",
+        "kind": "phoneme",
+        "context": "Modern lowercase form of archaic digamma; ancient inscriptions did not use modern upper/lowercase pairing."
+      }
     },
     {
       "id": "sym-03DE",
@@ -2883,7 +2991,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03DF",
@@ -2933,7 +3047,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03E0",
@@ -2975,7 +3095,13 @@
           "supports": "Historical discussion of digamma, koppa and sampi in Greek numeral notation; the development and assignment of values require care."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03E1",
@@ -3025,7 +3151,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-03F7",
@@ -3059,7 +3191,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Sho — /ʃ/",
+        "ipa": "/ʃ/",
+        "kind": "phoneme",
+        "context": "Used for /ʃ/ in Bactrian, a language written in a Greek-derived script; not an ordinary ancient Greek letter."
+      }
     },
     {
       "id": "sym-03F8",
@@ -3093,7 +3231,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship."
+      "research_notes": "Letter history is regional and period-specific. Unicode encoding identifies the character; ancient function is established only where supported by epigraphic and numeral scholarship.",
+      "phonetic_value": {
+        "display": "Sho — /ʃ/",
+        "ipa": "/ʃ/",
+        "kind": "phoneme",
+        "context": "Lowercase typographic form for the Bactrian /ʃ/ letter; not an ordinary ancient Greek letter."
+      }
     },
     {
       "id": "sym-05D0",
@@ -7953,7 +8097,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established."
+      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-205C",
@@ -7987,7 +8137,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established."
+      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-205D",
@@ -8021,7 +8177,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established."
+      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-205E",
@@ -8055,7 +8217,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established."
+      "research_notes": "Shape/name is encoded; no distinct ancient Greek symbolic interpretation is established.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-20A1",
@@ -9044,7 +9212,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2221",
@@ -9221,7 +9395,13 @@
           "supports": "Official Unicode names and code points U+2234 THEREFORE and U+2235 BECAUSE."
         }
       ],
-      "research_notes": "The Unicode source verifies the character identity and name. A dedicated history of mathematical notation is still needed to establish the symbol's first attested use and transmission. Greek collection membership does not prove Greek origin of modern mathematical notation."
+      "research_notes": "The Unicode source verifies the character identity and name. A dedicated history of mathematical notation is still needed to establish the symbol's first attested use and transmission. Greek collection membership does not prove Greek origin of modern mathematical notation.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2235",
@@ -9257,7 +9437,13 @@
           "supports": "Official Unicode names and code points U+2234 THEREFORE and U+2235 BECAUSE."
         }
       ],
-      "research_notes": "The Unicode source verifies the character identity and name. A dedicated history of mathematical notation is still needed to establish the symbol's first attested use and transmission. Greek collection membership does not prove Greek origin of modern mathematical notation."
+      "research_notes": "The Unicode source verifies the character identity and name. A dedicated history of mathematical notation is still needed to establish the symbol's first attested use and transmission. Greek collection membership does not prove Greek origin of modern mathematical notation.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2236",
@@ -9291,7 +9477,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2237",
@@ -9326,7 +9518,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-223C",
@@ -9544,7 +9742,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2297",
@@ -9579,7 +9783,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2299",
@@ -9613,7 +9823,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-22BF",
@@ -9647,7 +9863,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-23E2",
@@ -9681,7 +9903,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph."
+      "research_notes": "Do not conflate the history of a mathematical concept with the history of its modern glyph.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25A1",
@@ -9716,7 +9944,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25B1",
@@ -9750,7 +9984,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25B3",
@@ -9785,7 +10025,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25BD",
@@ -9819,7 +10065,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25C6",
@@ -9853,7 +10105,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25C7",
@@ -9887,7 +10145,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25C9",
@@ -9921,7 +10185,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-25CB",
@@ -9955,7 +10225,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2600",
@@ -10016,7 +10292,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-260A",
@@ -10657,7 +10939,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-263D",
@@ -10693,7 +10981,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-263E",
@@ -10729,7 +11023,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-263F",
@@ -10764,7 +11064,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2640",
@@ -10825,7 +11131,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence."
+      "research_notes": "Modern glyph identity is clear; exact ancient Greek graphic continuity requires specialist evidence.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2642",
@@ -12652,7 +12964,13 @@
           "supports": "Distinction between the Rod of Asclepius and Hermes’ caduceus in the history of medical iconography."
         }
       ],
-      "research_notes": "Do not conflate the Rod of Asclepius with Hermes' caduceus."
+      "research_notes": "Do not conflate the Rod of Asclepius with Hermes' caduceus.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-269C",
@@ -12688,7 +13006,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-269D",
@@ -12723,7 +13047,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-26A1",
@@ -12757,7 +13087,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-26B3",
@@ -13399,7 +13735,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2723",
@@ -13435,7 +13777,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2724",
@@ -13471,7 +13819,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2725",
@@ -13507,7 +13861,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2726",
@@ -13543,7 +13903,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2727",
@@ -13579,7 +13945,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2729",
@@ -13613,7 +13985,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272A",
@@ -13647,7 +14025,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272B",
@@ -13681,7 +14065,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272C",
@@ -13715,7 +14105,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272D",
@@ -13749,7 +14145,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272E",
@@ -13783,7 +14185,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-272F",
@@ -13817,7 +14225,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2730",
@@ -13851,7 +14265,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2733",
@@ -13885,7 +14305,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2734",
@@ -13919,7 +14345,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2736",
@@ -13953,7 +14385,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2737",
@@ -13987,7 +14425,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2738",
@@ -14021,7 +14465,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2739",
@@ -14055,7 +14505,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-273A",
@@ -14089,7 +14545,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-27C1",
@@ -14123,7 +14585,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning."
+      "research_notes": "General geometric/decorative glyph; needs object-level archaeological or manuscript evidence before assigning a Greek meaning.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2BC9",
@@ -14657,7 +15125,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E01",
@@ -14707,7 +15181,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E02",
@@ -14757,7 +15237,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E03",
@@ -14807,7 +15293,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E04",
@@ -14857,7 +15349,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E05",
@@ -14907,7 +15405,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E06",
@@ -14957,7 +15461,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E07",
@@ -15007,7 +15517,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E08",
@@ -15057,7 +15573,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E09",
@@ -15107,7 +15629,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0A",
@@ -15157,7 +15685,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0B",
@@ -15207,7 +15741,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0C",
@@ -15257,7 +15797,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0D",
@@ -15307,7 +15853,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0E",
@@ -15357,7 +15909,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E0F",
@@ -15407,7 +15965,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E10",
@@ -15457,7 +16021,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E11",
@@ -15507,7 +16077,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E12",
@@ -15557,7 +16133,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E13",
@@ -15607,7 +16189,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E14",
@@ -15657,7 +16245,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E15",
@@ -15707,7 +16301,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E16",
@@ -15757,7 +16357,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E17",
@@ -15807,7 +16413,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E18",
@@ -15857,7 +16469,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E19",
@@ -15907,7 +16525,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1A",
@@ -15957,7 +16581,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1B",
@@ -16007,7 +16637,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1C",
@@ -16057,7 +16693,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1D",
@@ -16107,7 +16749,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1E",
@@ -16157,7 +16805,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E1F",
@@ -16207,7 +16861,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E20",
@@ -16257,7 +16917,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E21",
@@ -16307,7 +16973,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E22",
@@ -16357,7 +17029,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E23",
@@ -16407,7 +17085,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E24",
@@ -16457,7 +17141,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E25",
@@ -16507,7 +17197,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E26",
@@ -16557,7 +17253,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E27",
@@ -16607,7 +17309,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E28",
@@ -16657,7 +17365,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E29",
@@ -16707,7 +17421,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E2A",
@@ -16757,7 +17477,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E2B",
@@ -16807,7 +17533,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E2C",
@@ -16857,7 +17589,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E2D",
@@ -16907,7 +17645,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-2E2E",
@@ -16957,7 +17701,13 @@
           "supports": "Encoded character identity, names and code points; not historical interpretation."
         }
       ],
-      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification."
+      "research_notes": "Actual ancient usage varies by scribe, text and papyrological context; some signs need sign-by-sign manuscript verification.",
+      "phonetic_value": {
+        "display": "Non-phonetic sign",
+        "ipa": null,
+        "kind": "non_phonetic",
+        "context": "This entry functions as a numeral marker, punctuation/editorial sign, mathematical notation, or graphic symbol rather than representing a speech sound."
+      }
     },
     {
       "id": "sym-4DC0",
