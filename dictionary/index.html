@@ -87,6 +87,11 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 .source-links a:hover{color:#e5c98e}
 .small-note{font-size:13px;color:var(--muted)}
 .name-pronunciation{margin-top:5px;color:#c5a66b;font-size:17px;line-height:1.45;letter-spacing:.025em}
+.pronunciation-block{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.pronunciation-row{display:flex;flex-direction:column;gap:2px}
+.pronunciation-label{font-family:inherit;font-size:12px;line-height:1.3;letter-spacing:.045em;color:var(--muted)}
+.pronunciation-value{font-family:inherit;font-size:17px;line-height:1.45;color:var(--accent);overflow-wrap:anywhere}
+
 @media(max-width:720px){
  .app{padding:16px 14px 28px}.topline{margin-bottom:24px}.hero{margin-bottom:18px}
  .toolbar{grid-template-columns:1fr auto;gap:8px;margin-top:20px}
@@ -204,9 +209,21 @@ function openDetail(r){
  const meaning=l.basic_interpretation||r.short_meaning||"No basic interpretation supplied.";
  const hist=l.historical_analysis||r.historical_analysis||"No historical analysis supplied.";
  const name=displayName(r);
+ const nameIPA=r.name_pronunciation?.ipa || (r.id==="sym-0024"?"/ˈdɑːlər saɪn/":null);
+ const nameLanguage=r.id==="sym-0024"?"English · General American":(r.name_pronunciation?.language||"English");
+ const sound=r.sound_value;
+ const soundIPA=(sound&&typeof sound==="object"&&sound.ipa)?sound.ipa:null;
+ const soundDisplay=(sound&&typeof sound==="object")?(sound.display||sound.value||""):(typeof sound==="string"?sound:"");
+ const soundLanguage=(sound&&typeof sound==="object"&&sound.language)?sound.language:"";
+ const pronunciationHTML=[
+  nameIPA?`<div class="pronunciation-row"><span class="pronunciation-label">Name · ${esc(nameLanguage)}</span><span class="pronunciation-value">${esc(nameIPA)}</span></div>`:"",
+  soundIPA?`<div class="pronunciation-row"><span class="pronunciation-label">Symbol · ${esc(soundLanguage||"IPA")}</span><span class="pronunciation-value">${esc(soundIPA)}</span></div>`:"",
+  (!soundIPA&&soundDisplay)?`<div class="pronunciation-row"><span class="pronunciation-label">${soundLanguage.toLowerCase().includes("transliteration")?"Transliteration":"Sound value"}${soundLanguage?` · ${esc(soundLanguage)}`:""}</span><span class="pronunciation-value">${esc(soundDisplay)}</span></div>`:""
+ ].filter(Boolean).join("");
+ const pronunciationBlock=pronunciationHTML?`<div class="pronunciation-block">${pronunciationHTML}</div>`:"";
  $("detailNavTitle").textContent=name;
  $("detail").innerHTML=`
-  <header class="detail-head"><div class="detail-glyph">${esc(r.value)}</div><div><h2 class="detail-name" id="detailName">${esc(name)}</h2>${r.name_pronunciation?.ipa ? `<div class="name-pronunciation">${esc(r.name_pronunciation.ipa)}</div>` : ""}<div class="detail-sub">${esc(r.id)} · ${(r.codepoints||[]).map(esc).join(" · ")}</div><div style="margin-top:9px"><span class="status-chip">${esc(status)}</span></div></div></header>
+  <header class="detail-head"><div class="detail-glyph">${esc(r.value)}</div><div><h2 class="detail-name" id="detailName">${esc(name)}</h2>${pronunciationBlock}</div></header>
   ${section("Basic interpretation",`<p>${esc(meaning)}</p>`)}
   ${section("Historical analysis",`<p>${esc(hist)}</p>`)}
   ${section("Identity",`<div class="detail-grid"><div><p><b>Unicode name</b><br>${esc((r.unicode_names||[]).join(" · ")||"Not supplied")}</p><p style="margin-top:12px"><b>Record type</b><br>${esc(r.record_type||"Not supplied")}</p></div><div><p><b>OSL identity</b><br>${esc((l.osl_names||[]).join(" · ")||"Not applicable / not supplied")}</p><p style="margin-top:12px"><b>OSL ID</b><br>${esc((l.osl_ids||[]).join(" · ")||"—")}</p></div></div>`)}
