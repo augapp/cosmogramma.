@@ -29,7 +29,7 @@ button{cursor:pointer}
 .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:650}
 h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:7px 0 9px}
 .intro{max-width:760px;color:#65675e;margin:0;font-size:14px}
-.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:center;margin:25px 0 14px}
+.header-tools{display:flex;align-items:center;gap:8px}.exit-dictionary,.exit-detail{width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:linear-gradient(145deg,#34343a,#202229);color:#d9bd84;font:22px/1 Georgia,serif;box-shadow:0 2px 7px #0007}.section-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:0 0 8px;margin:-10px 0 20px;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav button{flex:none;border:1px solid #49443a;border-radius:999px;background:#202229;color:#c9c0b0;padding:8px 14px;font-size:13px;white-space:nowrap}.section-nav button[aria-current="page"]{background:#39352e;border-color:#92784e;color:#e6c98d}.collection-browser{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.collection-browser-card{display:flex;align-items:center;gap:12px;text-align:left;min-height:76px;border:1px solid #41434c;border-radius:14px;background:linear-gradient(145deg,#30333c,#22252d);color:var(--ink);padding:12px}.collection-browser-card .collection-symbol{width:40px;height:40px;font-size:27px}.collection-browser-card .collection-label{font-size:14px}.collection-browser-card .collection-count{font-size:11px;color:var(--muted)}.detail-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;padding:18px 0 28px}.detail-action{display:inline-flex;align-items:center;gap:6px;border:1px solid #5b503d;border-radius:9px;background:linear-gradient(145deg,#303139,#22242a);color:#e1d3b8;padding:6px 10px;font:13px/1.2 system-ui,sans-serif}.detail-action:active{transform:translateY(1px)}.detail-action-status{margin-right:auto;color:var(--muted);font-size:12px}.favorite-detail{margin-left:auto;flex:none;width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:#25262d;color:#a59b88;font-size:20px;line-height:1;transition:color .16s ease,border-color .16s ease,background .16s ease,text-shadow .16s ease}.favorite-detail[aria-pressed="true"]{color:#f0c44f;border-color:#b58b32;background:#332d20;text-shadow:0 0 9px rgba(240,196,79,.38)}.favorite-detail:focus-visible{outline:2px solid #d6ad4c;outline-offset:2px}.detail-nav-title{flex:1;min-width:0}
 .search-wrap{position:relative}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#a19b90;font-size:17px;pointer-events:none}
 #search{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 16px 0 43px;outline:none;color:var(--ink);box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
@@ -107,7 +107,7 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
  .symbol-card{min-height:86px;font-size:36px;border-radius:13px}
  .detail-grid{grid-template-columns:1fr}
  .detail-glyph{width:76px;height:76px;font-size:46px}
- .detail-page-inner{padding-left:16px;padding-right:16px}.detail{padding-top:18px}
+ .detail-page-inner{padding-left:16px;padding-right:16px}.detail{padding-top:18px}.section-nav{margin-top:-6px;margin-bottom:16px}.section-nav button{padding:8px 12px}.collection-browser{grid-template-columns:1fr 1fr}.collection-browser-card{gap:7px;padding:9px}.collection-browser-card .collection-symbol{width:32px;height:32px;font-size:22px}.detail-actions{padding-bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -116,8 +116,14 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 <div class="app">
  <header class="topline">
   <div class="brand"><div class="mark">✧</div><div><div class="brand-name">Cosmogramma</div><div class="brand-sub">Symbol dictionary</div></div></div>
-  <div class="version">Research edition · v1.7.12</div>
+  <div class="header-tools"><div class="version">Research edition · v1.7.14</div><button class="exit-dictionary" id="exitDictionary" type="button" aria-label="Return to keyboard" title="Return to keyboard">↩</button></div>
  </header>
+ <nav class="section-nav" id="sectionNav" aria-label="Dictionary sections">
+  <button type="button" data-view="all" aria-current="page">All Symbols</button>
+  <button type="button" data-view="collections">Collections</button>
+  <button type="button" data-view="favorites">Favorites</button>
+  <button type="button" data-view="recent">Recent</button>
+ </nav>
  <section class="hero">
   <div class="eyebrow">A reference for signs and symbols</div>
   <h1>Explore the language of symbols.</h1>
@@ -136,11 +142,11 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
  </section>
  <div class="meta-row"><span id="active-title">All collections</span><span id="count" aria-live="polite"></span></div>
  <main id="results" class="results" aria-live="polite"></main>
- <footer class="footer"><span>Cosmogramma Dictionary · v1.7.12</span><span>Unicode identity and historical interpretation are kept distinct.</span></footer>
+ <footer class="footer"><span>Cosmogramma Dictionary · v1.7.15</span><span>Unicode identity and historical interpretation are kept distinct.</span></footer>
 </div>
 <section id="detailPage" class="detail-page" aria-label="Symbol details" aria-hidden="true">
  <div class="detail-page-inner">
-  <nav class="detail-nav"><button id="backDetail" class="back-button" aria-label="Back to symbols">‹</button><span id="detailNavTitle" class="detail-nav-title">Symbol details</span></nav>
+  <nav class="detail-nav"><button id="backDetail" class="back-button" aria-label="Back to symbols">‹</button><span id="detailNavTitle" class="detail-nav-title">Symbol details</span><button id="favoriteDetail" class="favorite-detail" type="button" aria-label="Add to favorites" title="Add to favorites">☆</button><button id="exitDictionaryDetail" class="exit-detail" type="button" aria-label="Return to keyboard" title="Return to keyboard">↩</button></nav>
   <article id="detail" class="detail" aria-labelledby="detailName"></article>
  </div>
 </section>
@@ -161,7 +167,17 @@ function displayName(r){
 function collectionCount(c){return records.filter(r=>(r.collection_ids||[]).includes(c.collection_id)).length}
 let activeCollection="";
 let mode="grid";
+let activeView="all";
 let visibleRecords=[];
+let activeRecord=null;
+const FAVORITES_KEY="cosmogramma_dictionary_favorites_v1";
+const RECENTS_KEY="cosmogramma_dictionary_recent_v1";
+function readStored(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[]}catch(e){return []}}
+let favoriteIds=new Set(readStored(FAVORITES_KEY));
+let recentIds=readStored(RECENTS_KEY);
+function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favoriteIds]))}catch(e){}}
+function saveRecents(){try{localStorage.setItem(RECENTS_KEY,JSON.stringify(recentIds.slice(0,100)))}catch(e){}}
+function setView(view){activeView=view;activeCollection="";$("search").value="";document.querySelectorAll("#sectionNav [data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===view?"page":"false"));render()}
 function renderCollections(){
  const all=`<button class="collection-option" role="menuitem" data-collection=""><span class="collection-symbol">✧</span><span class="collection-label">All collections</span><span class="collection-count">${records.length.toLocaleString()}</span></button>`;
  const opts=collections.map(c=>`<button class="collection-option" role="menuitem" data-collection="${esc(c.collection_id)}" aria-current="${activeCollection===c.collection_id}"><span class="collection-symbol">${esc(c.trigger||c.collection_id)}</span><span class="collection-label">${esc(c.label)}</span><span class="collection-count">${collectionCount(c).toLocaleString()}</span></button>`).join("");
@@ -176,11 +192,22 @@ function searchText(r){
 }
 function render(){
  const term=$("search").value.trim().toLocaleLowerCase();
- visibleRecords=records.filter(r=>(!activeCollection||(r.collection_ids||[]).includes(activeCollection))&&(!term||searchText(r).includes(term)));
- $("active-title").textContent=activeCollection?(collections.find(c=>c.collection_id===activeCollection)?.label||"Selected collection"):"All collections";
- $("count").textContent=visibleRecords.length.toLocaleString()+" symbols";
  const result=$("results");
- if(!visibleRecords.length){result.innerHTML='<div class="empty">No matching symbols. Try another search or collection.</div>';return}
+ if(activeView==="collections"){
+  const filtered=collections.filter(c=>!term||c.label.toLocaleLowerCase().includes(term));
+  $("active-title").textContent="Collections";$("count").textContent=filtered.length.toLocaleString()+" collections";
+  result.className="results collection-browser";
+  result.innerHTML=filtered.map(c=>`<button class="collection-browser-card" data-open-collection="${esc(c.collection_id)}"><span class="collection-symbol">${esc(c.trigger||c.collection_id)}</span><span class="collection-label">${esc(c.label)}</span><span class="collection-count">${collectionCount(c).toLocaleString()} symbols</span></button>`).join("")||'<div class="empty">No matching collections.</div>';
+  return;
+ }
+ let pool=records;
+ if(activeView==="favorites")pool=records.filter(r=>favoriteIds.has(r.id));
+ if(activeView==="recent")pool=recentIds.map(id=>records.find(r=>r.id===id)).filter(Boolean);
+ visibleRecords=pool.filter(r=>(!activeCollection||(r.collection_ids||[]).includes(activeCollection))&&(!term||searchText(r).includes(term)));
+ const title=activeView==="favorites"?"Favorites":activeView==="recent"?"Recent":(activeCollection?(collections.find(c=>c.collection_id===activeCollection)?.label||"Selected collection"):"All Symbols");
+ $("active-title").textContent=title;
+ $("count").textContent=visibleRecords.length.toLocaleString()+" symbols";
+ if(!visibleRecords.length){result.className="results";result.innerHTML=activeView==="favorites"?'<div class="empty">No favorites yet. Open a symbol and tap the star to save it here.</div>':activeView==="recent"?'<div class="empty">Symbols you open will appear here.</div>':'<div class="empty">No matching symbols. Try another search or collection.</div>';return}
  if(mode==="grid"){
   result.className="results grid";
   result.innerHTML=visibleRecords.map((r,i)=>`<button class="symbol-card" data-index="${i}" aria-label="Open ${esc(displayName(r))}" title="${esc(displayName(r))}">${esc(r.value)}</button>`).join("");
@@ -209,6 +236,8 @@ function openDetail(r){
  const meaning=l.basic_interpretation||r.short_meaning||"No basic interpretation supplied.";
  const hist=l.historical_analysis||r.historical_analysis||"No historical analysis supplied.";
  const name=displayName(r);
+ activeRecord=r;
+ recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,100);saveRecents();
  const nameIPA=r.name_pronunciation?.ipa || (r.id==="sym-0024"?"/ˈdɑːlər saɪn/":null);
  const nameLanguage=r.id==="sym-0024"?"English · General American":(r.name_pronunciation?.language||"English");
  const sound=r.sound_value;
@@ -236,7 +265,11 @@ function openDetail(r){
   ${r.research_notes?section("Research notes",`<p>${esc(r.research_notes)}</p>`):""}
   ${l.level2_tasks?.length?section("Further research",chips(l.level2_tasks)):""}
   ${section("Sources",links(refs))}
-  <p class="small-note">Readings are not translations. Unicode names identify encoded characters; they do not by themselves establish historical meaning.</p>`;
+  <p class="small-note">Readings are not translations. Unicode names identify encoded characters; they do not by themselves establish historical meaning.</p>
+  <div class="detail-actions"><span id="detailActionStatus" class="detail-action-status" aria-live="polite"></span><button id="copySymbol" class="detail-action" type="button"><span aria-hidden="true">▢</span> Copy</button><button id="insertSymbol" class="detail-action" type="button"><span aria-hidden="true">↵</span> Insert</button></div>`;
+ $("favoriteDetail").textContent=favoriteIds.has(r.id)?"★":"☆";
+ $("favoriteDetail").setAttribute("aria-pressed",String(favoriteIds.has(r.id)));
+ $("favoriteDetail").setAttribute("aria-label",favoriteIds.has(r.id)?"Remove from favorites":"Add to favorites");
  $("detailPage").classList.add("open");
  $("detailPage").setAttribute("aria-hidden","false");
  detailOpen=true;
@@ -248,6 +281,7 @@ function closeDetail(fromPop=false){
  $("detailPage").classList.remove("open");
  $("detailPage").setAttribute("aria-hidden","true");
  detailOpen=false;
+ render();
  if(!fromPop && history.state?.cosmogrammaDetail) history.back();
 }
 function positionCollectionMenu(){
@@ -273,13 +307,38 @@ function openMenu(force){
 $("collectionButton").addEventListener("click",()=>openMenu());
 $("collectionMenu").addEventListener("click",e=>{
  const b=e.target.closest("[data-collection]");if(!b)return;
- activeCollection=b.dataset.collection;openMenu(false);renderCollections();render();
+ activeView="all";activeCollection=b.dataset.collection;openMenu(false);document.querySelectorAll("#sectionNav [data-view]").forEach(x=>x.setAttribute("aria-current",x.dataset.view==="all"?"page":"false"));renderCollections();render();
 });
+$("sectionNav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;setView(b.dataset.view)});
 $("search").addEventListener("input",render);
 $("gridButton").addEventListener("click",()=>{mode="grid";$("gridButton").setAttribute("aria-pressed","true");$("listButton").setAttribute("aria-pressed","false");render()});
 $("listButton").addEventListener("click",()=>{mode="list";$("listButton").setAttribute("aria-pressed","true");$("gridButton").setAttribute("aria-pressed","false");render()});
-$("results").addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(b)openDetail(visibleRecords[Number(b.dataset.index)])});
+$("results").addEventListener("click",e=>{
+ const collectionButton=e.target.closest("[data-open-collection]");
+ if(collectionButton){activeView="all";activeCollection=collectionButton.dataset.openCollection;$("search").value="";document.querySelectorAll("#sectionNav [data-view]").forEach(x=>x.setAttribute("aria-current",x.dataset.view==="all"?"page":"false"));renderCollections();render();return}
+ const b=e.target.closest("[data-index]");if(b)openDetail(visibleRecords[Number(b.dataset.index)])
+});
 $("backDetail").addEventListener("click",()=>closeDetail());
+function returnToKeyboard(){if(window.parent!==window)window.parent.postMessage({type:"cosmogramma:close-dictionary"},"*")}
+$("exitDictionary").addEventListener("click",returnToKeyboard);
+$("exitDictionaryDetail").addEventListener("click",returnToKeyboard);
+$("favoriteDetail").addEventListener("click",()=>{
+ if(!activeRecord)return;
+ if(favoriteIds.has(activeRecord.id))favoriteIds.delete(activeRecord.id);else favoriteIds.add(activeRecord.id);
+ saveFavorites();const yes=favoriteIds.has(activeRecord.id);
+ $("favoriteDetail").textContent=yes?"★":"☆";$("favoriteDetail").setAttribute("aria-pressed",String(yes));$("favoriteDetail").setAttribute("aria-label",yes?"Remove from favorites":"Add to favorites");
+});
+$("detail").addEventListener("click",async e=>{
+ const copy=e.target.closest("#copySymbol"),insert=e.target.closest("#insertSymbol");if(!activeRecord||(!copy&&!insert))return;
+ const value=activeRecord.value;
+ if(copy){
+  try{await navigator.clipboard.writeText(value);$("detailActionStatus").textContent="Copied"}
+  catch(err){$("detailActionStatus").textContent="Clipboard unavailable"}
+  return;
+ }
+  if(window.parent!==window){window.parent.postMessage({type:"cosmogramma:insert-symbol",value},"*")}
+  else{try{await navigator.clipboard.writeText(value);$("detailActionStatus").textContent="Copied — open from the keyboard to insert"}catch(err){$("detailActionStatus").textContent="Open from the keyboard to insert"}}
+});
 window.addEventListener("popstate",()=>{if(detailOpen)closeDetail(true)});
 $("detailPage").addEventListener("touchstart",e=>{const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY};},{passive:true});
 $("detailPage").addEventListener("touchend",e=>{if(!swipeStart)return;const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;if(dx>85&&Math.abs(dy)<90)closeDetail();},{passive:true});
@@ -289,7 +348,7 @@ window.visualViewport?.addEventListener("scroll",positionCollectionMenu);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){openMenu(false);closeDetail()}});
 document.addEventListener("click",e=>{if(!$("collectionMenu").contains(e.target)&&e.target!==$("collectionButton")&&!$("collectionButton").contains(e.target))openMenu(false)});
 
-renderCollections();render();
+renderCollections();document.querySelectorAll("#sectionNav [data-view]").forEach(x=>x.setAttribute("aria-current",x.dataset.view==="all"?"page":"false"));render();
 </script>
 </body>
 </html>
