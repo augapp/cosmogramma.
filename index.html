@@ -28,10 +28,6 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .editor:empty:before{content:attr(data-placeholder);color:#77797e}
 .keyboard-area{flex:0 0 auto;padding-bottom:1px;position:relative}
 .board{position:relative}
-.side-return{display:none;position:absolute;top:24px;bottom:0;width:48px;min-width:44px;border:0;padding:0;background:transparent;z-index:7;touch-action:manipulation}
-.keyboard-area.layer-two .side-return,.keyboard-area.layer-three .side-return{display:block}
-.side-return.left{left:calc(-1 * max(7px, env(safe-area-inset-left)))}
-.side-return.right{right:calc(-1 * max(7px, env(safe-area-inset-right)))}
 .layer-label{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px;font-size:12px;font-weight:700}
 .layer-label small{font-size:10px;color:#9b9ca1;font-weight:400}
 .board{background:var(--panel);border:1px solid #292a2d;border-radius:19px;padding:7px;display:flex;flex-direction:column;gap:5px;box-shadow:0 5px 18px #0008}
@@ -56,7 +52,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;transform:none}
 .popup-title{flex:0 0 auto;font-size:12px;color:#d4d5d7;margin:0 0 9px}
 .choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
-.choice{height:42px;border:0;border-radius:8px;background:#f0f0f1;color:#151619;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif}
+.choice{height:42px;border:1px solid #4a4d55;border-radius:8px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif}
 .actions{display:flex;gap:6px;justify-content:flex-end}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
 /* Stable viewport sizing on mobile Safari and installed PWAs */
 html,body{min-height:100%;min-height:100dvh}
@@ -247,15 +243,15 @@ body{
 .key.mark{color:#e0c58d}
 .key .hint{color:#d6bd82}
 .popup{
- background:linear-gradient(150deg,#292e39,#1d222c);
- border:1px solid #887653;
+ background:#171a20;
+ border:1px solid #414650;
  box-shadow:0 12px 30px #000c;
 }
-.popup-title{color:#ddcda9}
+.popup-title{color:#f2f2f2}
 .choice{
- background:linear-gradient(180deg,#e4dccb,#cfc4ae);
- color:#25242a;border:1px solid #fff8;
- box-shadow:0 2px 4px #0005;
+ background:#242831;
+ color:#fff;border:1px solid #4a4d55;
+ box-shadow:0 2px 4px #0008;
 }
 .action{
  background:#292e38;border-color:#61543e;color:#dfd2b6;
@@ -278,6 +274,12 @@ body{
 /* Dedicated font for the Mesopotamian cuneiform pack */
 .mesopotamian-font{font-family:'Noto Sans Cuneiform','Noto Sans Symbols 2','Noto Sans Symbols',serif!important}
 .greek-mystery-font{font-family:'GFS Didot','GFS Neohellenic','Noto Sans Symbols 2','Noto Sans Symbols','Segoe UI Symbol',serif!important}
+
+/* v14: dark high-contrast symbol menus */
+.popup,.popup.symbol-popup{background:#171a20!important;border-color:#414650!important}
+.popup-title{color:#fff!important}
+.choice{background:#252a33!important;color:#fff!important;border:1px solid #505762!important}
+
 </style>
 </head>
 <body>
@@ -290,8 +292,6 @@ body{
  </section>
  <section class="keyboard-area">
   <div class="layer-label"><span id="layerName">1. Greek alphabet layer</span><small id="layerDesc">Base layer</small></div>
-  <button class="side-return left" id="sideReturnLeft" aria-label="Return to Greek layer"></button>
-  <button class="side-return right" id="sideReturnRight" aria-label="Return to Greek layer"></button>
   <div class="board" id="board">
    <div class="grid marks" id="marks"></div>
    <div class="grid ten" id="row1"></div>
@@ -316,12 +316,12 @@ const rows=[
  ],
  [
   ['1','2','3','4','5','6','7','8','9','0'],
-  ['−','/','·',':','(',')','€','♠','@','«'],
+  ['−','/','·',':','()','€','♠','@','«'],
   ['ॐ','†','☸︎','☪︎','☯︎','☥','✡︎','⛩','🜚','ᛞ'],
   ['#+=','—','!','?','♓︎','☉','☊','⚷','𒀭','🜃','⌫']
  ],
  [
-  ['[',']','{','}','#','%','^','*','+','='],
+  ['[]','{}','#','%','^','*','+','='],
   ['−','\\','≈','≠','<','>','∧','∨','¬','•'],
   ['±','×','÷','≤','≥','√','∞','Σ','∫','∀'],
   ['123','∂','∇','∅','∈','∉','≡','∴','∝','↔','⌫']
@@ -338,6 +338,14 @@ function insertText(t){
  if(t==='«'){t=quoteOpen?'«':'»';quoteOpen=!quoteOpen}
  if(t==='.' ){const txt=editor.textContent;if(txt.endsWith('..')){deleteBeforeCaret(2);t='…'}}
  insertRaw(t);saveCaret()
+}
+const pairedOpen={'()':'(', '[]':'[', '{}':'{'};
+const pairedClose={'()':')', '[]':']', '{}':'}'};
+const pairState={};
+function insertPair(pair){
+ const open=pairedOpen[pair],close=pairedClose[pair];
+ if(pairState[pair]){insertText(close);pairState[pair]=false}
+ else{insertText(open);pairState[pair]=true}
 }
 function insertRaw(t){const s=getSelection();if(!s||!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();const node=document.createTextNode(t);r.insertNode(node);r.setStartAfter(node);r.collapse(true);s.removeAllRanges();s.addRange(r);editor._range=r.cloneRange()}
 function deleteBeforeCaret(n=1){
@@ -500,7 +508,7 @@ const menus={
   '☉','☽','☾','☿','♀','♂','♃','♄','♅','⛢','♆','⯉','♇','⯓','♁','🜨',
   '☊','☋','⚸','⊗','🝴','Vx','℞','D',
   '☌','☍','□','△','⚹','⚻','⚺','∠','⚼','∥','∦',
-  '🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘','\u{1F775}','\u{1F776}',
+  '\u{1F775}','\u{1F776}',
   '⚳','⚴','⚵','⚶','⯙','⯚','⯘','⯰','⯲','⯱',
   ...Array.from({length:17},(_,i)=>String.fromCodePoint(0x1CEC0+i)),
   ...Array.from({length:4},(_,i)=>String.fromCodePoint(0x1F777+i)),
@@ -555,16 +563,16 @@ const menus={
  // Hindu traditions: Om in four scripts, auspicious signs, ritual and mantra syllables.
  'ॐ':['Ινδουιστικά σύμβολα και bija-mantra · Hindu',[
   'ॐ','🕉','ૐ','ௐ','ༀ','卐','卍','࿕','࿗','࿖','࿘',
-  '🪷','🔱','📿','🪔','🛕','🪬','श्री','श्रीं','ह्रीं','क्लीं','ऐं','गं','ॐ नमः शिवाय','नमः'
+  'श्री','श्रीं','ह्रीं','क्लीं','ऐं','गं','ॐ नमः शिवाय','नमः'
  ]],
 
  // Buddhism: Dharma and Tibetan Vajrayana symbols; Tibetan Unicode religious-symbol repertoire.
  '☸︎':['Βουδιστικά σύμβολα · Buddhist',[
-  '☸','🪷','卐','卍','࿕','࿗','࿖','࿘',
+  '☸','卐','卍','࿕','࿗','࿖','࿘',
   'ༀ','ཨ','ཨཱཿ','ཧཱུྃ','སྭཱཧཱ',
   '࿅','࿆','࿇','࿈','࿉','࿊','࿋','࿌','࿎','࿏',
   '༄','༅','༆','༇','༈','༉','༊','།','༎','༑','༔',
-  '྾','྿','🔔','📿','☯'
+  '྾','྿','☯'
  ]],
 
  // Christianity: historic cross forms, Christograms, Greek abbreviations and church signs.
@@ -572,13 +580,13 @@ const menus={
   '†','‡','✝','✞','✟','✠','✚','✛','✜','♱','♰','🕆','🕇','🕈',
   '☦','☩','☨','⳨','⳩','⳪','Ⳬ','ⳬ','Ⳮ','ⳮ','⳯',
   '☧','✙','ΧΡ','ΙϹ','ΧϹ','IC XC','IHS','INRI','Α','Ω','α','ω',
-  '✥','✣','✤','⚜','♁','⛪','⛨','📿','🕊','🕯','📖'
+  '✥','✣','✤','⚜','♁','⛪','⛨',
  ]],
 
  // Islam: the crescent, Quranic ligatures and sacred-site/prayer forms.
  '☪︎':['Ισλαμικά σύμβολα και αραβικές καλλιγραφικές μορφές · Islam',[
   '☪','☫','۞','﷽','ﷲ','ﷻ','ﷺ','ؐ','ؑ','ؒ','ؓ','ؔ','ؕ','ؖ','ؗ',
-  '☾','☽','✦','✧','🕋','🕌','📿','🪬'
+  '☾','☽','✦','✧',
  ]],
 
  // Kabbalah and Judaism deliberately combined in the requested order:
@@ -593,7 +601,7 @@ const menus={
   'עץ חיים','עשר ספירות','שלוש אמות','שבע כפולות','שתים עשרה פשוטות',
   'אמש','בגדכפרת','הוי״ה','יהוה','אהיה','שדי','אור אין סוף',
   // 4. Jewish symbols and traditional terms
-  '✡','🕎','🔯','🪬','🕍','חי','מגן דוד','מנורה','תורה','שבת','📜','📿'
+  '✡','חי','מגן דוד','מנורה','תורה','שבת',
  ]],
 
  // Taoism and Yijing combined as one Chinese cosmology/divination pack.
@@ -606,7 +614,7 @@ const menus={
 
  // Seventh tradition added in the freed slot: Shinto.
  '⛩':['神道 · Shinto',[
-  '⛩','🏯','神','神道','鳥居','注連縄','紙垂','御幣','御神鏡','勾玉','祓','祝詞','大麻','📿'
+  '⛩','神','神道','鳥居','注連縄','紙垂','御幣','御神鏡','勾玉','祓','祝詞','大麻',
  ]],
 
  '𒀭':['Μεσοποταμιακή σφηνοειδής γραφή · πλήρες σύνολο Unicode ('+String(1234)+' assigned signs and numerals)',[
@@ -670,6 +678,7 @@ menus['☊']=menus['☉'];
 // ⚷ is reserved for the Ancient Greek symbol collection; Chiron's glyph opens that collection.
 // ⚳ slot is now the Mesopotamian cuneiform trigger on layer 2.
 function longAction(ch){
+ if(pairedOpen[ch]){stickySymbolMenu=true;popup('Paired brackets · repeat as needed',[pairedOpen[ch],pairedClose[ch]]);return}
  if(layer===2)return;
  if(layer===1&&menus[ch]){stickySymbolMenu=true;popup(menus[ch][0],menus[ch][1]);return}
  if(layer===0&&ch==='σ')popup('Σίγμα',['σ','ς']);
@@ -681,9 +690,11 @@ function makeKey(ch,kind='normal'){
  if(isGreek)b.classList.add('greek');
  if(['⇧','⌫','#+=','123'].includes(ch))b.classList.add('utility');
  if(ch==='⌫')b.classList.add('back');
+ if(pairedOpen[ch])b.classList.add('paired-key');
  if(ch==='⇧')b.classList.add('shift');
  const normal=()=>{
   if(ch==='⇧'){shift=!shift;render();return}
+  if(pairedOpen[ch]){insertPair(ch);return}
   if(ch==='⌫'){backspace();return}
   if(ch==='#+='){layer=layer===1?2:1;render();return}
   if(ch==='123'&&layer===2){layer=1;render();return}
@@ -692,7 +703,7 @@ function makeKey(ch,kind='normal'){
   if(layer===0&&shift&&isGreek){insertText(ch.toUpperCase());shift=false;render();return}
   insertText(ch)
  };
- b.onpointerdown=e=>{e.preventDefault();longFired=false;if((menus[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch)))){pressTimer=setTimeout(()=>{longFired=true;longAction(ch)},430)}};
+ b.onpointerdown=e=>{e.preventDefault();longFired=false;if((menus[ch]||pairedOpen[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch)))){pressTimer=setTimeout(()=>{longFired=true;longAction(ch)},430)}};
  b.onpointerup=()=>clearTimeout(pressTimer);b.onpointerleave=()=>clearTimeout(pressTimer);
  b.onclick=()=>{if(longFired){longFired=false;return}normal()};
  return b
@@ -702,8 +713,6 @@ function render(){
  keyboardArea.classList.toggle('layer-two',layer===1);
  keyboardArea.classList.toggle('layer-three',layer===2);
  // Dismissing a long-press popup must not change the active keyboard layer.
- $('sideReturnLeft').onclick=()=>{layer=0;hidePopup();render()};
- $('sideReturnRight').onclick=()=>{layer=0;hidePopup();render()};
  const name=['1. Greek alphabet layer','2. Numbers and punctuation','3. Extended symbols'][layer];
  $('layerName').textContent=name;$('layerDesc').textContent=['Base layer','First symbol layer','Second symbol layer'][layer];
  $('marks').innerHTML='';$('marks').style.display=layer===0?'grid':'none';
@@ -727,14 +736,13 @@ function render(){
 $('copy').onclick=async()=>{const text=editor.innerText;try{await navigator.clipboard.writeText(text);$('copy').textContent='Αντιγράφηκε';setTimeout(()=>$('copy').textContent='Αντιγραφή',1200)}catch(e){}};
 $('clear').onclick=()=>{editor.innerHTML='';editor._range=null;editor.focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{
+ // Close a sticky menu when the user taps elsewhere, but never consume that
+ // pointer event. The underlying key must still receive its click on either edge.
  if(stickySymbolMenu&&!e.target.closest('.popup')){
-  // Dismiss the layer-two symbol menu only; keep the active keyboard layer unchanged.
   hidePopup();
-  e.preventDefault();
-  e.stopPropagation();
   return;
  }
- if(!e.target.closest('.popup')&&!e.target.closest('.key'))hidePopup()
+ if(!e.target.closest('.popup')&&!e.target.closest('.key'))hidePopup();
 },true);
 render();
 })();
