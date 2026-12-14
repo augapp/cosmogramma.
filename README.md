@@ -1,12 +1,11 @@
-# Cosmogramma PWA — v23
+# Cosmogramma PWA — v24
 
-Responsive phone layout refinement.
+Hindu symbol collection refinement.
 
-- Retains the v22 Layer 3 arrangement: ten keys in rows 1–3; eight mathematical symbols plus layer-change and backspace in row 4; standard bottom control row with wide spacebar.
-- Keeps the unique mathematical proportion symbol ∷ in row 1.
-- Uses the full available phone width with narrower outer margins.
-- Limits the editor height on phones so the keyboard has room to remain visible, while allowing it to expand on larger screens.
-- Slightly increases phone key sizing to use the available screen area.
-- Service-worker cache updated to v23.
+- Keeps Om (ॐ) as the long-press collection opener and restores Om inside the collection.
+- Adds standalone sacred signs and short one- or two-syllable Devanagari seed forms.
+- Excludes mantra sentences and long devotional text.
+- Preserves the v23 responsive keyboard layout and Layer 3 arrangement.
+- Service-worker cache updated to v24.
 
-Test on the target iPhone and other viewport sizes; no physical-device test is implied.
+Test on the target iPhone after publishing; no physical-device test is implied.
