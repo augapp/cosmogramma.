@@ -48,10 +48,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .key .hint{position:absolute;right:4px;bottom:2px;font:11px "GFS Didot",serif;color:#c4c5c8}
 .key.mark{font-size:20px}
 .popup{position:absolute;z-index:8;left:7px;right:7px;top:7px;bottom:7px;width:auto;max-height:none;padding:9px;background:#2b2c30;border:1px solid #55565a;border-radius:13px;box-shadow:0 8px 24px #000d;display:none}
-.popup.show{display:flex;flex-direction:column;overflow:hidden;min-height:0;overscroll-behavior:none;touch-action:pan-y}
-.popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;transform:none;overflow:hidden}
+.popup.show{display:flex;flex-direction:column;overflow:hidden;min-height:0;overscroll-behavior:none;overscroll-behavior-x:none;touch-action:none}
+.popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;max-width:calc(100% - 14px);box-sizing:border-box;transform:none;overflow:hidden;touch-action:none}
 .popup-title{flex:0 0 auto;font-size:12px;color:#d4d5d7;margin:0 0 9px}
-.choices{display:grid;flex:1 1 0;grid-template-columns:repeat(auto-fill,38px);grid-auto-rows:38px;align-content:start;justify-content:start;justify-items:stretch;gap:3px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal;overflow-anchor:none}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
+.choices{display:grid;flex:1 1 0;grid-template-columns:repeat(auto-fill,38px);grid-auto-rows:38px;align-content:start;justify-content:start;justify-items:stretch;gap:3px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overscroll-behavior-x:none;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal;overflow-anchor:none}.choices{width:100%;max-width:100%;box-sizing:border-box;justify-content:start;contain:inline-size;scrollbar-gutter:stable;max-width:100%;}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
+.choices>*{max-width:100%;}
 .choice{width:38px;height:38px;min-width:38px;border:1px solid #4a4d55;border-radius:7px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;white-space:nowrap;touch-action:manipulation}
 .actions{display:flex;gap:6px;justify-content:flex-end}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
 /* Stable viewport sizing on mobile Safari and installed PWAs */
@@ -62,6 +63,17 @@ body{-webkit-text-size-adjust:100%;overscroll-behavior:none}
 .key{min-height:34px}
 button{touch-action:manipulation}
 
+/* Phone fit: give the keyboard the full device width and reserve vertical room for every row. */
+@media(max-width:699px){
+ .app{width:100%;max-width:none;padding-left:3px;padding-right:3px;gap:5px}
+ .editor-wrap{flex:1 1 0;min-height:105px;max-height:36dvh}
+ .keyboard-area{width:100%;max-width:none;margin:0}
+ .board{width:100%;padding:4px;gap:4px}
+ .grid{width:100%;gap:4px}
+ .key{height:clamp(36px,6dvh,46px)}
+ .bottom .key{height:clamp(40px,6.5dvh,49px)}
+}
+
 /* Compact iPhones, including iPhone SE (3rd generation, 375 CSS px) */
 @media(max-width:390px){
  :root{--gap:4px}
@@ -69,7 +81,7 @@ button{touch-action:manipulation}
  .topbar{height:25px;flex-basis:25px;padding:0 3px}
  .brand{font-size:15px}
  .status{font-size:9px;padding:4px 7px}
- .editor-wrap{min-height:48px;gap:4px}
+ .editor-wrap{min-height:105px;max-height:36dvh;flex:1 1 0;gap:4px}
  .editor-label{font-size:11px}
  .editor{padding:8px 9px;font-size:18px;line-height:1.35}
  .actions{gap:5px}
@@ -84,7 +96,7 @@ button{touch-action:manipulation}
  .key.space{font-size:clamp(11px,3.3vw,14px)}
  .popup{padding:7px}
  .popup.symbol-popup{left:clamp(44px,10vw,58px);right:clamp(44px,10vw,58px)}
- .choices{grid-template-columns:repeat(auto-fill,36px);grid-auto-rows:36px;gap:3px;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+ .choices{grid-template-columns:repeat(auto-fill,36px);grid-auto-rows:36px;gap:3px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;touch-action:pan-y}
  .choice{width:36px;min-width:36px;height:36px;font-size:20px}
 }
 
@@ -124,7 +136,7 @@ button{touch-action:manipulation}
  .popup{left:11px;right:11px;top:11px;bottom:11px;padding:13px}
  .popup.symbol-popup{left:clamp(54px,8vw,78px);right:clamp(54px,8vw,78px)}
  .popup-title{font-size:15px}
- .choices{grid-template-columns:repeat(auto-fill,46px);grid-auto-rows:46px;gap:3px;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+ .choices{grid-template-columns:repeat(auto-fill,46px);grid-auto-rows:46px;gap:3px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;touch-action:pan-y}
  .choice{width:46px;min-width:46px;height:46px;font-size:27px}
 }
 
@@ -263,7 +275,7 @@ body{
 
 
 /* Script-aware religious and cosmological symbol menus */
-.religion-hindu{font-family:'Noto Sans Devanagari','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif!important}
+.religion-hindu{font-family:'Noto Sans Symbols 2','Noto Sans Symbols','Segoe UI Symbol',sans-serif!important}
 .religion-buddhist{font-family:'Noto Sans Tibetan','Noto Sans Devanagari','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif!important}
 .religion-christian{font-family:'Noto Sans Symbols 2','Noto Sans Symbols','Noto Sans Egyptian Hieroglyphs','GFS Didot',serif!important}
 .religion-islam{font-family:'Noto Sans Arabic','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif!important}
@@ -321,10 +333,10 @@ const rows=[
   ['#+=','—','!','?','♓︎','☉','☊','⚷','𒀭','🜃','⌫']
  ],
  [
-  ['[]','{}','∓','∼','∴','∵','∠','∡','⊂','⊃'],
+  ['[]','{}','∓','∼','∷','∵','∠','∡','⊂','⊃'],
   ['−','\\','≈','≠','<','>','∧','∨','¬','•'],
   ['±','×','÷','≤','≥','√','∞','Σ','∫','∀'],
-  ['123','∂','∇','∅','∈','∉','≡','∴','∝','↔','⌫']
+  ['123','∂','∇','∅','∈','∉','≡','∝','↔','⌫']
  ]
 ];
 const polyVowels='αεηιουωΑΕΗΙΟΥΩ';

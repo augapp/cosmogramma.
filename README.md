@@ -1,12 +1,12 @@
-# Cosmogramma v19
+# Cosmogramma PWA — v23
 
-Fixes based on the supplied iPhone screenshot:
-- Corrected the row renderer so every 11-key row, including Layer 3's bottom symbol row, uses an 11-column layout. This keeps the backspace key on the same row instead of wrapping alone.
-- Kept Layer 3's first three rows at ten columns, matching the other symbol layers.
-- Rebuilt long-press menus as tightly packed fixed-width symbol cells aligned from the left, rather than stretching a few symbols across the full popup width.
-- The popup itself is locked against scrolling; only the symbol grid scrolls vertically. Horizontal overflow is clipped and horizontal panning is disabled.
-- Hindu collection remains a standalone-symbol collection only. Its Om key remains the trigger; no mantra text or syllabic sequences are included.
-- Dark menu backgrounds and white Unicode characters are retained.
-- Service-worker cache updated to v19.
+Responsive phone layout refinement.
 
-Validation: JavaScript syntax check passed. Actual touch and font behavior still requires testing on iPhone.
+- Retains the v22 Layer 3 arrangement: ten keys in rows 1–3; eight mathematical symbols plus layer-change and backspace in row 4; standard bottom control row with wide spacebar.
+- Keeps the unique mathematical proportion symbol ∷ in row 1.
+- Uses the full available phone width with narrower outer margins.
+- Limits the editor height on phones so the keyboard has room to remain visible, while allowing it to expand on larger screens.
+- Slightly increases phone key sizing to use the available screen area.
+- Service-worker cache updated to v23.
+
+Test on the target iPhone and other viewport sizes; no physical-device test is implied.
