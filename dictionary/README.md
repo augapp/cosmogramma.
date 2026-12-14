@@ -1,1 +1,17 @@
+# Cosmogramma Dictionary Foundation v1.0.0
 
+This is a working offline-capable dictionary UI and a versioned data foundation built against the pinned `index.html` source blob listed in `dictionary-data.json`.
+
+## Open locally
+Open `index.html` in a browser with `dictionary-data.json` beside it. For browser security, use a local static server or deploy both files to the same static site path; the UI fetches the JSON file.
+
+## Files
+- `index.html` — responsive Symbols/Languages UI, search, grid/list, collection filter and detail panel.
+- `dictionary-data.json` — normalized records, keyboard origins, collection memberships, Unicode metadata and generated-range descriptors.
+- `audit-report.json` — counts, limitations and validation backlog.
+
+## Evidence policy
+Unicode names are not historical meanings. Meaning and historical-analysis fields remain empty until references support them. Record status vocabulary distinguishes documented historical meaning, scholarly interpretation, traditional interpretation, modern interpretation, uncertainty and unresearched status.
+
+## Coverage status
+This package is a verifiable foundation, not a complete character-by-character extraction of every long-press collection. The audit report lists exact known gaps. In particular, the long cuneiform list and remaining generated/expanded menu values still require automated extraction from the pinned source and comparison with rendered menus.
