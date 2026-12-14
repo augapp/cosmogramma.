@@ -1,17 +1,17 @@
-# Cosmogramma v28 — iPhone bottom-edge layout correction
+Cosmogramma v29 — keyboard editor and bottom-edge correction
 
-This update corrects the layout visible in the supplied iPhone screenshot. The prior v27 shell sized the app from a JavaScript `visualViewport.height` measurement, which left a large unused area below the keyboard on the affected device.
+Replace these two files in the repository root:
+- index.html
+- service-worker.js
 
-## Replace these two repository-root files
-- `index.html` — use the included `index.html`
-- `service-worker.js` — use the included `service-worker.js`
+This update is based on the v28 keyboard package. It retains the existing keyboard layers, symbol collections, insertion logic and visual design.
 
-Do not replace `dictionary/index.html`. No keyboard character data or dictionary data is changed.
+Corrections:
+- Removes the additional 5px mobile bottom gutter while retaining the iOS safe-area inset.
+- Tightens and regularizes the editor line-height and vertical padding to align the insertion caret with the text line.
+- Tracks iOS selection changes and editor focus to keep the saved insertion range current when tapping custom keys.
+- Bumps the service-worker cache name to v29 so the new shell is not hidden by the v28 cache.
 
-## Refresh on iPhone
-1. Upload both files to the repository root and commit them to the GitHub Pages branch.
-2. Wait for the deployment to finish.
-3. Open the site in Safari while online, then close the installed Home Screen app fully and reopen it.
-4. If it still shows the previous shell, remove the old Home Screen shortcut and add it again from the updated Safari page.
+Do not replace dictionary/index.html.
 
-The app shell now fills the viewport using top/bottom edge anchoring and retains the iPhone safe-area insets.
+After deployment, open the site in Safari once, then fully close and reopen the Home Screen app. If an old shell persists, remove the Home Screen shortcut and add it again from the updated Safari page.

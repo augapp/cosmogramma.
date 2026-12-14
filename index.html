@@ -341,6 +341,28 @@ body { position:fixed; inset:0; }
   .bottom .key { height:clamp(46px, 6.5vh, 64px); }
 }
 
+
+/* v29 — align the text caret with the writing line and remove the extra bottom gutter */
+@media (max-width:699px){
+  .app{
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  .keyboard-area{padding-bottom:0;margin-bottom:0;}
+  .board{margin-bottom:0;}
+}
+.editor{
+  display:block;
+  font-size:21px;
+  line-height:1.22;
+  padding-top:9px;
+  padding-bottom:9px;
+  text-align:start;
+  vertical-align:top;
+  -webkit-user-modify:read-write-plaintext-only;
+}
+@media (max-width:390px){
+  .editor{font-size:19px;line-height:1.22;padding-top:8px;padding-bottom:8px;}
+}
 </style>
 </head>
 <body>
@@ -393,6 +415,18 @@ function saveCaret(){const s=getSelection();if(!s||!s.rangeCount)return;const r=
 function restoreCaret(){editor.focus({preventScroll:true});const s=getSelection();if(editor._range){s.removeAllRanges();s.addRange(editor._range)}else{const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);s.removeAllRanges();s.addRange(r)}}
 editor.addEventListener('keyup',saveCaret);editor.addEventListener('mouseup',saveCaret);editor.addEventListener('touchend',()=>setTimeout(saveCaret,0));
 editor.addEventListener('input',saveCaret);
+document.addEventListener('selectionchange',()=>{
+ const s=getSelection();
+ if(!s||!s.rangeCount)return;
+ const r=s.getRangeAt(0);
+ if(editor.contains(r.startContainer))editor._range=r.cloneRange();
+});
+editor.addEventListener('focus',()=>{
+ requestAnimationFrame(()=>{
+  const s=getSelection();
+  if(s&&s.rangeCount&&editor.contains(s.getRangeAt(0).startContainer))saveCaret();
+ });
+});
 function insertText(t){
  restoreCaret();
  if(t===' '){const txt=editor.textContent;if(txt.endsWith('σ')&&!preserveSigmaOnNextSpace){deleteBeforeCaret(1);insertRaw('ς')}preserveSigmaOnNextSpace=false}
