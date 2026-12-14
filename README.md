@@ -68,3 +68,71 @@ After uploading an update, allow GitHub Pages to redeploy. The service-worker ca
 - Added subtle surface gradients, borders, and depth to the board, editor, popups, and keys.
 - Kept customization controls out of this release; theme selection and user font/color settings remain future features.
 - Preserved the existing keyboard logic, Unicode dwarf-planet symbols, and touch-target dimensions.
+
+
+### v8 — Astrological glyph coverage and expanded touch menus
+- Preserved Layer 3 bottom-left `ΑΒΓ` routing directly to Layer 1.
+- Applied Astromoony Sans to categories it documents: Sun/major planets, planetary moons, dwarf planets, dwarf-planet moons, and most asteroid/Trojan symbols. Zodiac signs and general astrological aspects remain on Noto symbol fallbacks because Astromoony does not claim coverage for those groups.
+- Expanded the planetary menu with Earth and alternate planetary symbols plus Astromoony moon ligatures.
+- Expanded the asteroid/minor-body menu with Unicode 17 asteroid symbols U+1CEC0–U+1CED0, alternate historical symbols, Eris and Sedna, all five dwarf planets, selected moon ligatures, and Astromoony private-use symbols E000–E005 (Chaos, Varuna, Ixion, Salacia, Varda, Gǃkúnǁʼhòmdímà).
+- Made long-press menus fill the keyboard board vertically, leaving side margins of roughly one key width; the choices area scrolls within the popup.
+- Expanded invisible side-return touch zones to at least 44px and extended them to the screen edges; they return from Layers 2 and 3 to Layer 1.
+- Kept the popup font split accurate: Astromoony for its documented astronomical categories; Noto/system symbol fonts for zodiac, aspects, and unrelated symbol sets.
+- Code and package structure checked. Actual glyph appearance and touch accuracy still require physical iPhone testing.
+
+
+### v9 — World symbol collections
+- Added dedicated long-press menus for Hinduism, Buddhism, Christianity, Islam, Taoism/Yijing, and Shinto.
+- Combined Kabbalah and Judaism in one menu in the requested order: four elements; all 22 Hebrew letters; Kabbalistic terms and structures; Jewish symbols and terms.
+- Added Shinto as the seventh religious/spiritual tradition, using the freed key position previously occupied by the heart/card-suit key.
+- Moved card-suit variants to long-press on `&`, preserving all four filled and four outline suits.
+- Added script-aware webfonts for Devanagari, Tibetan, Arabic, Hebrew, Simplified Chinese, and Japanese; retained Noto Symbols fallbacks.
+- Hindu pack includes Om forms in Devanagari, Gujarati, Tamil and Tibetan, svasti forms, lotus, trident, lamp, temple and selected bija/mantra text forms.
+- Buddhist pack includes Dharma wheel, lotus, Tibetan religious symbols U+0FC4–U+0FCC, svasti forms U+0FD5–U+0FD8, Tibetan Om/mantra syllables and ritual marks.
+- Christian pack includes Unicode cross variants, Chi Rho, Coptic Khi-Rho, Greek Christograms and common textual abbreviations.
+- Islamic pack includes crescent, Rub el Hizb, Bismillah, Allah and honorific ligatures, plus Kaaba, mosque and prayer-bead symbols.
+- Taoism/Yijing pack includes Yin-Yang, eight trigrams, six-line hexagrams U+4DC0–U+4DFF, yin/yang line forms and Chinese cosmological terms.
+- Shinto pack includes torii, shrine and Japanese ritual terms.
+- These are curated Unicode/text collections, not a claim that every tradition's complete iconography is encoded in Unicode. Some ritual emblems are not individually encoded; descriptive terms are provided where appropriate.
+- Code/package structure checked. Glyph coverage and layout still require physical-device testing.
+
+
+### v10 — Expanded historical and symbolic collections
+- Expanded the Christian long-press pack with Latin, Eastern Christian and Coptic cross forms, Christograms, sacred monograms, liturgical and ecclesial symbols.
+- Merged Elder Futhark and Ogham into one Northern European writing-symbol pack, including 24 Elder Futhark runes, Ogham letters, Forfeda and punctuation.
+- Merged planetary symbols, lunar nodes, Lilith, Fortune, Vertex, aspects, lunar phases, asteroids, dwarf planets, selected minor bodies, centaurs and planetary-moon glyphs into one Astrology & Astronomy collection. Former `☊`, `⚷` and `⚳` long-press keys remain aliases.
+- Added Mesopotamian cuneiform, opened by `𒀭` (DINGIR, divine determinative/star sign), on Layer 3 in the former section-sign position.
+- Added Noto Sans Cuneiform for the Mesopotamian menu.
+- Preserved the playing-card pack on `&`, including filled and outline suit forms.
+- The cuneiform list is a curated starter collection, not a complete sign inventory. Compound sequences need specialist lexical review before being treated as standard spellings.
+- JavaScript syntax and package structure checked; physical-device glyph rendering remains to be tested.
+
+
+## Version 11 changes
+
+- Moved the Mesopotamian cuneiform trigger 𒀭 to Layer 2. Its long-press menu now includes all 1,234 assigned Unicode characters whose Unicode names identify them as Cuneiform across the Cuneiform, Cuneiform Numbers and Punctuation, and Early Dynastic Cuneiform blocks. Reserved/unassigned code points are excluded. The Unicode repertoire is not the same as every historically attested sign variant or every sign-list entry; consult Unicode UTR #56 and Oracc sign-list data for sign identity and values.
+- Moved the playing-card suits to Layer 3, using ♠ as the long-press trigger.
+- Added a Layer 3 € key; long-press opens a combined currency-symbol collection. The regular tap still inserts €.
+- Replaced the Layer 2 € key with ∇ and added ∂ and ∇ to the mathematical-symbol area of Layer 3.
+- Extended long-press symbol menus to Layer 3.
+- Validation: JavaScript syntax check only; test glyph coverage, popup scrolling, and interaction on the target iPhone before deployment.
+
+
+### v12 — Layer 2 consolidation and Greek references
+- Kept the currency key `€` and card-suit key `♠` on Layer 2; their long-press menus contain the currency-symbol collection and all four card suits with outline variants.
+- Removed `∇` from Layer 2. Mathematical symbols remain available on Layer 3.
+- Removed the duplicate currency and card-suit keys from Layer 3 and filled those positions with logical operators.
+- Disabled long-press menus on Layer 3 for the time being.
+- Expanded the `⚷` Chiron long-press collection with archaic Greek letters and numeral signs, Greek editorial marks, philosophical vocabulary, Orphic/Pythagorean and mystery-tradition references, ritual terms, and Chiron/Centaur references.
+- The collection mixes Unicode characters with selectable Greek text labels where no dedicated glyph exists; the textual items are not presented as ancient standalone symbols.
+- JavaScript syntax checked; physical iPhone glyph and touch testing remains outstanding.
+
+
+## v13 update — Ancient Greek symbol collection
+- Layer 2 retains the € currency key and ♠ playing-card key; both open their long-press collections.
+- Layer 3 remains a mathematical/symbol layer with long-press menus disabled.
+- ∇ is not present on Layer 2.
+- The ⚷ Chiron glyph opens a symbol-only Ancient Greek collection: archaic Greek letterforms and numeral signs, editorial/papyrological marks, Pythagorean geometric emblems, and non-verbal celestial/ritual iconography.
+- Popup typography prioritizes GFS Didot and GFS Neohellenic, with Noto Sans Symbols fallbacks.
+- The Ephesian Letters are not inserted as words: they are historically transmitted verbal formulae, not a set of dedicated Unicode glyphs. Likewise, the tetractys is a dot arrangement rather than a single encoded character. The collection therefore uses geometric symbols without falsely presenting invented glyphs as ancient signs.
+- The Chiron trigger ⚷ is assigned to the Greek collection rather than the combined astrology menu. The astrology collection remains available through ☉ and ☊.
