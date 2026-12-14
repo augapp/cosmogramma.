@@ -15,3 +15,7 @@ Unicode names are not historical meanings. Meaning and historical-analysis field
 
 ## Coverage status
 This package is a verifiable foundation, not a complete character-by-character extraction of every long-press collection. The audit report lists exact known gaps. In particular, the long cuneiform list and remaining generated/expanded menu values still require automated extraction from the pinned source and comparison with rendered menus.
+
+## Mobile detail navigation update (v1.0.1)
+
+Selecting a symbol now opens a full-screen detail view. The detail content starts at the top of the page. A persistent top-left Back button returns to the collection, and a rightward swipe beginning near the left screen edge also returns. The collection remains mounted behind the detail view, preserving its scroll position and filters.
