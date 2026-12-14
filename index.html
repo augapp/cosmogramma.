@@ -48,11 +48,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .key .hint{position:absolute;right:4px;bottom:2px;font:11px "GFS Didot",serif;color:#c4c5c8}
 .key.mark{font-size:20px}
 .popup{position:absolute;z-index:8;left:7px;right:7px;top:7px;bottom:7px;width:auto;max-height:none;padding:9px;background:#2b2c30;border:1px solid #55565a;border-radius:13px;box-shadow:0 8px 24px #000d;display:none}
-.popup.show{display:flex;flex-direction:column;overflow:hidden;min-height:0}
-.popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;transform:none}
+.popup.show{display:flex;flex-direction:column;overflow:hidden;min-height:0;overscroll-behavior:none;touch-action:pan-y}
+.popup.symbol-popup{left:clamp(44px,10vw,64px);right:clamp(44px,10vw,64px);width:auto;transform:none;overflow:hidden}
 .popup-title{flex:0 0 auto;font-size:12px;color:#d4d5d7;margin:0 0 9px}
-.choices{display:grid;flex:1 1 auto;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;justify-items:stretch;gap:2px;min-width:0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;overscroll-behavior-x:none;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
-.choice{width:100%;height:38px;min-width:0;border:1px solid #4a4d55;border-radius:7px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;white-space:nowrap}
+.choices{display:grid;flex:1 1 0;grid-template-columns:repeat(auto-fill,38px);grid-auto-rows:38px;align-content:start;justify-content:start;justify-items:stretch;gap:3px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;white-space:normal;overflow-anchor:none}.choices::-webkit-scrollbar{width:3px}.choices::-webkit-scrollbar-thumb{background:#62656d;border-radius:3px}
+.choice{width:38px;height:38px;min-width:38px;border:1px solid #4a4d55;border-radius:7px;background:#242831;color:#fff;font:22px "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans",serif;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;white-space:nowrap;touch-action:manipulation}
 .actions{display:flex;gap:6px;justify-content:flex-end}.action{border:1px solid #44464a;background:#28292c;color:#eee;border-radius:8px;padding:5px 9px;font-size:10px}
 /* Stable viewport sizing on mobile Safari and installed PWAs */
 html,body{min-height:100%;min-height:100dvh}
@@ -84,8 +84,8 @@ button{touch-action:manipulation}
  .key.space{font-size:clamp(11px,3.3vw,14px)}
  .popup{padding:7px}
  .popup.symbol-popup{left:clamp(44px,10vw,58px);right:clamp(44px,10vw,58px)}
- .choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;min-height:0;max-height:none}
- .choice{width:100%;min-width:0;height:36px;font-size:20px}
+ .choices{grid-template-columns:repeat(auto-fill,36px);grid-auto-rows:36px;gap:3px;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+ .choice{width:36px;min-width:36px;height:36px;font-size:20px}
 }
 
 /* Very short visible areas and landscape phones */
@@ -124,8 +124,8 @@ button{touch-action:manipulation}
  .popup{left:11px;right:11px;top:11px;bottom:11px;padding:13px}
  .popup.symbol-popup{left:clamp(54px,8vw,78px);right:clamp(54px,8vw,78px)}
  .popup-title{font-size:15px}
- .choices{gap:3px}
- .choice{height:54px;font-size:27px}
+ .choices{grid-template-columns:repeat(auto-fill,46px);grid-auto-rows:46px;gap:3px;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+ .choice{width:46px;min-width:46px;height:46px;font-size:27px}
 }
 
 /* iPad landscape and other wide, short viewports */
@@ -717,7 +717,7 @@ function render(){
  $('marks').innerHTML='';$('marks').style.display=layer===0?'grid':'none';
  if(layer===0)marks.forEach(([label,mark])=>{const b=document.createElement('button');b.className='key mark';b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>addMark(mark);$('marks').appendChild(b)});
  for(let i=0;i<4;i++){const el=$('row'+(i+1));el.innerHTML='';el.style.display='none'}
- const current=rows[layer];current.forEach((arr,i)=>{const el=$('row'+(i+1));el.style.display='grid';el.className='grid '+(arr.length===9?'nine':(layer===1&&i===3&&arr.length===11?'ten eleven':'ten'));arr.forEach(ch=>{const key=makeKey(ch);if(ch==='⇧'&&shift)key.classList.add('pressed');el.appendChild(key)})});
+ const current=rows[layer];current.forEach((arr,i)=>{const el=$('row'+(i+1));el.style.display='grid';el.className='grid '+(arr.length===9?'nine':(arr.length===11?'ten eleven':'ten'));arr.forEach(ch=>{const key=makeKey(ch);if(ch==='⇧'&&shift)key.classList.add('pressed');el.appendChild(key)})});
  const bottom=$('bottom');bottom.innerHTML='';
  const bottomKeys=[
   [layer===0?'123':'ΑΒΓ','layer'],
