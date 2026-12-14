@@ -20,3 +20,11 @@ Open `index.html` in a browser. Some PWA features (installation and offline cach
 This is an installable web app (PWA), not yet an iOS system keyboard extension. It works inside its own app window. A separate native iOS keyboard extension is required to type in other apps.
 
 The keyboard uses Google Fonts when an internet connection is available. System fallback fonts are used if those fonts cannot be loaded.
+
+## Responsive layout (v2)
+- Tuned for compact iPhones, including iPhone SE (3rd generation).
+- Responsive layout for modern iPhones and iPads in portrait and landscape.
+- Uses dynamic viewport sizing and iOS safe-area insets.
+- On iPad, the writing area and keyboard use a wider centred layout.
+
+After uploading an update, allow GitHub Pages to redeploy. The service-worker cache is versioned v2.

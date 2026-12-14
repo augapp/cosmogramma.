@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#08090b"/>
-<circle cx="256" cy="256" r="183" fill="none" stroke="#bda77a" stroke-width="5"/>
-<circle cx="256" cy="256" r="153" fill="none" stroke="#62563f" stroke-width="2"/>
-<path d="M256 91 286 226 421 256 286 286 256 421 226 286 91 256 226 226Z" fill="none" stroke="#bda77a" stroke-width="5"/>
-<text x="256" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="116" fill="#eee0bd">Κ</text>
-<circle cx="256" cy="256" r="8" fill="#bda77a"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#08090b"/><circle cx="256" cy="256" r="183" fill="none" stroke="#bda77a" stroke-width="5"/><circle cx="256" cy="256" r="153" fill="none" stroke="#62563f" stroke-width="2"/><path d="M256 91 286 226 421 256 286 286 256 421 226 286 91 256 226 226Z" fill="none" stroke="#bda77a" stroke-width="5"/><text x="256" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="116" fill="#eee0bd">Κ</text><circle cx="256" cy="256" r="8" fill="#bda77a"/></svg>
