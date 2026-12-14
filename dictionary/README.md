@@ -1,35 +1,35 @@
-# Cosmogramma Dictionary v1.4.0 — Astronomy and Astrology Research
+# Cosmogramma Dictionary v1.7.0 — Algebraic, Geometric and Arithmetic Symbols
 
 ## Included
-- `index.html` — revised symbol detail layout. The main heading is the represented sound or established spoken symbol name, followed by IPA. It shows `Unresolved` when no supported pronunciation is available.
-- `dictionary-data.json` — full dataset, with the universal `sound_value` and `name_pronunciation` fields and the Astronomy and Astrology research batch.
-- `symbol-records.csv` — complete CSV export with both pronunciation fields.
-- `audit-report.json` — collection counts, validation and removals.
+- `index.html` — dictionary interface preserved from v1.6.9.
+- `dictionary-data.json` — complete dataset with mathematical symbol research.
+- `symbol-records.csv` — regenerated complete CSV, including `mathematics_research`.
+- `audit-report.json` — validation and evidence counts.
+- `README.md` — this file.
 
-## Research changes
-- Researched the Astronomy and Astrology collection record by record.
-- Distinguished ancient astronomical concepts from later glyphs and modern astrological conventions.
-- Added Unicode 18.0 asteroid symbols U+1CEC0–U+1CED0 and assigned historical forms U+1F777–U+1F77A by updating the existing code-point records.
-- Added dedicated records' research for the Lot of Fortune and eclipse symbols.
-- Updated dwarf-planet character names.
-- Removed unidentified private-use characters U+E000–U+E005 and unrelated menu debris D, Vx and ℞. Reclassified verdigris 🜨 into the alchemical collection only.
-- Kept geometric symbols only where they have other collection memberships; documented them as mathematical or generic forms rather than astrological symbols.
-- Kept compound planet-plus-Roman-numeral entries as sequences.
+## Research scope
+This is a curated core collection covering arithmetic operations, algebraic relations and notation, set and logical operators, geometric figures and relations, and selected constants and calculus operators. It includes symbols already present in the source dataset and adds selected fundamental characters that were missing (including +, ×, ÷, =, ∑, ∏, ∪, ∩, ⊥, ≅, % and π).
 
-## Pronunciation convention
-- `sound_value`: IPA for the speech sound represented by a phonetic character.
-- `name_pronunciation`: established spoken name, IPA and language for a non-phonetic symbol.
-- Unknown or unsupported pronunciations are explicitly unresolved. Across the full dataset, a descriptive name is retained where available even when IPA remains unresolved. English pronunciations in the researched astronomy batch are broad General American.
+## Historical framework
+The development of algebraic notation is not a single linear invention. Historical accounts distinguish rhetorical/prose, syncopated and symbolic forms. Babylonian and Egyptian mathematical problem-solving, Greek abbreviation practices, Indian and Arabic mathematical notation, and the later European development of symbolic algebra all contributed to the history. François Viète and René Descartes were important in the development of general symbolic algebra, but neither created mathematics or algebra from nothing.
 
-## Upload
-Replace only these files inside the repository's `dictionary/` folder:
-1. `index.html`
-2. `dictionary-data.json`
-3. `symbol-records.csv`
-4. `audit-report.json`
-5. `README.md`
+Arithmetic signs also have distinct histories. The + and − signs occur in late-medieval manuscripts and in print in Widmann (1489), initially in commercial surplus/deficit contexts. The familiar multiplication cross is associated with Oughtred in the early seventeenth century; Leibniz advocated the dot and colon conventions for multiplication and division. Recorde introduced the familiar equals sign in 1557. The integral sign is associated with Leibniz. These are historical milestones, not claims that each author invented the underlying operation.
 
-Do not replace the repository-root keyboard `index.html`.
+## Historical cautions
+- Mathematical concepts predate their current written symbols by centuries or millennia.
+- Do not attribute modern symbolic algebra to ancient Babylonian, Egyptian, Greek, Indian or Arabic authors. Their methods and notation were sophisticated but historically distinct.
+- The earliest known surviving example is not necessarily the invention date. Manuscript copying and printing history complicate attribution.
+- A symbol may have multiple meanings across fields; the intended relation or operation depends on context.
+- Geometric shapes such as circles, triangles and squares are not assigned universal metaphysical meanings.
+- Unicode character names identify encoded characters; they are not historical etymologies.
 
-## Research limitations
-Unicode 18.0 names establish encoded character identities, not complete histories of glyph usage. Historical claims remain qualified where manuscript-level evidence is incomplete. The dataset retains unresolved records rather than inventing names or meanings.
+## Principal sources
+1. Unicode Consortium, Unicode Technical Report #25, *Unicode Support for Mathematics* (draft, 2026): https://www.unicode.org/reports/tr25/tr25-16.html
+2. University of St Andrews, MacTutor, *Earliest Uses of Various Mathematical Symbols*: https://mathshistory.st-andrews.ac.uk/Miller/mathsym/
+3. University of St Andrews, MacTutor, *Earliest Uses of Symbols of Operation*: https://mathshistory.st-andrews.ac.uk/Miller/mathsym/operation/
+4. Lynn Stallings, “A Brief History of Algebraic Notation,” *School Science and Mathematics* 100 (2000): https://doi.org/10.1111/j.1949-8594.2000.tb17262.x
+5. Ladislav Kvasz, “The History of Algebra and the Development of the Form of its Language,” *Philosophia Mathematica* 14 (2006): https://doi.org/10.1093/philmat/nkj017
+6. Uwe Mayer et al., “Proposal to encode 5 historic mathematical operators” (Unicode proposal, 2025): https://www.unicode.org/L2/L2025/25062-historic-mathmatical-operators.pdf
+
+## Validation
+See `audit-report.json` for counts and validation checks. The collection is intentionally curated rather than exhaustive.

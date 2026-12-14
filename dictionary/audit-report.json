@@ -1,40 +1,28 @@
 {
   "project": "Cosmogramma Dictionary",
-  "version": "1.4.0",
+  "version": "1.7.0",
   "date": "2026-12-14",
-  "source_dataset": "GitHub main dictionary data snapshot v1.3.0 package; preserved all unaffected records.",
-  "total_records": 911,
-  "astronomy_astrology_collection_records": 99,
-  "astronomy_astrology_evidence_status_counts": {
-    "uncertain": 35,
-    "modern_interpretation": 13,
-    "scholarly_interpretation": 10,
-    "documented_historical_meaning": 41
+  "base_package": "v1.6.9 Four Elements",
+  "total_records": 922,
+  "mathematical_collection_records": 55,
+  "mathematical_status_counts": {
+    "documented_historical_meaning": 52,
+    "uncertain": 3
   },
-  "removed_records": [
-    "sym-E000",
-    "sym-E001",
-    "sym-E002",
-    "sym-E003",
-    "sym-E004",
-    "sym-E005",
-    "sym-0044",
-    "sym-0056-0078",
-    "sym-211E"
-  ],
-  "newly_named_unicode_characters": 21,
-  "unicode_version": "18.0",
-  "pronunciation_schema": {
-    "sound_value": "IPA for a speech sound represented by a character",
-    "name_pronunciation": "IPA for the established spoken name of a non-phonetic symbol; language is explicit; null IPA means unresolved."
-  },
+  "research_method": "Curated mathematical symbol assessment using Unicode Technical Report #25 for repertoire and mathematical character function, MacTutor histories of mathematical notation for documented historical uses, Stallings for algebraic notation development, Kvasz for the evolution of algebraic language, and the 2025 Unicode proposal documenting Leibniz’s historic operator variants.",
   "validation": {
     "unique_ids": true,
-    "unique_codepoint_sequences": true,
-    "all_astronomy_records_have_pronunciation_object": true,
-    "no_private_use_records_remain_in_astronomy": true,
-    "all_astronomy_records_have_references": true,
-    "json_csv_counts_match": true,
-    "all_astronomy_records_have_research_assessment": true
-  }
+    "unique_values": true,
+    "csv_record_count_matches": true,
+    "csv_json_id_parity": true,
+    "all_mathematical_records_have_research_and_references": true,
+    "no_duplicate_references_within_record": true
+  },
+  "limitations": [
+    "The collection is a curated core set, not an exhaustive inventory of mathematical Unicode.",
+    "A Unicode character name or block assignment is not evidence for historical origin or universal meaning.",
+    "First surviving manuscript appearance, first printed appearance, and later standardisation are distinct historical events.",
+    "Several symbols have multiple meanings across mathematical disciplines; the record describes context-dependent uses rather than a single universal semantics.",
+    "Ancient mathematical practice often used rhetorical or geometric methods without modern symbolic notation; modern symbols must not be projected backward."
+  ]
 }
