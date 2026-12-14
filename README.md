@@ -1,8 +1,9 @@
-# Cosmogramma PWA — v25
+# Cosmogramma PWA — v26
 
-- Om (ॐ) remains the Hindu collection opener and is the first item in its collection.
-- Removed emoji pictographs from the Hindu collection; retained standalone Unicode signs and short seed syllables only.
-- Outside taps dismiss an open long-press popup without activating the underlying key or inserting text.
-- Service-worker cache updated to v25.
+- In the first Greek layer, smooth breathing (ψιλή) and rough breathing (δασεῖα) replace one another on the same vowel.
+- Acute (ὀξεῖα), grave (βαρεῖα) and circumflex (περισπωμένη) accents are mutually exclusive on the same vowel; applying one removes either of the other two.
+- Breathing and accent marks can still combine with each other, and other diacritics remain unaffected.
+- Includes the v25 Om collection and popup dismissal changes.
+- Service-worker cache updated to v26.
 
 This package requires testing in Safari on the target iPhone.

@@ -456,8 +456,15 @@ function addMark(mark){
 
  const existing=decomposed.slice(1);
  const isRho=base==='ρ'||base==='Ρ';
- if(isRho&&!['\u0313','\u0314'].includes(mark))return;
+ const breathingMarks=['\u0313','\u0314'];
+ const accentMarks=['\u0301','\u0300','\u0342'];
+ if(isRho&&!breathingMarks.includes(mark))return;
  if(existing.includes(mark))return;
+ // Breathing marks are mutually exclusive: smooth (psili) replaces rough (dasia), and vice versa.
+ // Acute, grave and circumflex accents are one mutually exclusive group.
+ const conflictingMarks=breathingMarks.includes(mark)?breathingMarks:
+   (accentMarks.includes(mark)?accentMarks:[]);
+ const retained=existing.filter(m=>!conflictingMarks.includes(m));
 
  const startOffset=chars.slice(0,first).join('').length;
  const endOffset=before.length;
@@ -478,7 +485,7 @@ function addMark(mark){
  const target=document.createRange();
  target.setStart(startPoint.node,startPoint.offset);
  target.setEnd(endPoint.node,endPoint.offset);
- const replacement=(cluster.normalize('NFD')+mark).normalize('NFC');
+ const replacement=(base+retained.join('')+mark).normalize('NFC');
  target.deleteContents();
  const inserted=document.createTextNode(replacement);
  target.insertNode(inserted);
