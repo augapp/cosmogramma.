@@ -14,13 +14,13 @@
   --radius:18px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+html,body{margin:0;min-height:100%;width:100%;max-width:100%;overflow-x:hidden;background:var(--paper);color:var(--ink)}
 body{font:15px/1.5 "GFS Neohellenic","Palatino Linotype",Georgia,serif;background:radial-gradient(ellipse at 50% -20%,#22252d 0%,#111317 58%,#0d0f12 100%)}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1440px;margin:0 auto;padding:clamp(16px,3vw,36px)}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:12px}
+.app{width:100%;max-width:1440px;min-width:0;margin:0 auto;padding:clamp(16px,3vw,36px);overflow-x:hidden;overflow-x:clip;touch-action:pan-y}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:28px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
 .mark{width:38px;height:38px;border:1px solid #806d4b;border-radius:50%;display:grid;place-items:center;color:var(--accent);font:22px Georgia,serif;background:linear-gradient(145deg,#34343a,#202229);box-shadow:0 2px 7px #0008}
 .brand-name{font:600 17px Georgia,serif;letter-spacing:.02em}
 .brand-sub{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
@@ -29,7 +29,7 @@ button{cursor:pointer}
 .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:650}
 h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:7px 0 9px}
 .intro{max-width:760px;color:#65675e;margin:0;font-size:14px}
-.header-tools{display:flex;align-items:center;gap:8px}.exit-dictionary,.exit-detail{width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:linear-gradient(145deg,#34343a,#202229);color:#d9bd84;font:22px/1 Georgia,serif;box-shadow:0 2px 7px #0007}.section-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:0 0 8px;margin:-10px 0 20px;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav button{flex:none;border:1px solid #49443a;border-radius:999px;background:#202229;color:#c9c0b0;padding:8px 14px;font-size:13px;white-space:nowrap}.section-nav button[aria-current="page"]{background:#39352e;border-color:#92784e;color:#e6c98d}.collection-browser{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.collection-browser-card{display:flex;align-items:center;gap:12px;text-align:left;min-height:76px;border:1px solid #41434c;border-radius:14px;background:linear-gradient(145deg,#30333c,#22252d);color:var(--ink);padding:12px}.collection-browser-card .collection-symbol{width:40px;height:40px;font-size:27px}.collection-browser-card .collection-label{font-size:14px}.collection-browser-card .collection-count{font-size:11px;color:var(--muted)}.detail-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;padding:18px 0 28px}.detail-action{display:inline-flex;align-items:center;gap:6px;border:1px solid #5b503d;border-radius:9px;background:linear-gradient(145deg,#303139,#22242a);color:#e1d3b8;padding:6px 10px;font:13px/1.2 system-ui,sans-serif}.detail-action:active{transform:translateY(1px)}.detail-action-status{margin-right:auto;color:var(--muted);font-size:12px}.favorite-detail{margin-left:auto;flex:none;width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:#25262d;color:#a59b88;font-size:20px;line-height:1;transition:color .16s ease,border-color .16s ease,background .16s ease,text-shadow .16s ease}.favorite-detail[aria-pressed="true"]{color:#f0c44f;border-color:#b58b32;background:#332d20;text-shadow:0 0 9px rgba(240,196,79,.38)}.favorite-detail:focus-visible{outline:2px solid #d6ad4c;outline-offset:2px}.detail-nav-title{flex:1;min-width:0}
+.header-tools{display:flex;align-items:center;gap:8px;flex:none}.header-back,.exit-dictionary,.exit-detail{width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:linear-gradient(145deg,#34343a,#202229);color:#d9bd84;font:22px/1 Georgia,serif;box-shadow:0 2px 7px #0007}.section-nav{display:flex;flex:1;min-width:0;gap:5px;padding:0;margin:0;overflow:visible}.section-nav button{flex:1;min-width:0;border:1px solid #49443a;border-radius:10px;background:#202229;color:#c9c0b0;padding:8px 4px;font-size:12px;line-height:1.15;white-space:nowrap}.section-nav button[aria-current="page"]{background:#39352e;border-color:#92784e;color:#e6c98d}.collection-browser{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.collection-browser-card{display:flex;align-items:center;gap:12px;text-align:left;min-height:76px;border:1px solid #41434c;border-radius:14px;background:linear-gradient(145deg,#30333c,#22252d);color:var(--ink);padding:12px}.collection-browser-card .collection-symbol{width:40px;height:40px;font-size:27px}.collection-browser-card .collection-label{font-size:14px}.collection-browser-card .collection-count{font-size:11px;color:var(--muted)}.detail-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;padding:18px 0 28px}.detail-action{display:inline-flex;align-items:center;gap:6px;border:1px solid #5b503d;border-radius:9px;background:linear-gradient(145deg,#303139,#22242a);color:#e1d3b8;padding:6px 10px;font:13px/1.2 system-ui,sans-serif}.detail-action:active{transform:translateY(1px)}.detail-action-status{margin-right:auto;color:var(--muted);font-size:12px}.favorite-detail{margin-left:auto;flex:none;width:38px;height:38px;border:1px solid #65563e;border-radius:12px;background:#25262d;color:#a59b88;font-size:20px;line-height:1;transition:color .16s ease,border-color .16s ease,background .16s ease,text-shadow .16s ease}.favorite-detail[aria-pressed="true"]{color:#f0c44f;border-color:#b58b32;background:#332d20;text-shadow:0 0 9px rgba(240,196,79,.38)}.favorite-detail:focus-visible{outline:2px solid #d6ad4c;outline-offset:2px}.detail-nav-title{flex:1;min-width:0}
 .search-wrap{position:relative}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#a19b90;font-size:17px;pointer-events:none}
 #search{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 16px 0 43px;outline:none;color:var(--ink);box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
@@ -47,12 +47,12 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 .collection-symbol{width:34px;height:34px;display:grid;place-items:center;font:23px Georgia,serif;color:var(--accent);flex:none}
 .collection-label{font-size:14px;font-weight:550;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:normal;min-width:0;flex:1}
 .collection-count{margin-left:auto;padding-left:8px;font-size:11px;color:var(--muted);flex:none;white-space:nowrap}
-.toolbar-right{position:relative}
+.toolbar{display:flex;flex-direction:column;gap:9px;margin:18px 0 0;min-width:0}.toolbar-lower{display:flex;align-items:center;gap:8px;min-width:0}.toolbar-right{position:relative;min-width:0}
 .meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 13px;color:var(--muted);font-size:12px}
 #active-title{color:var(--ink);font-weight:600;font-size:13px}
 .results{min-height:240px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.symbol-card{min-height:108px;border:1px solid #41434c;border-radius:16px;background:linear-gradient(145deg,#30333c,#22252d);display:grid;place-items:center;color:#eee7da;font:42px/1.2 "Noto Sans", "Segoe UI Symbol",serif;box-shadow:0 3px 7px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045);transition:transform .15s,border-color .15s,box-shadow .15s}
+.grid{display:grid;width:100%;max-width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;min-width:0}
+.symbol-card{min-width:0;width:100%;min-height:56px;border:1px solid #41434c;border-radius:10px;background:linear-gradient(145deg,#30333c,#22252d);display:grid;place-items:center;color:#eee7da;font:27px/1.2 "Noto Sans", "Segoe UI Symbol",serif;box-shadow:0 3px 7px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045);transition:transform .15s,border-color .15s,box-shadow .15s}
 .symbol-card:hover{transform:translateY(-2px);border-color:#8f7954;box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .list-item{width:100%;min-height:68px;display:flex;align-items:center;gap:18px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 14px;color:var(--ink)}
@@ -62,13 +62,13 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 .list-id{margin-left:auto;color:var(--muted);font-size:11px}
 .empty{padding:50px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
 .footer{margin:28px 0 6px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
-.detail-page{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% -20%,#242730 0%,#111317 58%,#0d0f12 100%);overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:pan-y}
+.detail-page{display:none;position:fixed;inset:0;width:100%;max-width:100vw;z-index:60;background:radial-gradient(ellipse at 50% -20%,#242730 0%,#111317 58%,#0d0f12 100%);overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:pan-y}
 .detail-page.open{display:block}
-.detail-page-inner{width:min(900px,100%);min-height:100%;margin:0 auto;padding:0 clamp(16px,4vw,34px) 36px}
+.detail-page-inner{width:100%;max-width:900px;min-width:0;min-height:100%;margin:0 auto;padding:0 clamp(14px,4vw,34px) 36px;overflow-x:clip}
 .detail-nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 0 14px;background:linear-gradient(180deg,#17191f 78%,rgba(23,25,31,.92));border-bottom:1px solid #393a42}
 .back-button{width:42px;height:42px;flex:none;border:1px solid #65563e;border-radius:13px;background:linear-gradient(145deg,#34343a,#202229);color:#d9bd84;font:26px/1 Georgia,serif;box-shadow:0 2px 7px #0007}
 .detail-nav-title{font-size:14px;color:#d8c9aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.detail{width:100%;max-height:none;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0 0;position:relative}
+.detail{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere;max-height:none;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 0 0;position:relative}
 .close{display:none}
 .detail-head{display:flex;gap:22px;align-items:center;padding:8px 42px 22px 0;border-bottom:1px solid var(--line)}
 .detail-glyph{width:100px;height:100px;flex:none;border-radius:18px;background:linear-gradient(145deg,#30333c,#22252d);border:1px solid #4a4b53;display:grid;place-items:center;font:58px "Noto Sans","Segoe UI Symbol",serif;color:#eee7da;box-shadow:0 4px 12px #0006}
@@ -77,7 +77,7 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 .detail-section{padding:18px 0;border-bottom:1px solid var(--line)}
 .detail-section:last-child{border-bottom:0}
 .detail-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d0b176;margin:0 0 10px}
-.detail-section p{margin:0;color:#d6d0c5;font-size:17px;line-height:1.65;white-space:pre-wrap}
+.detail-section p{margin:0;color:#d6d0c5;font-size:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:14px;background:#292c34;border:1px solid #41434b;border-radius:7px;padding:4px 8px;color:#d9d1c3;overflow-wrap:anywhere}
@@ -93,21 +93,20 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 .pronunciation-value{font-family:inherit;font-size:17px;line-height:1.45;color:var(--accent);overflow-wrap:anywhere}
 
 @media(max-width:720px){
- .app{padding:16px 14px 28px}.topline{margin-bottom:24px}.hero{margin-bottom:18px}
- .toolbar{grid-template-columns:1fr auto;gap:8px;margin-top:20px}
- .search-wrap{grid-column:1/-1;grid-row:1}
- .toolbar-right{grid-column:1;grid-row:2}
+ .app{padding:14px 12px 26px}.topline{margin-bottom:20px}.hero{margin-bottom:16px}
+ .toolbar{margin-top:14px}.toolbar-lower{gap:6px}
+ .section-nav{gap:4px}.section-nav button{padding:8px 2px;font-size:10.5px;letter-spacing:-.02em}
  .collection-control{width:100%;min-width:0}
  .collection-menu{width:calc(100vw - 24px)}
  .collection-option{gap:9px;padding:11px 9px}
  .collection-label{font-size:13px}
  .collection-count{font-size:10px}
- .view-switch{grid-column:2;grid-row:2}
- .grid{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
- .symbol-card{min-height:86px;font-size:36px;border-radius:13px}
+ .view-switch{flex:none}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .symbol-card{min-height:48px;font-size:21px;border-radius:8px}
  .detail-grid{grid-template-columns:1fr}
  .detail-glyph{width:76px;height:76px;font-size:46px}
- .detail-page-inner{padding-left:16px;padding-right:16px}.detail{padding-top:18px}.section-nav{margin-top:-6px;margin-bottom:16px}.section-nav button{padding:8px 12px}.collection-browser{grid-template-columns:1fr 1fr}.collection-browser-card{gap:7px;padding:9px}.collection-browser-card .collection-symbol{width:32px;height:32px;font-size:22px}.detail-actions{padding-bottom:24px}
+ .detail-page-inner{padding-left:12px;padding-right:12px}.detail{padding-top:18px}.section-nav{margin-top:-6px;margin-bottom:16px}.section-nav button{padding:8px 12px}.collection-browser{grid-template-columns:1fr 1fr}.collection-browser-card{gap:7px;padding:9px}.collection-browser-card .collection-symbol{width:32px;height:32px;font-size:22px}.detail-actions{padding-bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -115,15 +114,9 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
 <body>
 <div class="app">
  <header class="topline">
-  <div class="brand"><div class="mark">✧</div><div><div class="brand-name">Cosmogramma</div><div class="brand-sub">Symbol dictionary</div></div></div>
-  <div class="header-tools"><div class="version">Research edition · v1.7.14</div><button class="exit-dictionary" id="exitDictionary" type="button" aria-label="Return to keyboard" title="Return to keyboard">↩</button></div>
+  <div class="brand"><button class="header-back" id="exitDictionary" type="button" aria-label="Return to keyboard" title="Return to keyboard">‹</button><div class="mark">✧</div><div><div class="brand-name">Cosmogramma</div><div class="brand-sub">Symbol dictionary</div></div></div>
+  <div class="header-tools"><div class="version">Research edition · v1.7.17</div></div>
  </header>
- <nav class="section-nav" id="sectionNav" aria-label="Dictionary sections">
-  <button type="button" data-view="all" aria-current="page">All Symbols</button>
-  <button type="button" data-view="collections">Collections</button>
-  <button type="button" data-view="favorites">Favorites</button>
-  <button type="button" data-view="recent">Recent</button>
- </nav>
  <section class="hero">
   <div class="eyebrow">A reference for signs and symbols</div>
   <h1>Explore the language of symbols.</h1>
@@ -131,18 +124,26 @@ h1{font:400 clamp(32px,5vw,54px)/1.08 Georgia,"Times New Roman",serif;letter-spa
  </section>
  <section class="toolbar" aria-label="Dictionary controls">
   <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search a symbol, name, reading, meaning or codepoint…" aria-label="Search dictionary"></div>
+  <div class="toolbar-lower">
+   <nav class="section-nav" id="sectionNav" aria-label="Dictionary sections">
+    <button type="button" data-view="all" aria-current="page">All Symbols</button>
+    <button type="button" data-view="collections">Collections</button>
+    <button type="button" data-view="favorites">Favorites</button>
+    <button type="button" data-view="recent">Recent</button>
+   </nav>
+   <div class="view-switch" aria-label="View mode">
+    <button id="gridButton" aria-label="Grid view" aria-pressed="true" title="Grid view">▦</button>
+    <button id="listButton" aria-label="List view" aria-pressed="false" title="List view">☷</button>
+   </div>
+  </div>
   <div class="toolbar-right">
    <button id="collectionButton" class="control collection-control" aria-expanded="false" aria-controls="collectionMenu"><span id="collectionButtonLabel">All collections</span><span class="chevron">▾</span></button>
    <div id="collectionMenu" class="collection-menu" role="menu" aria-label="Collections"></div>
   </div>
-  <div class="view-switch" aria-label="View mode">
-   <button id="gridButton" aria-label="Grid view" aria-pressed="true" title="Grid view">▦</button>
-   <button id="listButton" aria-label="List view" aria-pressed="false" title="List view">☷</button>
-  </div>
  </section>
  <div class="meta-row"><span id="active-title">All collections</span><span id="count" aria-live="polite"></span></div>
  <main id="results" class="results" aria-live="polite"></main>
- <footer class="footer"><span>Cosmogramma Dictionary · v1.7.15</span><span>Unicode identity and historical interpretation are kept distinct.</span></footer>
+ <footer class="footer"><span>Cosmogramma Dictionary · v1.7.17</span><span>Unicode identity and historical interpretation are kept distinct.</span></footer>
 </div>
 <section id="detailPage" class="detail-page" aria-label="Symbol details" aria-hidden="true">
  <div class="detail-page-inner">
@@ -160,9 +161,11 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function displayName(r){
  const l=r.cuneiform_level1_research||{};
  const n=r.name_pronunciation?.name;
- if(n) return n;
- if(l.osl_names?.length) return l.osl_names.join(" · ");
- return (r.unicode_names||[]).join(" · ")||r.id;
+ let name=n||(l.osl_names?.length?l.osl_names.join(" · "):(r.unicode_names||[]).join(" · ")||r.id);
+ // Keep catalogue labels concise: show the actual name, not generic type words.
+ name=name.replace(/^(?:CUNEIFORM\s+SIGN|CUNEIFORM|DIGIT|LATIN\s+(?:CAPITAL|SMALL)\s+LETTER|GREEK\s+(?:CAPITAL|SMALL)\s+LETTER|HEBREW\s+LETTER|ARABIC\s+LETTER)\s+/i,"");
+ name=name.replace(/\s+(?:SIGN|DIGIT|SYMBOL|CHARACTER)$/i,"").replace(/\s+/g," ").trim();
+ return name||r.id;
 }
 function collectionCount(c){return records.filter(r=>(r.collection_ids||[]).includes(c.collection_id)).length}
 let activeCollection="";
@@ -225,6 +228,7 @@ function links(items){
 }
 let detailOpen=false;
 let swipeStart=null;
+let appSwipeStart=null;
 function openDetail(r){
  const l=r.cuneiform_level1_research||{};
  const refs=[...(r.references||[]),...(l.source_references||[]),...(l.osl_sign_page_urls||[]),...(l.ebl_sign_page_urls||[]),...(l.osl_lexical_page_urls||[])];
@@ -321,6 +325,17 @@ $("results").addEventListener("click",e=>{
 $("backDetail").addEventListener("click",()=>closeDetail());
 function returnToKeyboard(){if(window.parent!==window)window.parent.postMessage({type:"cosmogramma:close-dictionary"},"*")}
 $("exitDictionary").addEventListener("click",returnToKeyboard);
+document.querySelector(".app").addEventListener("touchstart",e=>{
+ const target=e.target;
+ if(target.closest("button,input,select,textarea,a,.collection-menu")) {appSwipeStart=null;return}
+ const t=e.touches[0];appSwipeStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+document.querySelector(".app").addEventListener("touchend",e=>{
+ if(!appSwipeStart)return;
+ const t=e.changedTouches[0],dx=t.clientX-appSwipeStart.x,dy=t.clientY-appSwipeStart.y;
+ appSwipeStart=null;
+ if(dx>105&&Math.abs(dy)<75&&!detailOpen)returnToKeyboard();
+},{passive:true});
 $("exitDictionaryDetail").addEventListener("click",returnToKeyboard);
 $("favoriteDetail").addEventListener("click",()=>{
  if(!activeRecord)return;
