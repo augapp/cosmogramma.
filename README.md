@@ -1,11 +1,8 @@
-# Cosmogramma PWA — v24
+# Cosmogramma PWA — v25
 
-Hindu symbol collection refinement.
+- Om (ॐ) remains the Hindu collection opener and is the first item in its collection.
+- Removed emoji pictographs from the Hindu collection; retained standalone Unicode signs and short seed syllables only.
+- Outside taps dismiss an open long-press popup without activating the underlying key or inserting text.
+- Service-worker cache updated to v25.
 
-- Keeps Om (ॐ) as the long-press collection opener and restores Om inside the collection.
-- Adds standalone sacred signs and short one- or two-syllable Devanagari seed forms.
-- Excludes mantra sentences and long devotional text.
-- Preserves the v23 responsive keyboard layout and Layer 3 arrangement.
-- Service-worker cache updated to v24.
-
-Test on the target iPhone after publishing; no physical-device test is implied.
+This package requires testing in Safari on the target iPhone.

@@ -575,7 +575,7 @@ const menus={
  // Hindu collection: standalone sacred signs and short bija syllables only.
  // No mantra sentences or multi-word devotional text. Om remains both the opener and a menu item.
  'ॐ':['Ινδουιστικά σύμβολα · Hindu',[
-  'ॐ','🕉','卐','卍','🔱','☀','☼','श्री',
+  'ॐ','卐','卍','☀','☼','श्री',
   'ऐं','ह्रीं','क्लीं','गं','गँ','दुं','दूं','रं',
   'यं','वं','लं','हं','क्षं','श्रीं'
  ]],
@@ -750,9 +750,10 @@ function render(){
 $('copy').onclick=async()=>{const text=editor.innerText;try{await navigator.clipboard.writeText(text);$('copy').textContent='Αντιγράφηκε';setTimeout(()=>$('copy').textContent='Αντιγραφή',1200)}catch(e){}};
 $('clear').onclick=()=>{editor.innerHTML='';editor._range=null;editor.focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{
- // Close a sticky menu when the user taps elsewhere, but never consume that
- // pointer event. The underlying key must still receive its click on either edge.
- if(stickySymbolMenu&&!e.target.closest('.popup')){
+ // An outside tap only dismisses an open popup; it must not activate the key below it.
+ if($('popup').classList.contains('show')&&!e.target.closest('.popup')){
+  e.preventDefault();
+  e.stopImmediatePropagation();
   hidePopup();
   return;
  }
