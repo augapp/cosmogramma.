@@ -1,80 +1,40 @@
 {
-  "build_id": "cosmogramma-dictionary-v1.3.0",
-  "source_blob_sha": "01dd0461f701dce87543fd131a5e39a2dc2b1c13",
-  "keyboard_layer_entry_count": 108,
-  "diacritic_control_count": 7,
-  "collection_count": 21,
-  "unique_record_count": 920,
-  "records_with_keyboard_origin": 825,
-  "records_with_collection_membership": 831,
-  "records_with_researched_meaning": 0,
-  "known_gaps": [
-    "The complete cuneiform source list has not yet been expanded into one record per entry.",
-    "The astronomy and asteroid collections include generated ranges; selected ranges are expanded, but font-specific private-use glyphs need external font mapping.",
-    "The Yijing 64-hexagram generated range is represented in the generated-range manifest, but not all entries have researched names/meanings.",
-    "Several menu values are multi-character sequences, words or abbreviations; they are preserved as sequences, not asserted to be single Unicode characters.",
-    "The source menu list is only partially transcribed into this first database. Coverage is explicitly marked partial; do not treat the record count as total keyboard coverage.",
-    "No cultural or historical meaning is filled without source references."
-  ],
-  "next_validation_tasks": [
-    "Automate extraction of the complete menus object from the pinned source blob, including every literal and generated range.",
-    "Compare extracted set against all rendered menu values and layer keys; report missing and duplicate sequences.",
-    "Resolve glyph-font dependencies and Unicode character names/version.",
-    "Research meanings entry by entry using primary sources and academic references."
-  ],
-  "records_with_generated_range_membership": 96,
-  "excluded_practical_controls": [
-    "#+=",
-    "123",
-    "⇧",
-    "⌫"
-  ],
-  "excluded_practical_control_count": 4,
-  "researched_records": 137,
-  "total_records": 920,
-  "research_batches": [
-    {
-      "batch_id": "research-batch-001",
-      "title": "Three-dot logic symbols and the twelve zodiac signs",
-      "record_ids": [
-        "sym-2234",
-        "sym-2235",
-        "sym-2648-FE0E",
-        "sym-2649-FE0E",
-        "sym-264A-FE0E",
-        "sym-264B-FE0E",
-        "sym-264C-FE0E",
-        "sym-264D-FE0E",
-        "sym-264E-FE0E",
-        "sym-264F-FE0E",
-        "sym-2650-FE0E",
-        "sym-2651-FE0E",
-        "sym-2652-FE0E",
-        "sym-2653-FE0E"
-      ],
-      "records_researched": 14,
-      "method": "Claim-specific references; distinguish standardized character identity, ancient constellation terminology, later zodiacal sign system, and modern glyph shape.",
-      "limitations": [
-        "The exact historical development of the modern zodiac glyph outlines has not yet been established.",
-        "The earliest attested history of the therefore/because notation requires a dedicated history-of-mathematics source.",
-        "No modern personality or horoscope traits have been added."
-      ]
-    }
-  ],
-  "ancient_greek_collection": {
-    "records": 125,
-    "records_with_individual_research": 125,
-    "batch_id": "greek-research-001",
-    "uncertain_or_not_attributed_as_greek": 50
+  "project": "Cosmogramma Dictionary",
+  "version": "1.4.0",
+  "date": "2026-12-14",
+  "source_dataset": "GitHub main dictionary data snapshot v1.3.0 package; preserved all unaffected records.",
+  "total_records": 911,
+  "astronomy_astrology_collection_records": 99,
+  "astronomy_astrology_evidence_status_counts": {
+    "uncertain": 35,
+    "modern_interpretation": 13,
+    "scholarly_interpretation": 10,
+    "documented_historical_meaning": 41
   },
-  "phonetic_value_field": "Added for Ancient Greek collection; phonetic values only where linguistically supported.",
-  "references_ui": "Expandable readable citations; source URLs remain clickable.",
-  "horizontal_overflow": "Prevented globally; long references wrap within viewport.",
-  "ancient_greek_reassessment": {
-    "records_reviewed": 125,
-    "records_with_phonetic_value_or_non_phonetic_classification": 125,
-    "phonetic_records": 8,
-    "non_phonetic_records": 117,
-    "reference_policy": "Multiple references where relevant and available; no artificial padding."
+  "removed_records": [
+    "sym-E000",
+    "sym-E001",
+    "sym-E002",
+    "sym-E003",
+    "sym-E004",
+    "sym-E005",
+    "sym-0044",
+    "sym-0056-0078",
+    "sym-211E"
+  ],
+  "newly_named_unicode_characters": 21,
+  "unicode_version": "18.0",
+  "pronunciation_schema": {
+    "sound_value": "IPA for a speech sound represented by a character",
+    "name_pronunciation": "IPA for the established spoken name of a non-phonetic symbol; language is explicit; null IPA means unresolved."
+  },
+  "validation": {
+    "unique_ids": true,
+    "unique_codepoint_sequences": true,
+    "all_astronomy_records_have_pronunciation_object": true,
+    "no_private_use_records_remain_in_astronomy": true,
+    "all_astronomy_records_have_references": true,
+    "json_csv_counts_match": true,
+    "all_astronomy_records_have_research_assessment": true
   }
 }

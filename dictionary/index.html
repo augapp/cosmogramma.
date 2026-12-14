@@ -69,16 +69,18 @@ function readableReference(ref){
 }
 function showDetail(r){
   selected=r;
-  const p=r.phonetic_value;
-  const head=p&&p.kind==="phoneme"?esc(p.display):esc(r.short_meaning||"Symbol");
-  const phonetic=p&&p.kind==="phoneme"
-    ? `<h2 class="phonetic-heading">${head}</h2><p class="ipa">${esc(p.ipa||"")}</p>`
-    : `<p class="non-phonetic">${p?esc(p.display):"Phonetic value not yet established."}${p&&p.context?` — ${esc(p.context)}`:""}</p>`;
+  const sound=r.sound_value;
+  const named=r.name_pronunciation;
+  const phonetic=sound&&sound.display
+    ? `<h2 class="phonetic-heading">${esc(sound.display)}</h2><p class="ipa">${esc(sound.ipa||"IPA unresolved")} · ${esc(sound.language||"")}</p>`
+    : named&&named.name
+      ? `<h2 class="phonetic-heading">${esc(named.name)}</h2><p class="ipa">${esc(named.ipa||"Pronunciation unresolved")} · ${esc(named.language||"English")}</p>`
+      : `<h2 class="phonetic-heading">Unresolved</h2><p class="ipa">No established sound or spoken name has been verified.</p>`;
   const refs=r.references||[];
   const refBlock=refs.length
     ? `<details class="references"><summary>References (${refs.length})</summary><div class="reference-list">${refs.map(readableReference).join("")}</div></details>`
     : `<details class="references"><summary>References (0)</summary><div class="reference-list">No references attached yet.</div></details>`;
-  $("detailContent").innerHTML=`<div class="hero">${esc(r.value)}</div>${phonetic}<div class="meta">${esc(r.codepoints.join(" · "))} · ${esc(r.general_category.join(" · "))}</div><p><b>Short meaning</b><br>${esc(r.unicode_names.map(sentenceCase).join(" · "))}${r.short_meaning?` — ${esc(r.short_meaning)}`:""}</p><p><b>Historical analysis</b><br>${r.historical_analysis===null?"No historical interpretation has been added.":esc(r.historical_analysis)}</p><div class="notice">Evidence status: ${esc(r.interpretation_status)}. Unicode naming is not historical evidence.</div>${refBlock}<p class="small">Keyboard origins: ${esc(r.keyboard_origins.join(", ")||"—")}<br>Collections: ${esc(r.collection_ids.join(", ")||"—")}<br>Stable ID: ${esc(r.id)}</p>`;
+  $("detailContent").innerHTML=`<div class="hero">${esc(r.value)}</div>${phonetic}<div class="meta">${esc(r.codepoints.join(" · "))} · ${esc(r.general_category.join(" · "))}</div><p><b>Short meaning</b><br>${esc(r.short_meaning||r.unicode_names.map(sentenceCase).join(" · "))}</p><p><b>Historical analysis</b><br>${r.historical_analysis===null?"No historical interpretation has been added.":esc(r.historical_analysis)}</p><div class="notice">Evidence status: ${esc(r.interpretation_status)}. Unicode naming is not historical evidence.</div>${refBlock}<p class="small">Keyboard origins: ${esc(r.keyboard_origins.join(", ")||"—")}<br>Collections: ${esc(r.collection_ids.join(", ")||"—")}<br>Stable ID: ${esc(r.id)}</p>`;
   $("detailPage").classList.remove("hidden");
   $("detailPage").scrollTop=0;
   document.body.style.overflow="hidden";
