@@ -1,11 +1,11 @@
 {
-  "build_id": "cosmogramma-dictionary-foundation-v1.0.0",
+  "build_id": "cosmogramma-dictionary-foundation-v1.0.2",
   "source_blob_sha": "01dd0461f701dce87543fd131a5e39a2dc2b1c13",
   "keyboard_layer_entry_count": 108,
   "diacritic_control_count": 7,
   "collection_count": 21,
-  "unique_record_count": 924,
-  "records_with_keyboard_origin": 829,
+  "unique_record_count": 920,
+  "records_with_keyboard_origin": 825,
   "records_with_collection_membership": 831,
   "records_with_researched_meaning": 0,
   "known_gaps": [
@@ -22,5 +22,12 @@
     "Resolve glyph-font dependencies and Unicode character names/version.",
     "Research meanings entry by entry using primary sources and academic references."
   ],
-  "records_with_generated_range_membership": 96
+  "records_with_generated_range_membership": 96,
+  "excluded_practical_controls": [
+    "#+=",
+    "123",
+    "⇧",
+    "⌫"
+  ],
+  "excluded_practical_control_count": 4
 }

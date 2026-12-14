@@ -19,3 +19,12 @@ This package is a verifiable foundation, not a complete character-by-character e
 ## Mobile detail navigation update (v1.0.1)
 
 Selecting a symbol now opens a full-screen detail view. The detail content starts at the top of the page. A persistent top-left Back button returns to the collection, and a rightward swipe beginning near the left screen edge also returns. The collection remains mounted behind the detail view, preserving its scroll position and filters.
+
+## Collection browser and symbol display update (v1.0.2)
+
+- Replaced the separate collection panel with a collection dropdown in the main controls row. It opens with "All collections" and lists available collections.
+- Removed the separate collection panel.
+- Grid view displays glyphs only.
+- List view displays each glyph on the left and its Unicode name on the right, using sentence case.
+- Excluded practical keyboard controls from dictionary entries: #+=, 123, ⇧, ⌫.
+- Current dataset: 920 records (4 practical control records excluded).

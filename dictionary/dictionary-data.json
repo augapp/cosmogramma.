@@ -410,35 +410,6 @@
       "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
     },
     {
-      "id": "sym-0023-002B-003D",
-      "value": "#+=",
-      "codepoints": [
-        "U+0023",
-        "U+002B",
-        "U+003D"
-      ],
-      "unicode_names": [
-        "NUMBER SIGN",
-        "PLUS SIGN",
-        "EQUALS SIGN"
-      ],
-      "general_category": [
-        "Po",
-        "Sm",
-        "Sm"
-      ],
-      "record_type": "sequence",
-      "keyboard_origins": [
-        "layer_2_symbols"
-      ],
-      "collection_ids": [],
-      "short_meaning": null,
-      "historical_analysis": null,
-      "interpretation_status": "unresearched",
-      "references": [],
-      "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
-    },
-    {
       "id": "sym-0024",
       "value": "$",
       "codepoints": [
@@ -550,35 +521,6 @@
       "record_type": "character",
       "keyboard_origins": [
         "layer_2_symbols"
-      ],
-      "collection_ids": [],
-      "short_meaning": null,
-      "historical_analysis": null,
-      "interpretation_status": "unresearched",
-      "references": [],
-      "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
-    },
-    {
-      "id": "sym-0031-0032-0033",
-      "value": "123",
-      "codepoints": [
-        "U+0031",
-        "U+0032",
-        "U+0033"
-      ],
-      "unicode_names": [
-        "DIGIT ONE",
-        "DIGIT TWO",
-        "DIGIT THREE"
-      ],
-      "general_category": [
-        "Nd",
-        "Nd",
-        "Nd"
-      ],
-      "record_type": "sequence",
-      "keyboard_origins": [
-        "layer_3_extended"
       ],
       "collection_ids": [],
       "short_meaning": null,
@@ -8387,29 +8329,6 @@
       "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
     },
     {
-      "id": "sym-21E7",
-      "value": "⇧",
-      "codepoints": [
-        "U+21E7"
-      ],
-      "unicode_names": [
-        "UPWARDS WHITE ARROW"
-      ],
-      "general_category": [
-        "So"
-      ],
-      "record_type": "character",
-      "keyboard_origins": [
-        "layer_1_greek"
-      ],
-      "collection_ids": [],
-      "short_meaning": null,
-      "historical_analysis": null,
-      "interpretation_status": "unresearched",
-      "references": [],
-      "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
-    },
-    {
       "id": "sym-2200",
       "value": "∀",
       "codepoints": [
@@ -9215,31 +9134,6 @@
       "collection_ids": [
         "⚷"
       ],
-      "short_meaning": null,
-      "historical_analysis": null,
-      "interpretation_status": "unresearched",
-      "references": [],
-      "research_notes": "Unicode metadata is descriptive, not evidence of historical meaning."
-    },
-    {
-      "id": "sym-232B",
-      "value": "⌫",
-      "codepoints": [
-        "U+232B"
-      ],
-      "unicode_names": [
-        "ERASE TO THE LEFT"
-      ],
-      "general_category": [
-        "So"
-      ],
-      "record_type": "character",
-      "keyboard_origins": [
-        "layer_1_greek",
-        "layer_2_symbols",
-        "layer_3_extended"
-      ],
-      "collection_ids": [],
       "short_meaning": null,
       "historical_analysis": null,
       "interpretation_status": "unresearched",
@@ -24123,5 +24017,12 @@
     ],
     "sequence_handling": "Multi-codepoint strings and words are preserved as sequences; never split or silently normalize.",
     "normalization": "Original source sequence is preserved exactly; canonical equivalence can be added as a separate indexed field."
-  }
+  },
+  "excluded_practical_controls": [
+    "#+=",
+    "123",
+    "⇧",
+    "⌫"
+  ],
+  "excluded_practical_control_count": 4
 }
