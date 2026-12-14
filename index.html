@@ -293,69 +293,52 @@ body{
 .choice{background:#252a33!important;color:#fff!important;border:1px solid #505762!important}
 
 
-/* v27 — integrated iPhone viewport and bottom-docked keyboard */
+/* v28 — anchor the application to the actual viewport edges */
 html, body {
-  width: 100%; height: 100%; min-height: 0;
-  margin: 0; padding: 0; overflow: hidden;
-  overscroll-behavior: none;
+  width:100%; height:100%; min-height:0; margin:0; padding:0;
+  overflow:hidden; overscroll-behavior:none;
 }
-body { position: fixed; inset: 0; }
+body { position:fixed; inset:0; }
 .app {
-  width: 100%; max-width: 590px;
-  height: var(--cosmo-viewport-height, 100dvh);
-  min-height: 0; max-height: var(--cosmo-viewport-height, 100dvh);
-  margin: 0 auto; padding: calc(5px + env(safe-area-inset-top)) 6px calc(5px + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; gap: 5px;
-  overflow: hidden;
+  position:absolute; inset:0;
+  width:100%; max-width:590px; height:auto; min-height:0; max-height:none;
+  margin:0 auto;
+  padding:calc(5px + env(safe-area-inset-top)) 6px calc(5px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:5px; overflow:hidden;
 }
-.topbar { flex: 0 0 27px; height: 27px; min-height: 27px; }
-.editor-wrap {
-  flex: 1 1 0; min-height: 0; max-height: none;
-  display: flex; flex-direction: column; overflow: hidden;
+.topbar { flex:0 0 27px; height:27px; min-height:27px; }
+.editor-wrap { flex:1 1 0; min-height:0; max-height:none; display:flex; flex-direction:column; overflow:hidden; }
+.editor { flex:1 1 0; min-height:0; max-height:none; width:100%; overflow:auto; overscroll-behavior:contain; }
+.actions { flex:0 0 auto; }
+.keyboard-area { flex:0 0 auto; flex-shrink:0; width:100%; max-width:none; margin:0; padding:0; position:relative; }
+.layer-label { min-height:17px; padding:0 4px 3px; }
+.board { width:100%; margin:0; padding:5px; gap:4px; border-radius:15px; position:relative; }
+.grid { gap:4px; }
+.key, .marks .key, .bottom .key { height:clamp(32px, 6.4vh, 44px); min-height:0; max-height:44px; }
+.marks .key { height:clamp(29px, 5.4vh, 37px); }
+.bottom .key { height:clamp(35px, 6vh, 42px); }
+.brand,.status { -webkit-filter:none; filter:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+@media (max-height:650px) {
+  .app { gap:3px; padding-top:calc(3px + env(safe-area-inset-top)); padding-bottom:calc(3px + env(safe-area-inset-bottom)); }
+  .topbar { flex-basis:23px; height:23px; min-height:23px; }
+  .layer-label { min-height:15px; padding-bottom:2px; }
+  .board { padding:4px; gap:3px; }
+  .grid { gap:3px; }
+  .key, .marks .key, .bottom .key { height:clamp(29px, 5.8vh, 38px); }
+  .marks .key { height:clamp(27px, 4.8vh, 33px); }
+  .bottom .key { height:clamp(32px, 5.4vh, 37px); }
+  .editor { padding:6px 8px; }
 }
-.editor {
-  flex: 1 1 0; min-height: 0; max-height: none;
-  width: 100%; overflow: auto; overscroll-behavior: contain;
-}
-.actions { flex: 0 0 auto; }
-.keyboard-area {
-  flex: 0 0 auto; flex-shrink: 0;
-  width: 100%; max-width: none; margin: 0;
-  padding: 0; position: relative;
-}
-.layer-label { min-height: 17px; padding: 0 4px 3px; }
-.board {
-  width: 100%; margin: 0; padding: 5px; gap: 4px;
-  border-radius: 15px; position: relative;
-}
-.grid { gap: 4px; }
-.key, .marks .key, .bottom .key {
-  height: clamp(32px, 6.4svh, 44px);
-  min-height: 0; max-height: 44px;
-}
-.marks .key { height: clamp(29px, 5.4svh, 37px); }
-.bottom .key { height: clamp(35px, 6svh, 42px); }
-@media (max-height: 650px) {
-  .app { gap: 3px; padding-top: calc(3px + env(safe-area-inset-top)); padding-bottom: calc(3px + env(safe-area-inset-bottom)); }
-  .topbar { flex-basis: 23px; height: 23px; min-height: 23px; }
-  .layer-label { min-height: 15px; padding-bottom: 2px; }
-  .board { padding: 4px; gap: 3px; }
-  .grid { gap: 3px; }
-  .key, .marks .key, .bottom .key { height: clamp(29px, 5.8svh, 38px); }
-  .marks .key { height: clamp(27px, 4.8svh, 33px); }
-  .bottom .key { height: clamp(32px, 5.4svh, 37px); }
-  .editor { padding: 6px 8px; }
-}
-@media (min-width: 700px) {
-  .app { max-width: 980px; padding: calc(10px + env(safe-area-inset-top)) 18px calc(10px + env(safe-area-inset-bottom)); gap: 9px; }
-  .topbar { flex-basis: 36px; height: 36px; min-height: 36px; }
-  .keyboard-area { max-width: 940px; margin: 0 auto; }
-  .layer-label { min-height: 21px; padding-bottom: 5px; }
-  .board { padding: 9px; gap: 7px; border-radius: 20px; }
-  .grid { gap: 7px; }
-  .key, .marks .key, .bottom .key { height: clamp(44px, 6.2svh, 62px); max-height: 62px; }
-  .marks .key { height: clamp(40px, 5.5svh, 55px); }
-  .bottom .key { height: clamp(46px, 6.5svh, 64px); }
+@media (min-width:700px) {
+  .app { max-width:980px; padding:calc(10px + env(safe-area-inset-top)) 18px calc(10px + env(safe-area-inset-bottom)); gap:9px; }
+  .topbar { flex-basis:36px; height:36px; min-height:36px; }
+  .keyboard-area { max-width:940px; margin:0 auto; }
+  .layer-label { min-height:21px; padding-bottom:5px; }
+  .board { padding:9px; gap:7px; border-radius:20px; }
+  .grid { gap:7px; }
+  .key, .marks .key, .bottom .key { height:clamp(44px, 6.2vh, 62px); max-height:62px; }
+  .marks .key { height:clamp(40px, 5.5vh, 55px); }
+  .bottom .key { height:clamp(46px, 6.5vh, 64px); }
 }
 
 </style>
@@ -835,24 +818,7 @@ document.addEventListener('pointerdown',e=>{
 render();
 })();
 </script>
-<script>
-// Keep the app fitted to Safari's actually visible viewport, including standalone PWA mode.
-(()=>{
-  const root = document.documentElement;
-  const updateViewport = () => {
-    const vv = window.visualViewport;
-    const height = vv && vv.height ? vv.height : window.innerHeight;
-    root.style.setProperty('--cosmo-viewport-height', `${Math.round(height)}px`);
-  };
-  updateViewport();
-  window.addEventListener('resize', updateViewport, {passive:true});
-  window.addEventListener('orientationchange', updateViewport, {passive:true});
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', updateViewport, {passive:true});
-    window.visualViewport.addEventListener('scroll', updateViewport, {passive:true});
-  }
-})();
-</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
