@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#17191f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cosmogramma">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=GFS+Neohellenic:wght@400;700&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#202124;--key:#414245;--key2:#38393c;--text:#f7f7f8;--green:#00d45a;--gap:5px}
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1e26;--key:#303541;--key2:#252a35;--text:#eee9df;--green:#bda36b;--gold:#c6aa70;--gap:5px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:"GFS Neohellenic","Palatino Linotype",serif;overflow:hidden}
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -24,7 +24,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .brand{font-weight:700;font-size:16px}.status{font-size:10px;color:var(--green);background:#003719;padding:5px 9px;border-radius:20px}
 .editor-wrap{flex:1 1 auto;min-height:60px;display:flex;flex-direction:column;gap:5px}
 .editor-label{font-size:12px;font-weight:650;padding:0 4px}
-.editor{flex:1;min-height:48px;max-height:100%;overflow:auto;border:1px solid #3b3c40;background:#151619;border-radius:12px;padding:10px 12px;font:21px/1.5 "GFS Didot","Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans","Palatino Linotype",serif;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;caret-color:#fff;user-select:text;-webkit-user-select:text}
+.editor{flex:1;min-height:48px;max-height:100%;overflow:auto;border:1px solid #3b3c40;background:#151619;border-radius:12px;padding:10px 12px;font:21px/1.5 "GFS Didot","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Egyptian Hieroglyphs","Noto Sans","Palatino Linotype",serif;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;caret-color:#fff;user-select:text;-webkit-user-select:text}
 .editor:empty:before{content:attr(data-placeholder);color:#77797e}
 .keyboard-area{flex:0 0 auto;padding-bottom:1px;position:relative}
 .board{position:relative}
@@ -41,7 +41,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .ten.eleven{grid-template-columns:repeat(11,minmax(0,1fr))}
 .nine{grid-template-columns:repeat(9,minmax(0,1fr))}
 .bottom{grid-template-columns:.88fr .78fr .72fr 3.25fr .72fr .88fr}
-.key{appearance:none;border:0;border-radius:8px;background:var(--key);color:#fff;min-width:0;height:clamp(35px,6.1vh,49px);display:flex;align-items:center;justify-content:center;padding:0 1px;font:clamp(20px,4.9vw,26px) "Noto Sans Egyptian Hieroglyphs","Noto Sans Symbols","Noto Sans Symbols 2","GFS Didot","Noto Sans","Segoe UI Symbol",serif;line-height:1;position:relative;box-shadow:inset 0 1px 0 #ffffff0b;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key{appearance:none;border:0;border-radius:8px;background:var(--key);color:#fff;min-width:0;height:clamp(35px,6.1vh,49px);display:flex;align-items:center;justify-content:center;padding:0 1px;font:clamp(20px,4.9vw,26px) "Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Egyptian Hieroglyphs","GFS Didot","Noto Sans","Segoe UI Symbol",serif;line-height:1;position:relative;box-shadow:inset 0 1px 0 #ffffff0b;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .key:active,.key.pressed{background:#606166}
 .marks .key{height:clamp(34px,5.7vh,45px);font-size:20px}
 .bottom .key{height:clamp(42px,7vh,55px)}
@@ -140,6 +140,128 @@ button{touch-action:manipulation}
  .marks .key{height:clamp(34px,5.5vh,44px)}
  .bottom .key{height:clamp(42px,7vh,58px)}
 }
+/* v4: larger, consistent touch targets and more spacing */
+:root{--gap:6px}
+.board{padding:8px;gap:6px}
+.key,.marks .key,.bottom .key{
+ height:clamp(44px,6.2dvh,52px);
+ min-height:44px;
+ padding:0;
+ border-radius:9px;
+}
+.marks .key{font-size:20px}
+.bottom .key{height:clamp(44px,6.2dvh,52px)}
+.choice{height:44px;min-height:44px}
+@media(max-width:390px){
+ :root{--gap:5px}
+ .board{padding:7px;gap:5px}
+ .key,.marks .key,.bottom .key{height:clamp(44px,6dvh,49px);min-height:44px}
+ .bottom .key{height:clamp(44px,6dvh,49px)}
+}
+@media(max-height:700px){
+ .key,.marks .key,.bottom .key{height:44px;min-height:44px}
+ .bottom .key{height:44px}
+ .board{gap:4px;padding:6px}
+}
+@media(min-width:700px){
+ .key,.marks .key,.bottom .key{height:clamp(54px,6.2vh,66px);min-height:54px}
+ .bottom .key{height:clamp(54px,6.2vh,66px)}
+ .board{padding:10px;gap:7px}
+}
+@media(min-width:700px) and (max-height:800px){
+ .key,.marks .key,.bottom .key{height:48px;min-height:48px}
+ .bottom .key{height:48px}
+}
+
+@font-face{
+ font-family:'Astromoony';
+ src:url('https://cdn.jsdelivr.net/gh/RobertWinslow/Astromoony-Font@main/sans-serif/AstromoonySans.ttf') format('truetype');
+ font-weight:normal;font-style:normal;font-display:swap;
+}
+.dwarf-planet-glyph{font-family:'Astromoony','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif!important;font-size:1.35em;line-height:1}
+
+
+/* Cosmogramma Obsidian visual identity */
+html,body{background:var(--bg);color:var(--text)}
+body{
+ background:
+  radial-gradient(ellipse at 50% -18%,#29303d 0%,#171a22 38%,#111318 76%);
+}
+.app{max-width:590px}
+.topbar{border-bottom:1px solid #ffffff0c}
+.brand{
+ font-family:"GFS Didot","GFS Neohellenic",serif;
+ font-size:19px;letter-spacing:.055em;color:#e6ddc9;
+}
+.brand:after{content:"  ·  ";color:var(--gold);font-size:.8em}
+.status{
+ color:#d6c08f;background:#302b22;border:1px solid #74634466;
+ letter-spacing:.035em
+}
+.editor-label{color:#c4b28c;letter-spacing:.025em}
+.editor{
+ background:linear-gradient(145deg,#1a1e27,#151820);
+ border:1px solid #45424a;border-radius:14px;
+ box-shadow:inset 0 1px 0 #ffffff0a,0 8px 24px #0005;
+ caret-color:#d6bd82;
+}
+.editor:empty:before{color:#777b85}
+.layer-label{color:#e2d6bd}
+.layer-label small{color:#a69a80}
+.board{
+ background:linear-gradient(155deg,#252a35 0%,#1b1f28 72%);
+ border:1px solid #4a4a4c;
+ box-shadow:0 10px 28px #0008,inset 0 1px 0 #ffffff0b;
+}
+.key{
+ background:linear-gradient(180deg,#39404d 0%,#2c323e 100%);
+ color:#f0ece3;
+ border:1px solid #ffffff0b;
+ box-shadow:inset 0 1px 0 #ffffff12,0 2px 2px #0005;
+ transition:background .08s ease,transform .08s ease;
+}
+.key:active,.key.pressed{
+ background:linear-gradient(180deg,#655b49,#4b463d);
+ border-color:#b99f6a88;
+ transform:translateY(1px);
+}
+.key.greek{
+ font-family:"GFS Didot","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans","Palatino Linotype",serif;
+ font-size:clamp(23px,5.2vw,29px);
+ color:#f2eadb;
+}
+.key.utility{
+ background:linear-gradient(180deg,#303642,#242a35);
+ color:#d8c59a;border-color:#a9956a33;
+}
+.key.shift,.key.back,.key.enter{color:#d6b878}
+.key.space{color:#d5cbb7}
+.marks .key{
+ background:linear-gradient(180deg,#4b4439,#38342e);
+ color:#e0c58d;border-color:#bda36b55;
+ font-family:"GFS Didot","Noto Sans Symbols","Noto Sans Symbols 2",serif;
+}
+.key.mark{color:#e0c58d}
+.key .hint{color:#d6bd82}
+.popup{
+ background:linear-gradient(150deg,#292e39,#1d222c);
+ border:1px solid #887653;
+ box-shadow:0 12px 30px #000c;
+}
+.popup-title{color:#ddcda9}
+.choice{
+ background:linear-gradient(180deg,#e4dccb,#cfc4ae);
+ color:#25242a;border:1px solid #fff8;
+ box-shadow:0 2px 4px #0005;
+}
+.action{
+ background:#292e38;border-color:#61543e;color:#dfd2b6;
+}
+.action:active{background:#4a4438}
+@media(max-width:390px){
+ .brand{font-size:17px}
+}
+
 </style>
 </head>
 <body>
@@ -332,7 +454,7 @@ function addMark(mark){
  editor._range=nextCaret.cloneRange();
  saveCaret();
 }
-function popup(title,items){$('popup').classList.toggle('symbol-popup',stickySymbolMenu);$('popupTitle').textContent=title;$('choices').innerHTML='';items.forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{if(title==='Σίγμα'&&x==='σ')preserveSigmaOnNextSpace=true;else if(title==='Σίγμα')preserveSigmaOnNextSpace=false;insertText(x);if(!stickySymbolMenu)hidePopup()};$('choices').appendChild(b)});$('popup').classList.add('show')}
+function popup(title,items){$('popup').classList.toggle('symbol-popup',stickySymbolMenu);$('popupTitle').textContent=title;$('choices').innerHTML='';items.forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;if(title.includes('Asteroids')&&[0x1F77B,0x1F77C,0x1F77D,0x1F77E,0x1F77F].includes(x.codePointAt(0))){b.classList.add('dwarf-planet-glyph');b.setAttribute('aria-label',({0x1F77B:'Haumea',0x1F77C:'Makemake',0x1F77D:'Gonggong',0x1F77E:'Quaoar',0x1F77F:'Orcus'})[x.codePointAt(0)]);b.title=b.getAttribute('aria-label')}b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{if(title==='Σίγμα'&&x==='σ')preserveSigmaOnNextSpace=true;else if(title==='Σίγμα')preserveSigmaOnNextSpace=false;insertText(x);if(!stickySymbolMenu)hidePopup()};$('choices').appendChild(b)});$('popup').classList.add('show')}
 function hidePopup(){stickySymbolMenu=false;$('popup').classList.remove('show','symbol-popup')}
 function vowelMenu(v){
  const forms=['','\u0313','\u0314','\u0301','\u0300','\u0342','\u0313\u0301','\u0314\u0301','\u0313\u0300','\u0314\u0300','\u0313\u0342','\u0314\u0342'];
@@ -355,17 +477,16 @@ const menus={
  ]],
  '⚷':['Κένταυροι · Centaurs',['⚷','⯛','⯜']],
  '⚳':['Αστεροειδείς και μικρά σώματα · Asteroids & minor bodies',[
-  // Classical major-asteroid symbols and alternate forms
-  '⚳','⚴','⚵','⚶','⯙','⯚','⯘','⯰','⯱','⯲',
-  // Modern dwarf planets and trans-Neptunian minor bodies
-  '\u{1F77B}','\u{1F77C}','\u{1F77D}','\u{1F77E}','\u{1F77F}',
-  // Historical asteroid symbols in Unicode
-  '\u{1CEC0}','\u{1CEC1}','\u{1CEC2}','\u{1CEC3}','\u{1CEC4}',
-  '\u{1CEC5}','\u{1CEC6}','\u{1CEC7}','\u{1CEC8}','\u{1CEC9}',
-  '\u{1CECA}','\u{1CECB}','\u{1CECC}','\u{1CECD}','\u{1CECE}',
-  '\u{1CECF}','\u{1CED0}',
+  // Established, widely supported astronomical/asteroid symbols
+  '⚳','⚴','⚵','⚶','⯙','⯚','⯘',
+  // Alternate historical forms in the Alchemical Symbols block
   '\u{1F777}','\u{1F778}','\u{1F779}','\u{1F77A}',
-  '\u{1F77B}','\u{1F77C}','\u{1F77D}','\u{1F77E}','\u{1F77F}'
+  // Unicode dwarf-planet symbols, rendered with the bundled-compatible Astromoony webfont.
+  String.fromCodePoint(0x1F77B), // Haumea
+  String.fromCodePoint(0x1F77C), // Makemake
+  String.fromCodePoint(0x1F77D), // Gonggong
+  String.fromCodePoint(0x1F77E), // Quaoar
+  String.fromCodePoint(0x1F77F)  // Orcus
  ]],
  '🜚':['Αλχημικά σύμβολα · Unicode',[
  '🜚','🜛','🜅','🜆','🜇','🜈','🜉','🜊','🜋','🜌',
@@ -416,6 +537,7 @@ function longAction(ch){
 }
 function makeKey(ch,kind='normal'){
  const b=document.createElement('button');b.type='button';b.className='key';const isGreek=/^[α-ωΑ-Ω]$/u.test(ch);b.textContent=(layer===0&&shift&&isGreek)?ch.toUpperCase():ch;
+ if(isGreek)b.classList.add('greek');
  if(['⇧','⌫','#+=','123'].includes(ch))b.classList.add('utility');
  if(ch==='⌫')b.classList.add('back');
  if(ch==='⇧')b.classList.add('shift');
@@ -448,7 +570,7 @@ function render(){
  const current=rows[layer];current.forEach((arr,i)=>{const el=$('row'+(i+1));el.style.display='grid';el.className='grid '+(arr.length===9?'nine':(layer===1&&i===3&&arr.length===11?'ten eleven':'ten'));arr.forEach(ch=>{const key=makeKey(ch);if(ch==='⇧'&&shift)key.classList.add('pressed');el.appendChild(key)})});
  const bottom=$('bottom');bottom.innerHTML='';
  const bottomKeys=[
-  [layer===0?'123':layer===1?'ΑΒΓ':'#+=','layer'],
+  [layer===0?'123':'ΑΒΓ','layer'],
   ['◎','language'],
   ['.','dot'],
   ['Διάστημα','space'],
