@@ -186,7 +186,7 @@ const rows=[
   ['[',']','{','}','#','%','^','*','+','='],
   ['−','\\','≈','≠','<','>','$','£','¥','•'],
   ['±','×','÷','≤','≥','√','∞','Σ','∫','∀'],
-  ['∅','∈','∉','≡','∴','∵','∝','↔','§','⌫']
+  ['123','∅','∈','∉','≡','∴','∝','↔','§','⌫']
  ]
 ];
 const polyVowels='αεηιουωΑΕΗΙΟΥΩ';
@@ -341,6 +341,7 @@ function vowelMenu(v){
  popup('Πολυτονικές μορφές · '+v,forms.map(m=>(v.normalize('NFD')+m).normalize('NFC')))
 }
 const menus={
+ '∴':['Three-dot symbols',['∴','∵']],
  '♓︎':['Ζωδιακά · Unicode text style',['♈︎','♉︎','♊︎','♋︎','♌︎','♍︎','♎︎','♏︎','♐︎','♑︎','♒︎','♓︎']],
  '☉':['Πλανητικά · Unicode',['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇']],
  '☊':['Αστρονομικά σημεία, κινήσεις και όψεις · Astrology',[
@@ -415,13 +416,14 @@ function longAction(ch){
 }
 function makeKey(ch,kind='normal'){
  const b=document.createElement('button');b.type='button';b.className='key';const isGreek=/^[α-ωΑ-Ω]$/u.test(ch);b.textContent=(layer===0&&shift&&isGreek)?ch.toUpperCase():ch;
- if(['⇧','⌫','#+='].includes(ch))b.classList.add('utility');
+ if(['⇧','⌫','#+=','123'].includes(ch))b.classList.add('utility');
  if(ch==='⌫')b.classList.add('back');
  if(ch==='⇧')b.classList.add('shift');
  const normal=()=>{
   if(ch==='⇧'){shift=!shift;render();return}
   if(ch==='⌫'){backspace();return}
   if(ch==='#+='){layer=layer===1?2:1;render();return}
+  if(ch==='123'&&layer===2){layer=1;render();return}
   if(layer===0&&ch===';'){insertText(';');return}
   if(layer===0&&ch==='‘'){insertText('‘');return}
   if(layer===0&&shift&&isGreek){insertText(ch.toUpperCase());shift=false;render();return}
@@ -454,7 +456,7 @@ function render(){
   ['↵','enter']
  ];
  bottomKeys.forEach(([label,type])=>{const b=document.createElement('button');b.className='key utility'+(type==='space'?' space':'')+(type==='layer'?' layer':'')+(type==='enter'?' enter':'');b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{
-  if(type==='layer'){layer=layer===0?1:layer===1?0:1;render()}
+  if(type==='layer'){layer=layer===0?1:0;render()}
   else if(type==='dot')insertText('.');else if(type==='language')popup('Γλώσσα',['Ελληνικά','English']);else if(type==='space')insertText(' ');else if(type==='comma')insertText(',');else if(type==='enter')insertText('\n')
  };bottom.appendChild(b)});
 }

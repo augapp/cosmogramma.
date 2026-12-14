@@ -28,3 +28,9 @@ The keyboard uses Google Fonts when an internet connection is available. System 
 - On iPad, the writing area and keyboard use a wider centred layout.
 
 After uploading an update, allow GitHub Pages to redeploy. The service-worker cache is versioned v2.
+
+
+### v3 layer navigation
+- Layer 3 now has a `123` key at the far left of its fourth (second-to-last keyboard) row to return to Layer 2.
+- The bottom `ΑΒΓ` key returns directly to Layer 1 from Layers 2 and 3.
+- The `∴` key long-press menu contains both three-dot symbols (`∴` and `∵`), freeing the separate `∵` key position.
