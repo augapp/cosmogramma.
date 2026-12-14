@@ -29,5 +29,42 @@
     "⇧",
     "⌫"
   ],
-  "excluded_practical_control_count": 4
+  "excluded_practical_control_count": 4,
+  "researched_records": 137,
+  "total_records": 920,
+  "research_batches": [
+    {
+      "batch_id": "research-batch-001",
+      "title": "Three-dot logic symbols and the twelve zodiac signs",
+      "record_ids": [
+        "sym-2234",
+        "sym-2235",
+        "sym-2648-FE0E",
+        "sym-2649-FE0E",
+        "sym-264A-FE0E",
+        "sym-264B-FE0E",
+        "sym-264C-FE0E",
+        "sym-264D-FE0E",
+        "sym-264E-FE0E",
+        "sym-264F-FE0E",
+        "sym-2650-FE0E",
+        "sym-2651-FE0E",
+        "sym-2652-FE0E",
+        "sym-2653-FE0E"
+      ],
+      "records_researched": 14,
+      "method": "Claim-specific references; distinguish standardized character identity, ancient constellation terminology, later zodiacal sign system, and modern glyph shape.",
+      "limitations": [
+        "The exact historical development of the modern zodiac glyph outlines has not yet been established.",
+        "The earliest attested history of the therefore/because notation requires a dedicated history-of-mathematics source.",
+        "No modern personality or horoscope traits have been added."
+      ]
+    }
+  ],
+  "ancient_greek_collection": {
+    "records": 125,
+    "records_with_individual_research": 125,
+    "batch_id": "greek-research-001",
+    "uncertain_or_not_attributed_as_greek": 50
+  }
 }

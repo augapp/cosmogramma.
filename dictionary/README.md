@@ -28,3 +28,15 @@ Selecting a symbol now opens a full-screen detail view. The detail content start
 - List view displays each glyph on the left and its Unicode name on the right, using sentence case.
 - Excluded practical keyboard controls from dictionary entries: #+=, 123, ⇧, ⌫.
 - Current dataset: 920 records (4 practical control records excluded).
+
+
+## Historical research batch 001
+
+Researched 14 records: the two three-dot logic signs (therefore and because) and all twelve zodiac signs. Entries distinguish the ancient Mesopotamian constellation tradition from the later mathematical zodiac and from the modern Unicode glyph forms. No horoscope personality traits have been added. Sources are attached to each record.
+
+This is a first research batch, not completion of the 920-record dictionary. Records without evidence remain explicitly unresearched.
+
+
+## Ancient Greek research batch 001
+
+The 125 records assigned to the Ancient Greek symbols collection have individual identifications, contextual notes, evidence statuses, research notes and record-level references. Generic geometric glyphs are marked uncertain where no Greek historical use is established. Collection membership is not proof of Greek origin.
