@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cosmogramma-shell-v42';
+const CACHE_NAME = 'cosmogramma-shell-v43';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './dictionary/index.html'];
 
 self.addEventListener('install', event => {

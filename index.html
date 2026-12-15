@@ -995,17 +995,10 @@ function makeKey(ch,kind='normal'){
   if(layer===0&&shift&&isGreek){insertText(ch.toUpperCase());shift=false;render();return}
   insertText(ch)
  };
- b.onpointerdown=e=>{
-  e.preventDefault();longFired=false;clearKeyRepeat();
-  if(ch==='⌫'){
-   pressTimer=setTimeout(()=>{longFired=true;backspace();backspaceRepeatTimer=setInterval(backspace,75)},420);
-  }else if(menus[ch]||pairedOpen[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch))){
-   pressTimer=setTimeout(()=>{longFired=true;longAction(ch)},430);
-  }
- };
- b.onpointerup=clearKeyRepeat;b.onpointercancel=clearKeyRepeat;b.onlostpointercapture=clearKeyRepeat;
- b.onpointerleave=clearKeyRepeat;
- b.onclick=()=>{if(longFired){longFired=false;clearKeyRepeat();return}normal()};
+ b._cosmoTap=normal;
+ b._cosmoLong=()=>longAction(ch);
+ b._cosmoBackspace=ch==='⌫';
+ b._cosmoHasLong=ch==='⌫'||!!menus[ch]||!!pairedOpen[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch));
  return b
 }
 function render(){
@@ -1016,7 +1009,7 @@ function render(){
  const name=['1. Greek alphabet layer','2. Numbers and punctuation','3. Extended symbols'][layer];
  $('layerName').textContent=name;$('layerDesc').textContent=['Base layer','First symbol layer','Second symbol layer'][layer];
  $('marks').innerHTML='';$('marks').style.display=layer===0?'grid':'none';
- if(layer===0)marks.forEach(([label,mark])=>{const b=document.createElement('button');b.className='key mark';b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>addMark(mark);$('marks').appendChild(b)});
+ if(layer===0)marks.forEach(([label,mark])=>{const b=document.createElement('button');b.type='button';b.className='key mark';b.textContent=label;b._cosmoTap=()=>addMark(mark);$('marks').appendChild(b)});
  for(let i=0;i<4;i++){const el=$('row'+(i+1));el.innerHTML='';el.style.display='none'}
  const current=rows[layer];current.forEach((arr,i)=>{const el=$('row'+(i+1));el.style.display='grid';el.className='grid '+(arr.length===9?'nine':(arr.length===11?'ten eleven':'ten'));arr.forEach(ch=>{const key=makeKey(ch);if(ch==='⇧'&&shift)key.classList.add('pressed');el.appendChild(key)})});
  const bottom=$('bottom');bottom.innerHTML='';
@@ -1028,7 +1021,7 @@ function render(){
   [',','comma'],
   ['↵','enter']
  ];
- bottomKeys.forEach(([label,type])=>{const b=document.createElement('button');b.className='key utility'+(type==='space'?' space':'')+(type==='layer'?' layer':'')+(type==='enter'?' enter':'');b.textContent=label;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{
+ bottomKeys.forEach(([label,type])=>{const b=document.createElement('button');b.className='key utility'+(type==='space'?' space':'')+(type==='layer'?' layer':'')+(type==='enter'?' enter':'');b.type='button';b.textContent=label;b._cosmoTap=()=>{
   if(type==='layer'){layer=layer===0?1:0;hidePopup();render()}
   else if(type==='dot')insertText('.');else if(type==='language')popup('Γλώσσα',['Ελληνικά','English']);else if(type==='space')insertText(' ');else if(type==='comma')insertText(',');else if(type==='enter')insertText('\n')
  };bottom.appendChild(b)});
@@ -1048,6 +1041,62 @@ window.addEventListener('message',event=>{
   editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:event.data.value}));
  }
 });
+// Keyboard input is resolved from the live painted button rectangles, not from
+// the browser's potentially stale/overlapping synthetic click target.
+let activeKeyboardPointer=null;
+function keyboardKeyAtPoint(x,y){
+ const board=$('board');const br=board.getBoundingClientRect();
+ if(x<br.left||x>br.right||y<br.top||y>br.bottom)return null;
+ const candidates=[...board.querySelectorAll('.key')].filter(el=>{
+  if(!el.isConnected||el.disabled||getComputedStyle(el).display==='none'||getComputedStyle(el).visibility==='hidden')return false;
+  const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+ });
+ if(!candidates.length)return null;
+ // In the unlikely event of overlapping rectangles, choose the closest visual centre.
+ candidates.sort((a,b)=>{
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  const da=Math.hypot(x-(ra.left+ra.width/2),y-(ra.top+ra.height/2));
+  const db=Math.hypot(x-(rb.left+rb.width/2),y-(rb.top+rb.height/2));return da-db;
+ });
+ return candidates[0];
+}
+function finishKeyboardPointer(e,cancelled=false){
+ const active=activeKeyboardPointer;if(!active||active.id!==e.pointerId)return;
+ activeKeyboardPointer=null;clearKeyRepeat();
+ if(!cancelled&&!active.longFired&&active.key.isConnected&&typeof active.key._cosmoTap==='function')active.key._cosmoTap();
+}
+document.addEventListener('pointerdown',e=>{
+ const popupEl=$('popup');
+ if(popupEl.classList.contains('show')){
+  const pr=popupEl.getBoundingClientRect();
+  if(e.clientX<pr.left||e.clientX>pr.right||e.clientY<pr.top||e.clientY>pr.bottom){
+   e.preventDefault();e.stopImmediatePropagation();hidePopup();return;
+  }
+  return;
+ }
+ const key=keyboardKeyAtPoint(e.clientX,e.clientY);if(!key)return;
+ e.preventDefault();e.stopImmediatePropagation();clearKeyRepeat();
+ const active={id:e.pointerId,key,longFired:false};activeKeyboardPointer=active;
+ const canLong=!!key._cosmoHasLong;
+ if(canLong){
+  pressTimer=setTimeout(()=>{
+   if(activeKeyboardPointer!==active)return;
+   active.longFired=true;
+   if(key._cosmoBackspace){backspace();backspaceRepeatTimer=setInterval(backspace,75)}
+   else if(typeof key._cosmoLong==='function')key._cosmoLong();
+  },key._cosmoBackspace?420:430);
+ }
+},true);
+document.addEventListener('pointerup',e=>finishKeyboardPointer(e,false),true);
+document.addEventListener('pointercancel',e=>finishKeyboardPointer(e,true),true);
+document.addEventListener('pointermove',e=>{
+ const active=activeKeyboardPointer;if(!active||active.id!==e.pointerId)return;
+ const r=active.key.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){
+  if(!active.longFired){clearKeyRepeat();activeKeyboardPointer=null;}
+ }
+},true);
+
 document.addEventListener('pointerdown',e=>{
  // An outside tap only dismisses an open popup; it must not activate the key below it.
  if($('popup').classList.contains('show')&&!e.target.closest('.popup')){
