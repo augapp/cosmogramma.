@@ -11,6 +11,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Cosmogramma</title>
+<meta name="lexicon-keyboard-version" content="v39-backspace-fix">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=GFS+Neohellenic:wght@400;700&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tibetan&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+Cuneiform&display=swap" rel="stylesheet">
@@ -397,7 +398,7 @@ body { position:fixed; inset:0; }
 <script>
 (()=>{
 const $=id=>document.getElementById(id),editor=$('editor');
-let layer=0,shift=false,quoteOpen=true,pressTimer=null,longFired=false,preserveSigmaOnNextSpace=false,stickySymbolMenu=false;
+let layer=0,shift=false,quoteOpen=true,pressTimer=null,backspaceRepeatTimer=null,longFired=false,preserveSigmaOnNextSpace=false,stickySymbolMenu=false;
 const marks=[['῾','\u0314'],['᾿','\u0313'],['΄','\u0301'],['`','\u0300'],['῀','\u0342'],['¨','\u0308'],['ͅ','\u0345']];
 const rows=[
  [
@@ -419,8 +420,20 @@ const rows=[
  ]
 ];
 const polyVowels='αεηιουωΑΕΗΙΟΥΩ';
-function saveCaret(){const s=getSelection();if(!s||!s.rangeCount)return;const r=s.getRangeAt(0);if(editor.contains(r.startContainer)){editor._range=r.cloneRange()}}
-function restoreCaret(){editor.focus({preventScroll:true});const s=getSelection();if(editor._range){s.removeAllRanges();s.addRange(editor._range)}else{const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);s.removeAllRanges();s.addRange(r)}}
+function saveCaret(){
+ const s=getSelection();if(!s||!s.rangeCount)return;
+ const r=s.getRangeAt(0);
+ const startInside=r.startContainer===editor||editor.contains(r.startContainer);
+ const endInside=r.endContainer===editor||editor.contains(r.endContainer);
+ if(startInside&&endInside)editor._range=r.cloneRange();
+}
+function restoreCaret(){
+ editor.focus({preventScroll:true});const s=getSelection();
+ const r=editor._range;
+ const valid=r&&(r.startContainer===editor||editor.contains(r.startContainer))&&(r.endContainer===editor||editor.contains(r.endContainer));
+ if(valid){s.removeAllRanges();s.addRange(r)}
+ else{const end=document.createRange();end.selectNodeContents(editor);end.collapse(false);s.removeAllRanges();s.addRange(end);editor._range=end.cloneRange()}
+}
 editor.addEventListener('keyup',saveCaret);editor.addEventListener('mouseup',saveCaret);editor.addEventListener('touchend',()=>setTimeout(saveCaret,0));
 editor.addEventListener('input',saveCaret);
 document.addEventListener('selectionchange',()=>{
@@ -463,78 +476,95 @@ function insertPair(pair){
  if(pairState[pair]){insertText(close);pairState[pair]=false}
  else{insertText(open);pairState[pair]=true}
 }
-function insertRaw(t){const s=getSelection();if(!s||!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();const node=document.createTextNode(t);r.insertNode(node);r.setStartAfter(node);r.collapse(true);s.removeAllRanges();s.addRange(r);editor._range=r.cloneRange()}
+function dispatchEditorInput(inputType,data=null){
+ try{editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType,data}))}
+ catch(_){editor.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+function textPointAt(offset){
+ const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
+ let node,global=0,last=null;
+ while((node=walker.nextNode())){
+  last=node;
+  const next=global+node.data.length;
+  if(offset<=next)return {node,offset:Math.max(0,offset-global)};
+  global=next;
+ }
+ if(!last){last=document.createTextNode('');editor.appendChild(last)}
+ return {node:last,offset:last.data.length};
+}
+function rangeForTextOffsets(start,end){
+ const a=textPointAt(start),b=textPointAt(end);
+ const range=document.createRange();
+ range.setStart(a.node,a.offset);range.setEnd(b.node,b.offset);
+ return range;
+}
+function currentCaretOffset(range){
+ const before=document.createRange();before.selectNodeContents(editor);
+ before.setEnd(range.startContainer,range.startOffset);
+ return before.toString().length;
+}
+function insertRaw(t){
+ const sel=getSelection();if(!sel||!sel.rangeCount)return;
+ let range=sel.getRangeAt(0);
+ if(!editor.contains(range.startContainer)&&range.startContainer!==editor){restoreCaret();range=getSelection().getRangeAt(0)}
+ range.deleteContents();
+ const node=document.createTextNode(t);range.insertNode(node);
+ range.setStartAfter(node);range.collapse(true);
+ sel.removeAllRanges();sel.addRange(range);editor._range=range.cloneRange();
+ dispatchEditorInput('insertText',t);
+}
 function deleteBeforeCaret(n=1){
  restoreCaret();const sel=getSelection();if(!sel||!sel.rangeCount)return;
- let r=sel.getRangeAt(0);
- if(!r.collapsed){r.deleteContents();r.collapse(true);sel.removeAllRanges();sel.addRange(r);editor._range=r.cloneRange();return}
- // Determine caret offset in the editor's text, then delete whole Unicode code points.
- const before=document.createRange();before.selectNodeContents(editor);before.setEnd(r.startContainer,r.startOffset);
- let offset=before.toString().length;
- const full=editor.textContent;
- for(let k=0;k<n;k++){
-  if(offset<=0)break;
-  const chars=Array.from(full.slice(0,offset));
-  const prev=chars.pop();if(!prev)break;
-  const units=prev.length;const targetStart=offset-units;
-  const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
-  let node,global=0,startNode=null,startOff=0,endNode=null,endOff=0;
-  while((node=walker.nextNode())){
-   const next=global+node.data.length;
-   if(startNode===null&&targetStart>=global&&targetStart<=next){startNode=node;startOff=targetStart-global}
-   if(offset>=global&&offset<=next){endNode=node;endOff=offset-global;break}
-   global=next;
-  }
-  if(!startNode||!endNode)break;
-  const del=document.createRange();del.setStart(startNode,startOff);del.setEnd(endNode,endOff);del.deleteContents();offset=targetStart;
- }
- const caret=document.createRange();caret.selectNodeContents(editor);caret.collapse(false);
- sel.removeAllRanges();sel.addRange(caret);editor._range=caret.cloneRange();
+ let range=sel.getRangeAt(0);
+ if(!range.collapsed){range.deleteContents();range.collapse(true);sel.removeAllRanges();sel.addRange(range);editor._range=range.cloneRange();dispatchEditorInput('deleteContent');return}
+ const end=currentCaretOffset(range);
+ const before=document.createRange();before.selectNodeContents(editor);before.setEnd(range.startContainer,range.startOffset);
+ const points=Array.from(before.toString());
+ const remove=points.slice(-n).reduce((sum,ch)=>sum+ch.length,0);
+ if(!remove)return;
+ const del=rangeForTextOffsets(Math.max(0,end-remove),end);del.deleteContents();del.collapse(true);
+ sel.removeAllRanges();sel.addRange(del);editor._range=del.cloneRange();
+ dispatchEditorInput('deleteContentBackward');
 }
 function backspace(){
- // If the character immediately before the caret is a Greek vowel with
- // combining polytonic marks, remove only the final diacritic first.
- restoreCaret();
- const sel=getSelection();
- if(sel&&sel.rangeCount&&sel.isCollapsed){
-  const r=sel.getRangeAt(0);
-  const before=document.createRange();
-  before.selectNodeContents(editor);
-  before.setEnd(r.startContainer,r.startOffset);
-  const preceding=before.toString();
-  const graphemes=Array.from(preceding);
-  const last=graphemes[graphemes.length-1]||'';
-  const nfd=last.normalize('NFD');
-  const vowel=/^[αεηιουωΑΕΗΙΟΥΩρΡ]$/u.test(Array.from(nfd)[0]||'');
-  const marks=Array.from(nfd).slice(1);
-  if(vowel&&marks.length){
-   const remove=marks.pop();
-   const replacement=(Array.from(nfd)[0]+marks.join('')).normalize('NFC');
-   const startOffset=preceding.length-last.length;
-   const fullBefore=document.createRange();
-   fullBefore.selectNodeContents(editor);
-   fullBefore.setEnd(r.startContainer,r.startOffset);
-   fullBefore.setStart(editor,0);
-   const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
-   let node,global=0,startNode=null,startOff=0,endNode=null,endOff=0;
-   while((node=walker.nextNode())){
-    const next=global+node.data.length;
-    if(!startNode&&startOffset>=global&&startOffset<=next){startNode=node;startOff=startOffset-global}
-    if(preceding.length>=global&&preceding.length<=next){endNode=node;endOff=preceding.length-global;break}
-    global=next;
-   }
-   if(startNode&&endNode){
-    const rr=document.createRange();rr.setStart(startNode,startOff);rr.setEnd(endNode,endOff);
-    rr.deleteContents();
-    if(replacement){const tn=document.createTextNode(replacement);rr.insertNode(tn);rr.setStartAfter(tn);rr.collapse(true)}
-    else rr.collapse(true);
-    sel.removeAllRanges();sel.addRange(rr);editor._range=rr.cloneRange();
-    saveCaret();return;
-   }
+ restoreCaret();const sel=getSelection();if(!sel||!sel.rangeCount)return;
+ let range=sel.getRangeAt(0);
+ if(!range.collapsed){range.deleteContents();range.collapse(true);sel.removeAllRanges();sel.addRange(range);editor._range=range.cloneRange();dispatchEditorInput('deleteContentBackward');return}
+ const end=currentCaretOffset(range);
+ const before=document.createRange();before.selectNodeContents(editor);before.setEnd(range.startContainer,range.startOffset);
+ const prefix=before.toString();if(!prefix.length)return;
+ const last=Array.from(prefix).pop()||'';
+ const decomposed=Array.from(last.normalize('NFD'));
+ const base=decomposed[0]||'';
+ const isGreekVowel=/^[αεηιουωΑΕΗΙΟΥΩρΡ]$/u.test(base);
+ let start=end-last.length,replacement=null;
+ // For precomposed polytonic Greek, remove one combining mark at a time.
+ if(isGreekVowel&&decomposed.length>1){
+  const marks=decomposed.slice(1);marks.pop();
+  replacement=(base+marks.join('')).normalize('NFC');
+ } else if(/^[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff]$/u.test(last)){
+  // Decomposed text: remove the most recently entered diacritic first.
+  replacement='';
+ } else {
+  // Delete a complete grapheme (emoji, combining sequence, or ordinary letter).
+  if(typeof Intl!=='undefined'&&Intl.Segmenter){
+   const segments=Array.from(new Intl.Segmenter('el',{granularity:'grapheme'}).segment(prefix));
+   const finalSegment=segments[segments.length-1];
+   if(finalSegment){start=finalSegment.index;replacement=''}
+  } else {
+   const chars=Array.from(prefix);start=end-(chars[chars.length-1]||'').length;replacement='';
   }
  }
- deleteBeforeCaret(1);saveCaret();
+ const del=rangeForTextOffsets(start,end);del.deleteContents();
+ if(replacement){const node=document.createTextNode(replacement);del.insertNode(node);del.setStartAfter(node)}
+ del.collapse(true);sel.removeAllRanges();sel.addRange(del);editor._range=del.cloneRange();
+ dispatchEditorInput('deleteContentBackward');
 }
+function clearKeyRepeat(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}if(backspaceRepeatTimer){clearInterval(backspaceRepeatTimer);backspaceRepeatTimer=null}}
+window.addEventListener('blur',clearKeyRepeat);
+window.addEventListener('pointerup',clearKeyRepeat);
+window.addEventListener('pointercancel',clearKeyRepeat);
+
 function addMark(mark){
  // Apply the selected modifier to the complete Greek character before the caret.
  restoreCaret();
@@ -814,7 +844,7 @@ function makeKey(ch,kind='normal'){
  const b=document.createElement('button');b.type='button';b.className='key';const isGreek=/^[α-ωΑ-Ω]$/u.test(ch);b.textContent=(layer===0&&shift&&isGreek)?ch.toUpperCase():ch;
  if(isGreek)b.classList.add('greek');
  if(['⇧','⌫','#+=','123'].includes(ch))b.classList.add('utility');
- if(ch==='⌫')b.classList.add('back');
+ if(ch==='⌫'){b.classList.add('back');b.setAttribute('aria-label','Backspace');b.title='Backspace';}
  if(pairedOpen[ch])b.classList.add('paired-key');
  if(ch==='⇧')b.classList.add('shift');
  const normal=()=>{
@@ -828,9 +858,17 @@ function makeKey(ch,kind='normal'){
   if(layer===0&&shift&&isGreek){insertText(ch.toUpperCase());shift=false;render();return}
   insertText(ch)
  };
- b.onpointerdown=e=>{e.preventDefault();longFired=false;if((menus[ch]||pairedOpen[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch)))){pressTimer=setTimeout(()=>{longFired=true;longAction(ch)},430)}};
- b.onpointerup=()=>clearTimeout(pressTimer);b.onpointerleave=()=>clearTimeout(pressTimer);
- b.onclick=()=>{if(longFired){longFired=false;return}normal()};
+ b.onpointerdown=e=>{
+  e.preventDefault();longFired=false;clearKeyRepeat();
+  if(ch==='⌫'){
+   pressTimer=setTimeout(()=>{longFired=true;backspace();backspaceRepeatTimer=setInterval(backspace,75)},420);
+  }else if(menus[ch]||pairedOpen[ch]||ch==='σ'||(layer===0&&polyVowels.includes(ch))){
+   pressTimer=setTimeout(()=>{longFired=true;longAction(ch)},430);
+  }
+ };
+ b.onpointerup=clearKeyRepeat;b.onpointercancel=clearKeyRepeat;b.onlostpointercapture=clearKeyRepeat;
+ b.onpointerleave=clearKeyRepeat;
+ b.onclick=()=>{if(longFired){longFired=false;clearKeyRepeat();return}normal()};
  return b
 }
 function render(){
@@ -859,7 +897,7 @@ function render(){
  };bottom.appendChild(b)});
 }
 $('copy').onclick=async()=>{const text=editor.innerText;try{await navigator.clipboard.writeText(text);$('copy').textContent='Αντιγράφηκε';setTimeout(()=>$('copy').textContent='Αντιγραφή',1200)}catch(e){}};
-$('clear').onclick=()=>{editor.innerHTML='';editor._range=null;editor.focus({preventScroll:true})};
+$('clear').onclick=()=>{editor.replaceChildren();editor._range=null;restoreCaret();dispatchEditorInput('deleteContent')};
 const dictionaryOverlay=$('dictionaryOverlay'),dictionaryFrame=$('dictionaryFrame');
 function openDictionary(){saveCaret();dictionaryOverlay.classList.add('open');dictionaryOverlay.setAttribute('aria-hidden','false')}
 function closeDictionary(){dictionaryOverlay.classList.remove('open');dictionaryOverlay.setAttribute('aria-hidden','true')}

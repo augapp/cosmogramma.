@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cosmogramma-shell-v37';
+const CACHE_NAME = 'cosmogramma-shell-v39';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './dictionary/index.html'];
 
 self.addEventListener('install', event => {
@@ -22,16 +22,16 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always check the network for page navigations so a deployment is not hidden by an old shell.
-  if (request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  const isHtml = request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
+  if (isHtml) {
     event.respondWith(
       fetch(request, {cache: 'no-store'}).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(() => caches.match(request).then(cached => cached || caches.match('./index.html')))
     );
     return;
   }
