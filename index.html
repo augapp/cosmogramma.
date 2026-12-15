@@ -11,7 +11,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Cosmogramma</title>
-<meta name="lexicon-keyboard-version" content="v42-fixed-row-hitboxes">
+<meta name="lexicon-keyboard-version" content="v43-stable-focus-caret">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=GFS+Neohellenic:wght@400;700&family=Noto+Sans+Egyptian+Hieroglyphs&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tibetan&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+Cuneiform&display=swap" rel="stylesheet">
@@ -501,6 +501,18 @@ body { position:fixed; inset:0; }
     --bottom-row-height:clamp(44px,6vh,58px);
   }
 }
+
+/* v43: stable editor focus and consistent glyph/caret metrics */
+.editor{
+ font-family:"GFS Didot","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Egyptian Hieroglyphs","Noto Sans","Palatino Linotype",serif!important;
+ font-size:19px!important;
+ line-height:1.3!important;
+ padding:7px 9px!important;
+ text-rendering:geometricPrecision;
+}
+@media(min-width:700px){
+ .editor{font-size:22px!important;line-height:1.35!important;padding:10px 14px!important}
+}
 </style>
 </head>
 <body>
@@ -565,7 +577,10 @@ function saveCaret(){
  if(startInside&&endInside)editor._range=r.cloneRange();
 }
 function restoreCaret(){
- editor.focus({preventScroll:true});const s=getSelection();
+ // Avoid re-focusing contenteditable on every keypress: iOS Safari can recalculate
+ // the visual viewport and shift the keyboard after repeated focus calls.
+ if(document.activeElement!==editor)editor.focus({preventScroll:true});
+ const s=getSelection();
  const r=editor._range;
  const valid=r&&(r.startContainer===editor||editor.contains(r.startContainer))&&(r.endContainer===editor||editor.contains(r.endContainer));
  if(valid){s.removeAllRanges();s.addRange(r)}
@@ -1074,8 +1089,12 @@ document.addEventListener('pointerdown',e=>{
   }
   return;
  }
- const key=keyboardKeyAtPoint(e.clientX,e.clientY);if(!key)return;
+ const path=e.composedPath?e.composedPath():[];
+ const key=path.find(node=>node&&node.classList&&node.classList.contains('key')&&node.closest('.board'))||keyboardKeyAtPoint(e.clientX,e.clientY);
+ if(!key)return;
  e.preventDefault();e.stopImmediatePropagation();clearKeyRepeat();
+ // Retain the originally touched key before any iOS focus/viewport adjustment.
+ if(document.activeElement!==editor)editor.focus({preventScroll:true});
  const active={id:e.pointerId,key,longFired:false};activeKeyboardPointer=active;
  const canLong=!!key._cosmoHasLong;
  if(canLong){
@@ -1089,14 +1108,6 @@ document.addEventListener('pointerdown',e=>{
 },true);
 document.addEventListener('pointerup',e=>finishKeyboardPointer(e,false),true);
 document.addEventListener('pointercancel',e=>finishKeyboardPointer(e,true),true);
-document.addEventListener('pointermove',e=>{
- const active=activeKeyboardPointer;if(!active||active.id!==e.pointerId)return;
- const r=active.key.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){
-  if(!active.longFired){clearKeyRepeat();activeKeyboardPointer=null;}
- }
-},true);
-
 document.addEventListener('pointerdown',e=>{
  // An outside tap only dismisses an open popup; it must not activate the key below it.
  if($('popup').classList.contains('show')&&!e.target.closest('.popup')){
