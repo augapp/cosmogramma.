@@ -1,18 +1,10 @@
-Cosmogramma Integrated Keyboard + Symbol Dictionary — v33
+Λexicon / Cosmogramma PWA — navigation width adjustment (v36)
 
-This update builds on v32 and preserves the full dictionary data.
+The four dictionary section controls (All Symbols, Collections, Favorites, Recent) now occupy 75% of the available screen width and are centered beneath the search field. Button labels remain on a single line, including Collections. The rest of the dictionary layout and data are preserved.
 
-Dictionary navigation and layout:
-- Added a top-left back control matching the dictionary's dark/gold interface. It returns to the keyboard.
-- Added a right-swipe gesture on the dictionary browsing screen to return to the keyboard.
-- Kept the symbol-detail right-swipe behavior for returning to the symbol results.
-- Moved All Symbols, Collections, Favorites, and Recent below the search bar. They share one compact row with the grid/list view controls.
-- Constrained the dictionary and detail page to the phone viewport to prevent horizontal side-scrolling.
-- Preserved the five-column symbol grid and the existing favorite, recent, collection, search, copy, and insert behavior.
+Upload/replace these files at the repository root, preserving paths:
+- index.html
+- service-worker.js
+- dictionary/index.html
 
-Files to replace in the repository:
-- /index.html
-- /service-worker.js
-- /dictionary/index.html
-
-Keep the dictionary folder at the repository root. Do not create a nested dictionary/dictionary folder.
+The dictionary folder must remain at the repository root. The service-worker cache has been incremented to v36.
