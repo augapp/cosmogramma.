@@ -1,14 +1,17 @@
-LEXICON / COSMOGRAMMA — KEYBOARD FIX v39
+Λexicon v40 — Dictionary layout update
 
-This package preserves the existing Λexicon dictionary and keyboard interface while correcting keyboard editing behavior.
+Replace these files in the repository:
+- index.html (repository root)
+- service-worker.js (repository root)
+- dictionary/index.html (inside the dictionary folder)
 
-Keyboard fixes:
-- Backspace deletes at the current cursor position and leaves the cursor in the correct place.
-- Selected text is deleted before normal backward deletion.
-- Polytonic Greek diacritics can be removed one at a time.
-- Emoji and other multi-code-point graphemes are deleted as a complete grapheme.
-- Press-and-hold Backspace repeats until the key is released or cancelled.
-- Key repeat is stopped on pointer release, cancellation, leaving the key, or window blur.
-- Programmatic insertions/deletions dispatch input events so editor state and caret tracking stay synchronized.
+Keep the folder structure exactly as shown. Do not put the dictionary folder inside another nested dictionary folder.
 
-Install by replacing the repository root index.html and service-worker.js, plus dictionary/index.html. Keep the dictionary folder at the repository root. The dictionary data is unchanged in this release.
+Changes in v40:
+- The four dictionary filters now span the full available width in four equal columns.
+- Filter labels are larger.
+- Search, filters, and the view/count row remain fixed in place.
+- Only the symbol results area scrolls vertically.
+- Existing keyboard, dictionary records, research data, and dictionary detail behavior are preserved.
+
+After uploading, close and reopen the installed PWA (or reload the page) to activate the new service-worker cache.
