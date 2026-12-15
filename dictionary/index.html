@@ -124,6 +124,26 @@ body{height:100dvh}
  .section-nav button{min-height:42px;padding:8px 3px;font-size:14px;letter-spacing:0}
  .browse-sticky{padding-top:8px;gap:7px;margin-bottom:8px}
 }
+
+.detail-nav-glyph{width:30px;height:30px;flex:none;display:grid;place-items:center;font:21px/1.1 "Noto Sans","Segoe UI Symbol",serif;color:#ead8b4}
+.detail-nav-title{font-size:14px;color:#d8c9aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.detail-head{gap:18px;padding-right:0}.detail-head-copy{min-width:0;flex:1}
+.detail-name{font:400 clamp(27px,5vw,37px)/1.18 Georgia,serif;margin:0 0 5px;overflow-wrap:anywhere}
+.detail-name .traditional-name{color:#f0dfbd}.detail-name .english-name{color:#d9d1c3}.detail-name-separator{color:#9b8b6d;padding:0 .12em}
+.detail-section{padding:16px 0;border-bottom:1px solid var(--line)}
+.detail-accordion{border-bottom:1px solid var(--line);padding:0}
+.detail-accordion summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 2px;color:#d0b176;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.detail-accordion summary::-webkit-details-marker{display:none}.detail-accordion summary:after{content:"＋";font-size:17px;color:#c5a66b;letter-spacing:0}
+.detail-accordion[open] summary:after{content:"−"}.detail-accordion .accordion-body{padding:0 2px 18px}
+.detail-resources-button{display:inline-flex;align-items:center;gap:8px;margin:20px 0 8px;border:1px solid #786544;border-radius:10px;background:#292a30;color:#e5d2aa;padding:10px 14px;font-size:13px}
+.resources-panel{display:none;position:fixed;inset:0;z-index:5;background:#111317;overflow:auto;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}
+.resources-panel.open{display:block}.resources-inner{max-width:800px;margin:0 auto}
+.resources-top{position:sticky;top:0;background:#17191f;padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.resources-top h2{font:24px Georgia,serif;margin:0;flex:1}
+.resources-close{border:1px solid #65563e;border-radius:10px;background:#25262d;color:#d9bd84;padding:8px 12px}
+.resources-list{padding:16px 0}.resources-list li{margin:0 0 14px;color:#d6d0c5}.resources-list a{color:#d9bd84;overflow-wrap:anywhere}
+@media(max-width:720px){.detail-nav{gap:9px}.detail-nav-glyph{width:26px;height:26px;font-size:19px}.detail-head{gap:14px}}
+
 </style>
 </head>
 <body>
@@ -154,8 +174,11 @@ body{height:100dvh}
 </div>
 <section id="detailPage" class="detail-page" aria-label="Symbol details" aria-hidden="true">
  <div class="detail-page-inner">
-  <nav class="detail-nav"><button id="backDetail" class="back-button" aria-label="Back to symbols">‹</button><span id="detailNavTitle" class="detail-nav-title">Symbol details</span><button id="favoriteDetail" class="favorite-detail" type="button" aria-label="Add to favorites" title="Add to favorites">☆</button><button id="exitDictionaryDetail" class="exit-detail" type="button" aria-label="Return to keyboard" title="Return to keyboard">↩</button></nav>
+  <nav class="detail-nav"><button id="backDetail" class="back-button" aria-label="Back to symbols">‹</button><span id="detailNavGlyph" class="detail-nav-glyph" aria-hidden="true"></span><span id="detailNavTitle" class="detail-nav-title">Symbol details</span><button id="favoriteDetail" class="favorite-detail" type="button" aria-label="Add to favorites" title="Add to favorites">☆</button></nav>
   <article id="detail" class="detail" aria-labelledby="detailName"></article>
+  <section id="resourcesPanel" class="resources-panel" aria-label="Resources and references" aria-hidden="true">
+   <div class="resources-inner"><div class="resources-top"><button id="closeResources" class="resources-close" type="button">‹ Back</button><h2>Resources / References</h2></div><div id="resourcesList" class="resources-list"></div></div>
+  </section>
  </div>
 </section>
 <script>
@@ -222,7 +245,10 @@ function render(){
  }
 }
 function chips(values){return (values||[]).length?`<div class="chips">${values.map(v=>`<span class="chip">${esc(v)}</span>`).join("")}</div>`:"<p class='small-note'>Not supplied in this record.</p>"}
-function section(title,body){return `<section class="detail-section"><h3>${title}</h3>${body}</section>`}
+function section(title,body,always=false){
+ if(always)return `<section class="detail-section"><h3>${title}</h3>${body}</section>`;
+ return `<details class="detail-accordion"><summary>${title}</summary><div class="accordion-body">${body}</div></details>`;
+}
 function links(items){
  const seen=new Set();const arr=[];
  for(const x of items||[]){const url=typeof x==="string"?x:x?.url;const title=typeof x==="string"?x:(x?.title||x?.name||url);if(url&&/^https?:\/\//i.test(url)&&!seen.has(url)){seen.add(url);arr.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`)}}
@@ -232,61 +258,74 @@ let detailOpen=false;
 let swipeStart=null;
 let appSwipeStart=null;
 function openDetail(r){
- const l=r.cuneiform_level1_research||{};
- const refs=[...(r.references||[]),...(l.source_references||[]),...(l.osl_sign_page_urls||[]),...(l.ebl_sign_page_urls||[]),...(l.osl_lexical_page_urls||[])];
- const readings=l.current_readings||r.current_readings||[];
+ const l=r.cuneiform_level1_research||r.level1_interpretation||{};
+ const refs=[...(r.references||[]),...(l.source_references||[]),...(l.osl_sign_page_urls||[]),...(l.ebl_sign_page_urls||[]),...(l.osl_lexical_page_urls||[]),...(r.cuneiform_in_depth_research?.sources||[]),...(r.egyptology_research?.sources||[])];
+ const readings=l.current_readings||l.readings||r.current_readings||[];
  const deprecated=[...(l.deprecated_readings||[]),...(l.deprecated_form_readings||[])];
  const formReads=[...(l.form_association_readings||[]),...(l.related_osl_association_readings||[])];
  const conc=l.sign_list_concordances||[];
- const status=l.status||r.interpretation_status||"Status not supplied";
- const meaning=l.basic_interpretation||r.short_meaning||"No basic interpretation supplied.";
- const hist=l.historical_analysis||r.historical_analysis||"No historical analysis supplied.";
+ const meaning=l.basic_interpretation||r.level1_interpretation?.basic_interpretation||r.short_meaning||"No original meaning or function has been established in this record.";
+ const hist=l.historical_analysis||r.historical_analysis||r.egyptology_research?.independent_research||"No historical background supplied in this record.";
  const name=displayName(r);
- activeRecord=r;
- recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,100);saveRecents();
- const nameIPA=r.name_pronunciation?.ipa || (r.id==="sym-0024"?"/ˈdɑːlər saɪn/":null);
- const nameLanguage=r.id==="sym-0024"?"English · General American":(r.name_pronunciation?.language||"English");
+ const traditional=(r.traditional_name||r.traditional_names?.[0]?.name||r.name_traditional||"").trim();
+ const english=(r.english_name||r.name_english||name||r.id).trim();
+ const pronunciation=r.name_pronunciation?.ipa||r.name_pronunciation?.pronunciation||r.name_pronunciation?.value||"";
  const sound=r.sound_value;
- const soundIPA=(sound&&typeof sound==="object"&&sound.ipa)?sound.ipa:null;
  const soundDisplay=(sound&&typeof sound==="object")?(sound.display||sound.value||""):(typeof sound==="string"?sound:"");
+ const soundIPA=(sound&&typeof sound==="object"&&sound.ipa)?sound.ipa:"";
  const soundLanguage=(sound&&typeof sound==="object"&&sound.language)?sound.language:"";
- const pronunciationHTML=[
-  nameIPA?`<div class="pronunciation-row"><span class="pronunciation-label">Name · ${esc(nameLanguage)}</span><span class="pronunciation-value">${esc(nameIPA)}</span></div>`:"",
-  soundIPA?`<div class="pronunciation-row"><span class="pronunciation-label">Symbol · ${esc(soundLanguage||"IPA")}</span><span class="pronunciation-value">${esc(soundIPA)}</span></div>`:"",
-  (!soundIPA&&soundDisplay)?`<div class="pronunciation-row"><span class="pronunciation-label">${soundLanguage.toLowerCase().includes("transliteration")?"Transliteration":"Sound value"}${soundLanguage?` · ${esc(soundLanguage)}`:""}</span><span class="pronunciation-value">${esc(soundDisplay)}</span></div>`:""
- ].filter(Boolean).join("");
+ const nameHTML=traditional?`<span class="traditional-name">${esc(traditional)}</span><span class="detail-name-separator"> · </span><span class="english-name">${esc(english)}</span>`:`<span class="english-name">${esc(english)}</span>`;
+ const pronunciationHTML=[pronunciation?`<div class="pronunciation-row"><span class="pronunciation-label">Pronunciation</span><span class="pronunciation-value">${esc(pronunciation)}</span></div>`:"",soundIPA?`<div class="pronunciation-row"><span class="pronunciation-label">Symbol · ${esc(soundLanguage||"IPA")}</span><span class="pronunciation-value">${esc(soundIPA)}</span></div>`:"",(!soundIPA&&soundDisplay)?`<div class="pronunciation-row"><span class="pronunciation-label">${soundLanguage.toLowerCase().includes("transliteration")?"Transliteration":"Sound value"}${soundLanguage?` · ${esc(soundLanguage)}`:""}</span><span class="pronunciation-value">${esc(soundDisplay)}</span></div>`:""].filter(Boolean).join("");
  const pronunciationBlock=pronunciationHTML?`<div class="pronunciation-block">${pronunciationHTML}</div>`:"";
- $("detailNavTitle").textContent=name;
+ const functions=[r.writing_function,l.writing_functions,l.writing_function,r.egyptology_research?.function,r.egyptology_research?.function_value].filter(Boolean);
+ const originalBody=`<p>${esc(meaning)}</p>${functions.length?`<p style="margin-top:12px"><b>Documented function</b><br>${esc([...new Set(functions)].join(" · "))}</p>`:""}`;
+ const spiritual=[r.spiritual_symbolic_meanings,r.spiritual_meanings,r.symbolic_meanings,r.tradition_interpretations,r.esoteric_interpretations,r.egyptology_research?.religious_significance,r.alchemy_research?.symbolic_meaning].filter(Boolean);
+ const spiritualBody=spiritual.length?`<p>${esc(spiritual.map(x=>typeof x==="string"?x:JSON.stringify(x)).join("\n\n"))}</p>`:`<p class="small-note">No separately documented spiritual or symbolic interpretation is currently supplied for this record. No universal meaning is inferred from the glyph alone.</p>`;
+ const contemporary=r.contemporary_interpretations||r.modern_interpretations||r.contemporary_meaning||"";
+ const contemporaryBody=contemporary?`<p>${esc(typeof contemporary==="string"?contemporary:JSON.stringify(contemporary))}</p>`:`<p class="small-note">No distinct contemporary interpretation is supplied in this record.</p>`;
+ const identity=`<div class="detail-grid"><div><p><b>Unicode name</b><br>${esc((r.unicode_names||[]).join(" · ")||"Not supplied")}</p><p style="margin-top:12px"><b>Record type</b><br>${esc(r.record_type||"Not supplied")}</p></div><div><p><b>OSL identity</b><br>${esc((l.osl_names||l.osl_sign_names||[]).join(" · ")||"Not applicable / not supplied")}</p><p style="margin-top:12px"><b>OSL ID</b><br>${esc((l.osl_ids||[]).join(" · ")||"—")}</p></div></div>`;
+ const extras=[
+  r.egyptology_research?section("Egyptological research",`<p>${esc([r.egyptology_research.description,r.egyptology_research.independent_research,r.egyptology_research.contextual_caution].filter(Boolean).join("\n\n"))}</p>`):"",
+  r.alchemy_research?section("Alchemy research",`<p>${esc([r.alchemy_research.standardized_name,r.alchemy_research.referent_or_operation_note,r.alchemy_research.evidence_scope,r.alchemy_research.variant_note].filter(Boolean).join("\n\n"))}</p>`):"",
+  r.element_research?section("Historical philosophical context",`<p>${esc(Object.values(r.element_research).filter(Boolean).join("\n\n"))}</p>`):"",
+  r.research_notes?section("Research notes",`<p>${esc(r.research_notes)}</p>`):"",
+  l.historical_development?section("Historical development",`<p>${esc(l.historical_development)}</p>`):"",
+  l.level2_tasks?.length?section("Further research",chips(l.level2_tasks)):""
+ ].join("");
+ activeRecord=r;recentIds=[r.id,...recentIds.filter(id=>id!==r.id)].slice(0,100);saveRecents();
+ $("detailNavGlyph").textContent=r.value;$("detailNavTitle").textContent=name;
  $("detail").innerHTML=`
-  <header class="detail-head"><div class="detail-glyph">${esc(r.value)}</div><div><h2 class="detail-name" id="detailName">${esc(name)}</h2>${pronunciationBlock}</div></header>
-  ${section("Basic interpretation",`<p>${esc(meaning)}</p>`)}
-  ${section("Historical analysis",`<p>${esc(hist)}</p>`)}
-  ${section("Identity",`<div class="detail-grid"><div><p><b>Unicode name</b><br>${esc((r.unicode_names||[]).join(" · ")||"Not supplied")}</p><p style="margin-top:12px"><b>Record type</b><br>${esc(r.record_type||"Not supplied")}</p></div><div><p><b>OSL identity</b><br>${esc((l.osl_names||[]).join(" · ")||"Not applicable / not supplied")}</p><p style="margin-top:12px"><b>OSL ID</b><br>${esc((l.osl_ids||[]).join(" · ")||"—")}</p></div></div>`)}
-  ${section("Readings of mapped identity",chips(readings))}
+  <header class="detail-head"><div class="detail-glyph">${esc(r.value)}</div><div class="detail-head-copy"><h2 class="detail-name" id="detailName">${nameHTML}</h2>${pronunciationBlock}</div></header>
+  ${section("Origin and historical background",`<p>${esc(hist)}</p>`,true)}
+  ${section("Original meaning and function",originalBody)}
+  ${section("Spiritual and symbolic meanings",spiritualBody)}
+  ${section("Contemporary interpretations",contemporaryBody)}
+  ${section("Identity and classification",identity)}
+  ${readings.length?section("Readings of mapped identity",chips(readings)):""}
   ${deprecated.length?section("Deprecated readings and forms",chips(deprecated)):""}
   ${formReads.length?section("Form-associated readings",chips(formReads)):""}
   ${conc.length?section("Sign-list concordances",chips(conc)):""}
   ${section("Domain and writing function",`<div class="detail-grid"><p><b>Semantic domain</b><br>${esc(l.semantic_domain||r.semantic_domain||"Unassigned / unresolved")}</p><p><b>Writing function</b><br>${esc(l.writing_function||r.writing_function||"Unresolved")}</p></div>`)}
-  ${l.historical_development?section("Historical development",`<p>${esc(l.historical_development)}</p>`):""}
-  ${r.research_notes?section("Research notes",`<p>${esc(r.research_notes)}</p>`):""}
-  ${l.level2_tasks?.length?section("Further research",chips(l.level2_tasks)):""}
-  ${section("Sources",links(refs))}
+  ${extras}
+  <button id="openResources" class="detail-resources-button" type="button">Resources / References →</button>
   <p class="small-note">Readings are not translations. Unicode names identify encoded characters; they do not by themselves establish historical meaning.</p>
   <div class="detail-actions"><span id="detailActionStatus" class="detail-action-status" aria-live="polite"></span><button id="copySymbol" class="detail-action" type="button"><span aria-hidden="true">▢</span> Copy</button><button id="insertSymbol" class="detail-action" type="button"><span aria-hidden="true">↵</span> Insert</button></div>`;
+ const items=refs.map(x=>typeof x==="string"?{url:x,title:x}:x).filter(x=>x?.url&&/^https?:\/\//i.test(x.url));
+ const unique=[...new Map(items.map(x=>[x.url,x])).values()];
+ $("resourcesList").innerHTML=unique.length?`<ol>${unique.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.name||x.url)}</a>${x.supports?`<div class="small-note">${esc(x.supports)}</div>`:""}</li>`).join("")}</ol>`:`<p class="small-note">No individual source links supplied in this record.</p>`;
+ $("resourcesPanel").classList.remove("open");$("resourcesPanel").setAttribute("aria-hidden","true");
  $("favoriteDetail").textContent=favoriteIds.has(r.id)?"★":"☆";
  $("favoriteDetail").setAttribute("aria-pressed",String(favoriteIds.has(r.id)));
  $("favoriteDetail").setAttribute("aria-label",favoriteIds.has(r.id)?"Remove from favorites":"Add to favorites");
- $("detailPage").classList.add("open");
- $("detailPage").setAttribute("aria-hidden","false");
- detailOpen=true;
- history.pushState({cosmogrammaDetail:true},"");
- $("detailPage").scrollTop=0;
+ $("detailPage").classList.add("open");$("detailPage").setAttribute("aria-hidden","false");
+ detailOpen=true;history.pushState({cosmogrammaDetail:true},"");$("detailPage").scrollTop=0;
 }
 function closeDetail(fromPop=false){
  if(!detailOpen)return;
  $("detailPage").classList.remove("open");
  $("detailPage").setAttribute("aria-hidden","true");
  detailOpen=false;
+ $("resourcesPanel").classList.remove("open");$("resourcesPanel").setAttribute("aria-hidden","true");
  render();
  if(!fromPop && history.state?.cosmogrammaDetail) history.back();
 }
@@ -313,7 +352,8 @@ document.querySelector(".app").addEventListener("touchend",e=>{
  appSwipeStart=null;
  if(dx>105&&Math.abs(dy)<75&&!detailOpen)returnToKeyboard();
 },{passive:true});
-$("exitDictionaryDetail").addEventListener("click",returnToKeyboard);
+$("detail").addEventListener("click",e=>{if(e.target.closest("#openResources")){$("resourcesPanel").classList.add("open");$("resourcesPanel").setAttribute("aria-hidden","false")}});
+$("closeResources").addEventListener("click",()=>{$("resourcesPanel").classList.remove("open");$("resourcesPanel").setAttribute("aria-hidden","true")});
 $("favoriteDetail").addEventListener("click",()=>{
  if(!activeRecord)return;
  if(favoriteIds.has(activeRecord.id))favoriteIds.delete(activeRecord.id);else favoriteIds.add(activeRecord.id);
