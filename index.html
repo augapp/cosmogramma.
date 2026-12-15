@@ -435,8 +435,21 @@ editor.addEventListener('focus',()=>{
   if(s&&s.rangeCount&&editor.contains(s.getRangeAt(0).startContainer))saveCaret();
  });
 });
+function shouldAutoCapitalize(){
+ const sel=getSelection();
+ if(!sel||!sel.rangeCount)return false;
+ const r=sel.getRangeAt(0);
+ if(!editor.contains(r.startContainer))return false;
+ const before=document.createRange();
+ before.selectNodeContents(editor);
+ before.setEnd(r.startContainer,r.startOffset);
+ const prefix=before.toString();
+ return prefix.length===0||/^\s*$/u.test(prefix)||/[.!?;·…]\s*$/u.test(prefix)||/\n\s*$/u.test(prefix);
+}
 function insertText(t){
  restoreCaret();
+ // Start a new Greek sentence with a capital, as on a standard mobile keyboard.
+ if(/^[α-ω]$/u.test(t)&&shouldAutoCapitalize())t=t.toUpperCase();
  if(t===' '){const txt=editor.textContent;if(txt.endsWith('σ')&&!preserveSigmaOnNextSpace){deleteBeforeCaret(1);insertRaw('ς')}preserveSigmaOnNextSpace=false}
  if(t==='«'){t=quoteOpen?'«':'»';quoteOpen=!quoteOpen}
  if(t==='.' ){const txt=editor.textContent;if(txt.endsWith('..')){deleteBeforeCaret(2);t='…'}}
